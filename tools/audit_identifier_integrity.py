@@ -167,6 +167,13 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
             parse_errors.append(f"{relative}: {exc.__class__.__name__}")
 
         _walk_structured(structured, local_declarations, local_references, local_registrations)
+        # Knowledge-map atlas nodes register IDs canonically owned by atlases.json.
+        if relative == "registry/knowledge-map.json" and isinstance(structured, dict):
+            for node in structured.get("nodes", []):
+                node_id = node.get("id") if isinstance(node, dict) else None
+                if isinstance(node_id, str) and node_id.startswith("EKTA-ATL-") and ID_FULL_RE.fullmatch(node_id):
+                    local_declarations.discard(node_id)
+                    local_registrations.add(node_id)
         # The Asset Intelligence Registry owns its canonical registry ID.
         if relative == "registry/asset-intelligence/registry.json" and isinstance(structured, dict):
             registry_id = structured.get("registry_id")
