@@ -83,6 +83,17 @@
           "license_review": "pending"
         }
       ],
+      "instagram-session": [
+        {
+          "name": "instaloader",
+          "constraint": ">=4.14,<5.0",
+          "class": "optional_public_collection_adapter",
+          "required_for_runtime": false,
+          "local_fallback": "adapter disabled; core remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        }
+      ],
       "instagram-mcp": [
         {
           "name": "mcp",
