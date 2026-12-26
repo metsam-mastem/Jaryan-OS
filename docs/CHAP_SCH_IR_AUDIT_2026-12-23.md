@@ -1,7 +1,7 @@
 # chap.sch.ir — Web and PDF Inventory Audit
 
 **Audit date:** 2026-12-23  
-**Source:** [EKTA-SRC-000010](../../research/sources/EKTA-SRC-000010-chap-sch-ir.md)  
+**Source:** [EKTA-SRC-000010](../research/sources/EKTA-SRC-000010-chap-sch-ir.md)  
 **Status:** PARTIAL — live page inspection and URL discovery performed; exhaustive crawl and aggregate byte count NOT RUN.  
 **Scope:** Public portal pages, category routes, book records, PDF links, displayed file-size metadata, and knowledge-ingestion readiness.
 
