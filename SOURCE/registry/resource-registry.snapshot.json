@@ -11,17 +11,17 @@
     "acquisition_engine": "SOURCE/scripts/resource_engine.py"
   },
   "summary": {
-    "record_count": 199,
-    "unique_url_count": 170,
+    "record_count": 201,
+    "unique_url_count": 172,
     "duplicate_url_group_count": 8,
-    "unreviewed_license_count": 187,
+    "unreviewed_license_count": 189,
     "authority_counts": {
       "DESIGN_MANIFEST": 24,
       "OFFICE_MANIFEST": 36,
-      "SOURCE_CATALOG": 139
+      "SOURCE_CATALOG": 141
     },
-    "source_catalog_declared_count": 139,
-    "source_catalog_actual_count": 139,
+    "source_catalog_declared_count": 141,
+    "source_catalog_actual_count": 141,
     "source_catalog_count_status": "PASS",
     "design_asset_count": 24,
     "office_software_count": 3,
@@ -6006,6 +6006,66 @@
         "Linux",
         "Windows",
         "macOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:vercel-mcp-apps-nextjs-starter",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Vercel MCP Apps Next.js Starter",
+      "category": "agents.mcp_apps_web",
+      "url": "https://github.com/vercel-labs/mcp-apps-nextjs-starter",
+      "url_key": "https://github.com/vercel-labs/mcp-apps-nextjs-starter",
+      "license": {
+        "declared": "NOASSERTION — GitHub repository metadata reports no license and no root LICENSE file exists at the pinned revision; local archival authorized for inspection only",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "vercel-mcp-apps-nextjs-starter",
+      "revision": "2ebbdeaa2597b6a279f7d672d1d2f0540a44e806",
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "METADATA_RECORDED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:vercel-platforms",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Vercel Platforms Starter Kit",
+      "category": "web.multitenant_saas_starter",
+      "url": "https://github.com/vercel/platforms",
+      "url_key": "https://github.com/vercel/platforms",
+      "license": {
+        "declared": "NOASSERTION — GitHub repository metadata reports no license and no root LICENSE file exists at the pinned revision; local archival authorized for inspection only",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "vercel-platforms",
+      "revision": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "METADATA_RECORDED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "Server"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
     },
