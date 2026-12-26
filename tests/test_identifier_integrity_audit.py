@@ -93,6 +93,24 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             self.assertIn("EKTA-ATL-000001", report["declared_ids"])
             self.assertNotIn("EKTA-ATL-000001", report["unresolved_references"])
 
+    def test_knowledge_map_atlas_nodes_register_canonical_registry_ids(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            registry = root / "registry"
+            registry.mkdir()
+            (registry / "atlases.json").write_text(
+                '{"entries":[{"atlas_id":"EKTA-ATL-000001"}]}', encoding="utf-8"
+            )
+            (registry / "knowledge-map.json").write_text(
+                '{"nodes":[{"id":"EKTA-ATL-000001"}]}', encoding="utf-8"
+            )
+            report = MODULE.scan_repository(
+                root, ["registry/atlases.json", "registry/knowledge-map.json"]
+            )
+            self.assertEqual(report["duplicate_declarations"], {})
+            self.assertIn("EKTA-ATL-000001", report["registered_ids"])
+            self.assertNotIn("EKTA-ATL-000001", report["unresolved_references"])
+
     def test_manifest_id_is_a_declaration(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
