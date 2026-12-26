@@ -23,7 +23,7 @@ The local login CLI and session persistence module are implemented in runtime/ek
 
 ## Platform warning
 
-This is a third-party login client, not official Instagram API authorization. Instagram's terms prohibit unauthorized automated access or collection, including when logged in. Use may trigger security challenges or account restrictions. Never bypass checkpoints, challenges, privacy settings or rate limits. Stop when Instagram blocks or challenges the session.
+This is a third-party login client, not official Instagram API authorization. Instagram's terms prohibit unauthorized automated access or collection, including when logged in. Use may trigger security challenges or account restrictions. Never bypass checkpoints, challenges, privacy settings or rate limits. Stop when Instagram blocks or challenges the session. Treat explicit provider responses such as `RATE_LIMITED`, `CHALLENGE_REQUIRED`, `CHECKPOINT_REQUIRED` and `AUTHENTICATION_REQUIRED` as terminal stop conditions; do not retry automatically or attempt to evade them.
 
 A Personal login does not authorize access to another person's private account.
 
