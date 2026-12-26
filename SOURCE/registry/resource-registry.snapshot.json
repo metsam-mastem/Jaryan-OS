@@ -11,17 +11,17 @@
     "acquisition_engine": "SOURCE/scripts/resource_engine.py"
   },
   "summary": {
-    "record_count": 201,
-    "unique_url_count": 172,
+    "record_count": 204,
+    "unique_url_count": 175,
     "duplicate_url_group_count": 8,
-    "unreviewed_license_count": 189,
+    "unreviewed_license_count": 192,
     "authority_counts": {
       "DESIGN_MANIFEST": 24,
       "OFFICE_MANIFEST": 36,
-      "SOURCE_CATALOG": 141
+      "SOURCE_CATALOG": 144
     },
-    "source_catalog_declared_count": 141,
-    "source_catalog_actual_count": 141,
+    "source_catalog_declared_count": 144,
+    "source_catalog_actual_count": 144,
     "source_catalog_count_status": "PASS",
     "design_asset_count": 24,
     "office_software_count": 3,
@@ -2362,6 +2362,36 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:bitbake",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "BitBake",
+      "category": "embedded.linux_build",
+      "url": "https://github.com/openembedded/bitbake",
+      "url_key": "https://github.com/openembedded/bitbake",
+      "license": {
+        "declared": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "bitbake",
+      "revision": null,
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:blender",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -4157,6 +4187,36 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:meta-yocto",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "meta-yocto",
+      "category": "embedded.linux_build",
+      "url": "https://github.com/yoctoproject/meta-yocto",
+      "url_key": "https://github.com/yoctoproject/meta-yocto",
+      "license": {
+        "declared": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "meta-yocto",
+      "revision": null,
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:milvus",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -4725,6 +4785,36 @@
       },
       "source_id": "opencv",
       "revision": "4964a8b699b0ed0037a31b3c9eda621d2d55680c",
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "METADATA_RECORDED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:openembedded-core",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "OpenEmbedded Core",
+      "category": "embedded.linux_build",
+      "url": "https://github.com/openembedded/openembedded-core",
+      "url_key": "https://github.com/openembedded/openembedded-core",
+      "license": {
+        "declared": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "openembedded-core",
+      "revision": "176ee54aaf44248135a8e87238b8553f54318f36",
       "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
       "review_state": "METADATA_RECORDED",
