@@ -1,0 +1,39 @@
+{
+  "event_id": "52026408865-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-26T18:41:13-05:00",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "52026408865-1",
+    "workflow_run_id": "52026408865",
+    "ref": "refs/heads/main",
+    "commit_sha": "7061eb7fc60dc98ec811985a730fe6132aa67c35",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "ci: remove workflow compute-engine-ci.yml",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52026408865"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
