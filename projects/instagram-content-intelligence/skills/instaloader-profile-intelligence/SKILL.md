@@ -13,7 +13,7 @@ The operator has a Personal Instagram account. The selected authentication direc
 
 1. Install Instaloader as an optional local dependency.
 2. Run the planned EKTA login command in the operator's local terminal.
-3. Instaloader must request the password through hidden terminal input. Never pass the password as a command-line argument, environment variable, chat message or tool parameter.
+3. Instaloader must request the password through hidden terminal input. Never pass the password as a command-line argument, environment variable, chat message or tool parameter. Never ask the user to paste an Instagram password into chat.
 4. If two-factor authentication is requested, the operator enters the code in the same local terminal.
 5. Verify the returned account username before saving a local session file.
 6. Keep the session file outside the repository, cloud-sync folders, chat and logs. Treat it as a bearer credential.
