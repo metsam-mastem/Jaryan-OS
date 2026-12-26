@@ -148,7 +148,7 @@ Meta's Instagram API with Facebook Login is intended for Professional accounts (
 
 ### Lane B — Instaloader-compatible public collection
 
-Instaloader's Python API supports optional login/session loading, but this creates a separate credential/session surface. EKTA will not accept passwords, browser profiles or copied session cookies for this adapter.
+OAuth access is not a way to authenticate Instaloader; the two authentication systems are separate and non-interchangeable. Instaloader's Python API supports optional login/session loading, but this creates a separate credential/session surface. EKTA will not accept passwords, browser profiles or copied session cookies for this adapter.
 
 Initial EKTA policy:
 - anonymous/public access only;
