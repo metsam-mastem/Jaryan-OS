@@ -15,3 +15,8 @@
 - Added `projects/nemati-pulse/data/demo-order.json` in commit `2264286e26df07a6186d615ca0ef388d1774a272`.
 - Earlier failed runs reference the pre-fixture commit; a successful run against the corrected head has not yet been observed.
 - Node route-engine tests and syntax checks passed in those earlier attempts; fixture check failed. Current head validation remains PENDING.
+
+## 2026-12-28 — CI verification
+- Corrected-head workflow run: [52179648797](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52179648797) — SUCCESS.
+- Passed: `npm test`, `node --check app.js`, `node --check route-engine.mjs`, and synthetic demo JSON parse.
+- Browser visual QA, mobile/device QA and domain expert review remain NOT RUN/BLOCKED.
