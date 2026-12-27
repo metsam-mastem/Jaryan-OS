@@ -11,12 +11,14 @@ Commit: 0234cc1ec6ddeffc995e91e15952305893ec5d8b
 | Tracked blobs | 3,997 |
 | Directories | 475 |
 | Sum of declared blob sizes | 15,385,882 bytes |
-| Remote branches | 483 |
-| Protected branches | 0 |
+| Remote branches at initial snapshot | 483 |
+| Protected branches at initial snapshot | 0 |
+| Latest recount after creating this architecture branch | 484 |
+| Protected branches at latest recount | 0 |
 | Open pull requests | 8 |
 | Tree truncated | No |
 
-Branch inventory includes all five API pages (100 + 100 + 100 + 100 + 83). The snapshot records branch name, head SHA and GitHub protected flag. It does not infer branch age or safe deletion from names.
+Branch inventory includes all five API pages (100 + 100 + 100 + 100 + 83) and is a point-in-time snapshot taken before this architecture branch was created. A fresh five-page recount now returns 484 branches, all 484 reported unprotected. The committed inventory remains the original 483-branch snapshot for reproducibility; the additional architecture branch is identified separately. It does not infer branch age or safe deletion from names.
 
 ## 2. Structural observations
 
