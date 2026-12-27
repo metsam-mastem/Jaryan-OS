@@ -1,4 +1,4 @@
-# EKTA Project Charter
+> **Subsystem boundary:** This is the approved EKTA knowledge-system charter, retained as the canonical charter for EKTA within the JARYAN ecosystem. The overall JARYAN product identity and superfactory scope are defined in [JARYAN System Charter](JARYAN_PLATFORM/SYSTEM_CHARTER.md) and [Identity ADR](REPOSITORY_ARCHITECTURE/ADR-JOS-IDENTITY-0001.md).\n\n# EKTA Project Charter
 
 **ID:** EKTA-GOV-CHARTER-001  
 **Version:** 0.1.0  
