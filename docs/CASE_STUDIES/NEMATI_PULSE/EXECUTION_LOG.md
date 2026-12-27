@@ -20,3 +20,13 @@
 - Corrected-head workflow run: [52179648797](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52179648797) — SUCCESS.
 - Passed: `npm test`, `node --check app.js`, `node --check route-engine.mjs`, and synthetic demo JSON parse.
 - Browser visual QA, mobile/device QA and domain expert review remain NOT RUN/BLOCKED.
+
+
+## 2026-12-28 — Factory Engine phase 2
+- Added BOM requirement arithmetic with explicit allowance and unknown-stock status.
+- Added operation dependency ordering with missing-dependency and cycle detection.
+- Added evidence-gated work-center capability and availability checks.
+- Added planning snapshot with explicit blockers and non-release constraints.
+- Added unit tests and factory engine/data contract documentation.
+- No real Nemati machine, stock, supplier, operator, price or capacity data was imported; Nematisport remains read-only.
+- Current branch head at phase start: undefined. New commits trigger the existing GitHub Actions workflow; verification pending.
