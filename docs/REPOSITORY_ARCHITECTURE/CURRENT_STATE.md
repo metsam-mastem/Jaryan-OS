@@ -98,3 +98,18 @@ The current repository is an EKTA knowledge-engineering platform with Jaryan-rel
 - No protection rule was changed; administrative configuration was not available.
 - Full semantic duplicate detection across all branch contents is NOT RUN.
 - Root path ownership is proposed in the topology manifest and requires validation against subsystem contracts.
+
+
+## 8. Raw-byte verification evidence
+
+A GitHub Actions run completed successfully for the PR 489 synthetic merge snapshot:
+- Commit: a0520c78e24aed6a0797c7a2e29fcd1976bde06c
+- Tree SHA: dcfceed65fedd6f3abc536352a16dbb7dd012d02
+- 4,002 tracked blobs; 4,002 successful raw-byte reads; 0 read failures.
+- Total blob bytes: 17,980,824.
+- 2 gitlinks; 0 symlinks; 0 LFS pointers.
+- 3 exact SHA-256 duplicate groups across 6 paths.
+- Workflow run: https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52187918563
+- Artifact SHA-256: f9b21be321cd72fa0575ee6c28ccc1e8abf63f142d4f0c806bc65807b6c55845.
+
+This PASS applies only to the recorded PR merge tree. The main baseline commit 0234cc1ec6ddeffc995e91e15952305893ec5d8b still has a metadata census but no independently observed raw-byte SHA-256 run. Do not combine these two snapshots into one count.
