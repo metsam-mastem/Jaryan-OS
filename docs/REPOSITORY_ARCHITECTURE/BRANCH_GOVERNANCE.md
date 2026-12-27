@@ -1,15 +1,14 @@
 # Git Branch Architecture and Lifecycle
 
 Snapshot date: 2026-12-28
-Branch snapshot: 483 (captured before the architecture branch was created)
-Latest recount: 484
-Protected branches: 0 in both observations
-Open pull requests at initial snapshot: 8
-Latest open pull request recount: 9
+Current live branch snapshot: 484 refs / 483 unique head commits
+Protected branches: 0 reported by GitHub API
+Open pull requests: 9
+Current inventory: [JSON](branch-inventory-current-2026-12-28.json) · [CSV](branch-inventory-current-2026-12-28.csv) · [Topology graph JSON](branch-topology-current-2026-12-28.json) · [Namespace graph Mermaid](branch-topology-current-2026-12-28.mmd)
 
 ## 1. Findings
 
-The committed inventory contains 483 branch records from five paginated API requests. A subsequent live recount returned 484 branches after adding this architecture branch. GitHub reports protected=false for all 484, including main and this architecture branch. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
+The earlier committed inventory contains 483 branch records. The refreshed five-page live snapshot contains 484 refs and 483 unique head commits. GitHub reports protected=false for all 484, including main and this architecture branch. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
 
 Namespace distribution is included in branch-inventory-2026-12-28.json and CSV. Prefix duplication exists: feat/ (268) and feature/ (21) are both used. A branch name alone does not establish whether the branch is active, merged, stale or safe to remove.
 
@@ -103,3 +102,15 @@ The latest recount shows 484 branch refs but 483 unique head commit SHAs. One ex
 Both point to commit 1791bd05293cee5123f678a78a988faa00078ae6. This is stronger than a name-based similarity signal but still does not establish that either ref is safe to delete. Preserve both until open/closed PR references, release references, unique commits and owner intent are checked. See branch-head-equivalence-2026-12-28.json.
 
 The current open PR count is 9, including PR #490. The CSV/JSON branch snapshot records the earlier state of 483 refs and 8 open PRs, before this architecture branch and PR were created.
+
+
+## 9. Current live snapshot — 2026-12-28
+
+- Branch refs: 484.
+- Unique head commit SHAs: 483.
+- Protected branches: 0 reported.
+- Open pull requests: 9.
+- Exact duplicate head groups: 1 — `feat/ucm-context-runtime-v0.3-final` and `feat/ucm-context-runtime-v0.3-review` share `1791bd05293cee5123f678a78a988faa00078ae6`.
+- Prefix inconsistency: `feat/` has 268 branches while legacy `feature/` has 21. New work uses `feat/`; existing refs are preserved pending PR/ancestry analysis.
+- PR association coverage: all open PRs plus the latest 100 all-state PR records were checked. No match in this sample is not proof that a branch has no PR history.
+- Branches have not been deleted, rebased or force-pushed by this audit.
