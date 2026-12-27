@@ -1,0 +1,40 @@
+{
+  "atlas_id":"JOS-ATLAS-NEMATI-PULSE-001",
+  "version":"0.1.0",
+  "status":"BASELINE_IMPLEMENTED",
+  "owner_repository":"metsam-mastem/Jaryan-OS",
+  "case_study_repository":"metsam-mastem/Nematisport-",
+  "case_study_access":"READ_ONLY",
+  "territories":[
+    {"id":"T-PRODUCT","name":"Product Engineering","domains":["product-family","fit","pattern","size-range","construction","BOM","tech-pack"]},
+    {"id":"T-MATERIAL","name":"Materials","domains":["fiber","yarn","knit-weave","fabric-weight","stretch-recovery","finish","color","lot-traceability"]},
+    {"id":"T-ARTWORK","name":"Artwork & Prepress","domains":["artwork-rights","vector-raster","color-separation","placement","repeat","bleed","preflight"]},
+    {"id":"T-DECORATION","name":"Decoration & Printing","domains":["sublimation","DTF","screen-print","embroidery","HTV","large-format"]},
+    {"id":"T-MANUFACTURING","name":"Manufacturing","domains":["marker","cutting","sewing","assembly","finishing","traveler"]},
+    {"id":"T-QUALITY","name":"Quality","domains":["incoming-inspection","first-article","in-process","final-inspection","NCR","rework","release"]},
+    {"id":"T-PLANNING","name":"Production Planning","domains":["work-order","routing","work-center-capability","WIP","revision-control"]},
+    {"id":"T-DELIVERY","name":"Delivery","domains":["labeling","packing","manifest","handover","feedback"]}
+  ],
+  "methods":[
+    {"id":"M-SUB","name":"Sublimation","candidate_substrates":["polyester-rich textile"],"validation_required":true},
+    {"id":"M-DTF","name":"Direct-to-Film","candidate_substrates":["system-dependent apparel"],"validation_required":true},
+    {"id":"M-SCREEN","name":"Screen Printing","candidate_substrates":["validated textile substrates"],"validation_required":true},
+    {"id":"M-EMB","name":"Embroidery","candidate_substrates":["validated garment construction"],"validation_required":true},
+    {"id":"M-HTV","name":"Heat Transfer Vinyl","candidate_substrates":["system-dependent apparel"],"validation_required":true},
+    {"id":"M-LFP","name":"Large Format Printing","candidate_substrates":["compatible signage media"],"validation_required":true}
+  ],
+  "workflows":["WF-01","WF-02","WF-03","WF-04","WF-05","WF-06","WF-07","WF-08","WF-09"],
+  "skills":["SK-MFG-001","SK-MFG-002","SK-MFG-003","SK-MFG-004","SK-MFG-005","SK-MFG-006","SK-MFG-007","SK-MFG-008","SK-MFG-009","SK-MFG-010"],
+  "quality_gates":["QG-01","QG-02","QG-03","QG-04"],
+  "relations":[
+    {"from":"T-PRODUCT","type":"requires","to":"T-MATERIAL"},
+    {"from":"T-PRODUCT","type":"specified_by","to":"T-ARTWORK"},
+    {"from":"T-ARTWORK","type":"decorated_by","to":"T-DECORATION"},
+    {"from":"T-MATERIAL","type":"constrains","to":"T-DECORATION"},
+    {"from":"T-DECORATION","type":"routed_through","to":"T-MANUFACTURING"},
+    {"from":"T-MANUFACTURING","type":"controlled_by","to":"T-QUALITY"},
+    {"from":"T-PLANNING","type":"coordinates","to":"T-MANUFACTURING"},
+    {"from":"T-QUALITY","type":"releases_to","to":"T-DELIVERY"}
+  ],
+  "evidence_policy":{"synthetic_data_label_required":true,"business_capability_claim_requires_evidence":true,"machine_recipe_requires_manufacturer_instruction_and_trial":true,"standard_conformity_claim_requires_formal_assessment":true}
+}
