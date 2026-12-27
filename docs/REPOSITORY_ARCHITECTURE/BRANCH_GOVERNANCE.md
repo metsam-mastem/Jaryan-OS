@@ -1,13 +1,14 @@
 # Git Branch Architecture and Lifecycle
 
 Snapshot date: 2026-12-28
-Branch count: 483
-Protected branches: 0
+Branch snapshot: 483 (captured before the architecture branch was created)
+Latest recount: 484
+Protected branches: 0 in both observations
 Open pull requests: 8
 
 ## 1. Findings
 
-All 483 branch records were returned by five paginated GitHub API requests. The API reports protected=false for all of them, including main. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
+The committed inventory contains 483 branch records from five paginated API requests. A subsequent live recount returned 484 branches after adding this architecture branch. GitHub reports protected=false for all 484, including main and this architecture branch. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
 
 Namespace distribution is included in branch-inventory-2026-12-28.json and CSV. Prefix duplication exists: feat/ (268) and feature/ (21) are both used. A branch name alone does not establish whether the branch is active, merged, stale or safe to remove.
 
