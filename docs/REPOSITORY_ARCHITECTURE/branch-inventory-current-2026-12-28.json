@@ -1,19 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "snapshot_id": "jaryan-branch-inventory-2026-12-28",
+  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge",
   "repository": "metsam-mastem/Jaryan-OS",
   "default_branch": "main",
   "captured_at": "2026-12-28",
   "pagination": {
     "pages": 5,
     "per_page": 100,
+    "observed_branch_count": 485,
+    "inventory_branch_excluded": "fix/refresh-branch-inventory-post-architecture",
     "returned": 484
   },
   "summary": {
+    "observed_branch_count": 485,
     "branch_count": 484,
     "unique_head_commit_count": 483,
     "protected_branch_count": 0,
-    "open_pull_request_count": 9,
+    "open_pull_request_count": 8,
     "exact_duplicate_head_groups": 1
   },
   "prefix_counts": {
@@ -60,15 +63,15 @@
       ]
     }
   ],
-  "pr_association_scope": "Open PRs were fully enumerated; closed PR association is limited to the latest 100 all-state PR records. A branch without a match is not proven to have no PR history.",
+  "pr_association_scope": "All open PRs plus the latest 100 all-state PR records. Absence of a match does not prove no PR history.",
   "branches": [
     {
       "name": "main",
       "namespace": "(root)",
-      "head_sha": "0234cc1ec6ddeffc995e91e15952305893ec5d8b",
+      "head_sha": "ab9673f1a2f392c6e3cb411771e9f7902ef7e226",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "architecture/darbast-context-meta-context-v0.1",
@@ -76,7 +79,7 @@
       "head_sha": "3b601afa38a07a2f41371ce83a14b3926a2fab0f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "architecture/identity-homepage-rebuild",
@@ -92,23 +95,23 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "architecture/repository-structure-governance-2026-12-28",
       "namespace": "architecture",
-      "head_sha": "4aab9cdd56035b88e6c4f3f25525db9490047e15",
+      "head_sha": "acb4f7b81c97a8940884b88e0e79067c9b958548",
       "protected": false,
       "pr_associations": [
         {
           "number": 490,
-          "state": "open",
-          "draft": true,
-          "title": "Architecture: repository structure, branch governance and knowledge atlas model",
+          "state": "closed",
+          "draft": false,
+          "title": "JARYAN architecture: identity, module ownership, production flow and Git governance",
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "architecture/umsf-coordinate-framework-v0.1",
@@ -116,7 +119,7 @@
       "head_sha": "fcf6ea61f01b23a0d410313fe6c3ef172e9bb4ca",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "architecture/unified-control-plane-2026-12-08",
@@ -124,7 +127,7 @@
       "head_sha": "b2c6b2f650c679d0fbf2bd38203f739ed8d6f3fb",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "archive-intake/ekta-concepts-2026-11-23",
@@ -132,7 +135,7 @@
       "head_sha": "297ecb838aa39bf2d176857251fd7170b6204981",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "artwork/nerdy-rainbow-space-stickers",
@@ -140,7 +143,7 @@
       "head_sha": "61c5343c01ca4278559e8bee06587ea088d242be",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "assurance/reference-engineering-quality-2026-12-11",
@@ -148,7 +151,7 @@
       "head_sha": "8503d4c10d5ae1b21cd02fd4c8c8c293281a1e53",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/byte-audit-integration-program-2026-12-23",
@@ -164,7 +167,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/commercial-adjudication-2026-12-11",
@@ -172,7 +175,7 @@
       "head_sha": "ef1f85a5622fb3363a0a9073cd02d5024c41a377",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/correct-compare-api-ceiling-2026-12-09",
@@ -180,7 +183,7 @@
       "head_sha": "e758a45dd7122407c9b7ac936c413b61ad67ad62",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/data-graph-integrity-2026-12-11",
@@ -188,7 +191,7 @@
       "head_sha": "a9e7507944982ea061cfb79956ec61693aa7b3d7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/data-graph-integrity-current-main-2026-12-11",
@@ -196,7 +199,7 @@
       "head_sha": "822218e1ce181f2323b0aaf6e21fc9c27a1a38fd",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/data-graph-integrity-mainline-2026-12-11",
@@ -204,7 +207,7 @@
       "head_sha": "222bd989d49a8eb2cc82a98c8318a989ab3f1dee",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/ekta-full-repository-intelligence-2026-12-20",
@@ -212,7 +215,7 @@
       "head_sha": "9213ebcf73cdd137239dfa23903b100243cd7fce",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/jaryan-os-byte-inventory-2026-12-28",
@@ -222,13 +225,13 @@
       "pr_associations": [
         {
           "number": 489,
-          "state": "open",
-          "draft": true,
+          "state": "closed",
+          "draft": false,
           "title": "Audit: Jaryan-OS recursive byte inventory and repository graph",
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/live-state-reconciliation-2026-12-09",
@@ -236,7 +239,7 @@
       "head_sha": "45d4b2aacd785dfbe79504cb713df1b01e251fa5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/live-state-reconciliation-v2-2026-12-09",
@@ -244,7 +247,7 @@
       "head_sha": "28616f89786ce76167ca0e4990e7c8d42298a2ec",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/live-state-reconciliation-v3-2026-12-09",
@@ -252,7 +255,7 @@
       "head_sha": "c9e48506f5dd1f3d8559497a6a3166ef054ceb29",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/live-state-reconciliation-v4-2026-12-09",
@@ -260,7 +263,7 @@
       "head_sha": "8802203ade6fe93738ea7814bfbdd3ab3587b3e8",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/reconcile-collaboration-pr9-artifacts",
@@ -268,7 +271,7 @@
       "head_sha": "7a742e0610eac250b462b60a1da757bdf8b300f9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/reconcile-github-docs-mainline-state",
@@ -276,7 +279,7 @@
       "head_sha": "34122d9946c3851968cdcfad65bb21122f90daee",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/refresh-complete-tree-census-2026-12-09",
@@ -284,7 +287,7 @@
       "head_sha": "80663d6a9586d5cc9226711bf5e3e82971c5a712",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/refresh-open-issues-after-tree-census",
@@ -292,7 +295,7 @@
       "head_sha": "626460d4a7010e552f70b91ac7a61c60bb2a086c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/repository-evolution-2026-12-09",
@@ -300,7 +303,7 @@
       "head_sha": "32dfb0c0a640aee1b8c419270a8837aa9c30d18a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/repository-integrity-2026-12-15",
@@ -308,7 +311,7 @@
       "head_sha": "1a93638716f5a87e59b92389a500a7accf7b6395",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "audit/traceability-id-integrity-2026-12-09",
@@ -316,7 +319,7 @@
       "head_sha": "5d895cecda706e484982ff5354c32248ec160ace",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "build/sticker-png-export",
@@ -324,7 +327,7 @@
       "head_sha": "17a42141de22c15dab88b15cb60e4b79fcf6221a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "chore/ekta-continuity-progress-2026-12-16",
@@ -332,7 +335,7 @@
       "head_sha": "5295dca6222f782fbbe74db82cddec8c746180d9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "chore/open-source-licensing-baseline",
@@ -340,7 +343,7 @@
       "head_sha": "28051d371ac32dc0a6ad7eaeb53fb54cd6ddf00d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "chore/refresh-integration-status-2026-12-02",
@@ -348,7 +351,7 @@
       "head_sha": "12a9932360b9e73406c7e0c353420ff05f7f27a4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "chore/synchronize-operational-state-2026-12-02",
@@ -356,7 +359,7 @@
       "head_sha": "068f64668d445816e72f49861a81dbe1dcfb6757",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "chore/tspa-rebased-main-2026-12-15",
@@ -364,7 +367,7 @@
       "head_sha": "2023dbb655683272db72f8e14225104f4afaa9c5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "chore/update-ekta-registry-post-eid-2026-12-02",
@@ -372,7 +375,7 @@
       "head_sha": "941a6818cd168db709025f10c77113c060f349c2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "data/pinterest-tailwind-inventory-2026-12-23",
@@ -388,7 +391,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "data/verified-source-ledger-2026-12-21",
@@ -396,7 +399,7 @@
       "head_sha": "dad78d017e9b95f4857a912e596e84ec6e81dfab",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "dependabot/gradle/projects/emew-android-workstation/com.google.guava-guava-33.8.0-android",
@@ -412,7 +415,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "dependabot/gradle/projects/emew-android-workstation/org.apache.commons-commons-lang3-3.22.0",
@@ -428,7 +431,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "dependabot/gradle/projects/emew-android-workstation/org.apache.httpcomponents-httpclient-4.5.14",
@@ -444,7 +447,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "dependabot/gradle/projects/emew-android-workstation/org.bitbucket.b_c-jose4j-0.9.7",
@@ -460,7 +463,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/agent-skills-deep-research-archive-2026-12-16",
@@ -468,7 +471,7 @@
       "head_sha": "ff43f9feb05d693eb65d5d00304ab0160d7ea805",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/agent-skills-research-integration-2026-12-16",
@@ -476,7 +479,7 @@
       "head_sha": "e27e1781cb0c2ec4c5888e531f177697ddbc9279",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/agent-skills-research-integration-2026-12-16-sync",
@@ -484,7 +487,7 @@
       "head_sha": "059c62d58819fda5fa767a4a4a33bd8e4078b369",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/ai-business-ecosystem-v0.1",
@@ -492,7 +495,7 @@
       "head_sha": "721f9e03c9d4ebaca7290aee340989daf32defd4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/ai-platform-engineering-atlas-2026-12-20",
@@ -500,7 +503,7 @@
       "head_sha": "8406cd952a3d00029fe941064426adbd94229015",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/build-your-own-x-lab-v0.1.0",
@@ -508,7 +511,7 @@
       "head_sha": "e6c1a96b829b023efa8b6bc247089c7c9a1d2eb5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/chatgpt-capability-catalog-2026-12-15",
@@ -516,7 +519,7 @@
       "head_sha": "38297817a54fed220b0c8bb3fd67a12824fa38ab",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/comprehensive-repository-exploration-guide-2026-12-21",
@@ -524,7 +527,7 @@
       "head_sha": "6bbc8378a9a1fa59efe67ee82bf596580940329e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/computer-science-engineering-atlas-audit-2026-12-21",
@@ -532,7 +535,7 @@
       "head_sha": "c5b3e0c976bd8b4a541fef100232db9b1a39732a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/computer-science-engineering-atlas-audit-mainline-2026-12-21",
@@ -540,7 +543,7 @@
       "head_sha": "e1908ec36492d7f4d920a1b7fcd12804fe269c27",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/content-intelligence-engine-v0.1.0",
@@ -548,7 +551,7 @@
       "head_sha": "9c82e4d6236354b9e5a85372e1da42b04e3c94b9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/current-state-and-open-work-reconciliation-2026-12-15",
@@ -556,7 +559,7 @@
       "head_sha": "1d0452e885057afae65b336412e59a8d21896982",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/development-baseline-next-sprint-2026-12-21",
@@ -564,7 +567,7 @@
       "head_sha": "3c671f4695e5284ed2e2607d4cfa374a11403629",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/domain-atlas-identities-baseline-2026-12-23",
@@ -580,7 +583,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/educational-content-access-v0.1",
@@ -588,7 +591,7 @@
       "head_sha": "f807917198fb3e597d059ef1bc9161458b00f4fc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/eid-runtime-v0.2.0",
@@ -596,7 +599,7 @@
       "head_sha": "a6b27869d537844657c6bb9624313ee21ac78ebc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/ekta-continuity-audit-refresh-2026-12-15",
@@ -604,7 +607,7 @@
       "head_sha": "915a6df664c403e74d540b4820204bcd86efdc3d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/ekta-hub-integration-audit-2026-12-21",
@@ -612,7 +615,7 @@
       "head_sha": "5a7e0ec2f6333b03f0c477a3c91a4046833209bb",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/ekta-repository-audit-2026-12-07",
@@ -620,7 +623,7 @@
       "head_sha": "8bf4b9b30456e2c99fe0898b47ac4bb72d0b584a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/ekta-universe-operating-model-2026-12-10",
@@ -628,7 +631,7 @@
       "head_sha": "c0ae95e1c3b8c9d88560d2308f95edf8c164e8cc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/evolution-progress-audit-2026-12-15",
@@ -636,7 +639,7 @@
       "head_sha": "21e45b69d091ad521f64160e247212455b9ae019",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/evolution-progress-snapshot-2026-12-15-final",
@@ -644,7 +647,7 @@
       "head_sha": "c3999ab1577eac5e898591590f6adb0b5982362c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/final-integrity-state-2026-12-09",
@@ -652,7 +655,7 @@
       "head_sha": "da9bf45c91fe6ef38da60d3d5db74e834973d367",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/forge-ai001-evidence-refresh",
@@ -660,7 +663,7 @@
       "head_sha": "149c4dd4595fd0d56dd42de9ab669f558216802e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/forge-off001-evidence-refresh",
@@ -668,7 +671,7 @@
       "head_sha": "a0bed02931c16d9bfed21bce8c483e06c183012d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/forge-v1-evidence-and-next-queue",
@@ -676,7 +679,7 @@
       "head_sha": "7d26aa3b0f03f9cbc57b32ba0d73cdfd9a0c0122",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/forge-via001-evidence-refresh",
@@ -684,7 +687,7 @@
       "head_sha": "f24151580da1db762cbf7da49a3bc08bd2885c23",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/gsa-national-systems-atlas-v0.1.0",
@@ -692,7 +695,7 @@
       "head_sha": "33a58b261d7cc46bd66aecb218cd21f72fab6466",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/hardware-electronics-workflow-atlas-2026-12-20",
@@ -700,7 +703,7 @@
       "head_sha": "54f53c5cf997958b22834d20db34e55687fd4c77",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/hes-plugin-continuity-crosswalk",
@@ -708,7 +711,7 @@
       "head_sha": "2c76fc6d17b200bb23fddb4a8586206c275671a9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/hes-plugin-mainline-continuity",
@@ -716,7 +719,7 @@
       "head_sha": "292eaab9177c4a1f0fddf4f4124ccd16e268de4e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/hes-transformer-material-recovery-2026-12-20",
@@ -724,7 +727,7 @@
       "head_sha": "dcae494ce06248f306c8a376b4b3727d7a4dc492",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/human-ai-collaboration-system-2026-12-16",
@@ -732,7 +735,7 @@
       "head_sha": "8bcf0deba20ef3caabc37f1da9411262e01f4450",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/offline-online-runtime-architecture",
@@ -740,7 +743,7 @@
       "head_sha": "776a8d1dc99a08d494481c40bb2c2ba67f1dbb5a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/paperforge-ci-evidence-reconciliation",
@@ -748,7 +751,7 @@
       "head_sha": "fd09891223536e113aed263d88cf4666fc5cb662",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/paperforge-postmerge-state",
@@ -756,7 +759,7 @@
       "head_sha": "5a3087fd070d00a61f8d0130cb842c18e607333e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/parseh-culture-philosophy-domain-0.1.0",
@@ -764,7 +767,7 @@
       "head_sha": "3abb8b77744f6b4a461ffce8439ba7cd16ae6595",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/plugin-ecosystem-android-adaptive-2026-12-23",
@@ -780,7 +783,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/post-audit-live-state-2026-12-09",
@@ -788,7 +791,7 @@
       "head_sha": "70c6fd7e1016c4452a206b2dc12e86c4f8569f22",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/prometheus-postmerge-ledger-2026-12-15",
@@ -796,7 +799,7 @@
       "head_sha": "24a8a1e2296039993968899c6fc9657631fee7ea",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/refresh-continuity-after-ai-atlas-2026-12-16",
@@ -804,7 +807,7 @@
       "head_sha": "ea9a7b344172159a48a45fd96bd62a17aae692a6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/refresh-continuity-after-ai-foundry-2026-12-16",
@@ -812,7 +815,7 @@
       "head_sha": "827d933bf2e4836cd6eefb6293a8160a9ee64e96",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/refresh-continuity-after-au1210-2026-12-16",
@@ -820,7 +823,7 @@
       "head_sha": "29bc2c52b985d2bf3c52578b16f0842799854ea4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/refresh-continuity-after-via-merge-2026-12-16",
@@ -828,7 +831,7 @@
       "head_sha": "451875bc981cd11ddfbe2e2a405ca8cddfc70b89",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/refresh-operational-continuity-2026-12-16",
@@ -836,7 +839,7 @@
       "head_sha": "3ee2e99982e0a04fb4dca5e5d657ff3a0ae9f618",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/refresh-operational-evidence-2026-12-15",
@@ -844,7 +847,7 @@
       "head_sha": "fbcd148fdbe6f69f5566a07be3da043684311ec7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/security-policy-and-completion-sweep-2026-12-15",
@@ -852,7 +855,7 @@
       "head_sha": "d322dcfb50948b4f93921ffe5fadfb54dea219b0",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/ucm-execution-state-reconcile",
@@ -868,7 +871,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/universal-intelligence-evolution-v0.1",
@@ -876,7 +879,7 @@
       "head_sha": "71b0d779b6c7cef89b03fd841cc393c537cc8349",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/user-independence-v0.3",
@@ -884,7 +887,7 @@
       "head_sha": "d1463eefe9e7ceb17c8fdf39b862a2a10c04e12c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/vel-status-reconciliation-2026-12-15",
@@ -892,7 +895,7 @@
       "head_sha": "67c7fdfce17efec8bc11f6f718fbdff046467155",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "docs/yee-capability-genome-validation-v0.1.1",
@@ -900,7 +903,7 @@
       "head_sha": "aa829da1ecc27fa9ab7618c1ac16f42a893c8546",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "engineering/hawk-300-rev02-donor-assessment",
@@ -908,7 +911,7 @@
       "head_sha": "d23830e83340bac041e2bcdf168298dd391d6ea2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/aeds-atlas-mainline",
@@ -924,7 +927,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/aeds-runtime-mvp-20261223",
@@ -940,7 +943,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/aeris-assurance-baseline-2026-12-23",
@@ -956,7 +959,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/agent-factory-runtime-v0.1.0",
@@ -964,7 +967,7 @@
       "head_sha": "cf65e8f29004017cf5d0af631fda5df912e62eee",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/agent-runtime-local-inference-v1",
@@ -972,7 +975,7 @@
       "head_sha": "20dd3b7d7e7834fab119e4e06e8d9b8588917743",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/agentic-browser-environment-v0.1",
@@ -988,7 +991,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/agentic-ecosystem-v0.1.0",
@@ -996,7 +999,7 @@
       "head_sha": "c8e2f423b344683a3bfc789b57b2f1a3ba2d27b7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-avatar-engineering-atlas",
@@ -1012,7 +1015,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-avatar-engineering-complete",
@@ -1020,7 +1023,7 @@
       "head_sha": "371f39edafcd84bef5082bd6b136032e3637a674",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-avatar-engineering-final",
@@ -1036,7 +1039,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-business-harness-forge",
@@ -1052,7 +1055,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-computational-storage-v0.1",
@@ -1060,7 +1063,7 @@
       "head_sha": "24b1a5c69a25931cd0d3f7f1b592e9caaac4a91a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-foundry-acquisition-portfolio",
@@ -1068,7 +1071,7 @@
       "head_sha": "c89b327edf2c3f7274c8c1ed621c5fb866171131",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-foundry-model-acquisition-current-main",
@@ -1076,7 +1079,7 @@
       "head_sha": "722faa1d1182af36dba2b95dd94b87d2d5a7120d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-foundry-offline-acquisition",
@@ -1084,7 +1087,7 @@
       "head_sha": "fa59594c06571e344d3168d74f624c30725eaf96",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-model-lab-foundation",
@@ -1100,7 +1103,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-platform-runtime-model-gateway-v0.1.0",
@@ -1108,7 +1111,7 @@
       "head_sha": "b88cca4ba9637d79a4f6ad0e18382db0622863e2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-provider-docs-atlas-2026-12-23",
@@ -1124,7 +1127,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-systems-atlas-current-main",
@@ -1132,7 +1135,7 @@
       "head_sha": "e630b70e3d8f35bfd492b40510570607220d154e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ai-systems-engineering-atlas-0.1.0",
@@ -1140,7 +1143,7 @@
       "head_sha": "37c9bb80dab758bc9ad90b709fc2aa526af7944a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/aivid-visual-identity-pipeline",
@@ -1156,7 +1159,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/app-atlas-complete-2026-12-20",
@@ -1164,7 +1167,7 @@
       "head_sha": "3a8e12395a71d5fe8e5df429c3c5516e5e8d14c7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/app-atlas-inventory-2026-12-19",
@@ -1172,7 +1175,7 @@
       "head_sha": "2e59c7fdf861083584dd419ff28873c2ab3486f4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/app-atlas-inventory-2026-12-20",
@@ -1180,7 +1183,7 @@
       "head_sha": "0c6823c1d14a4d25f945ec9a3044854696f49f6d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/app-atlas-inventory-reconciled-2026-12-20",
@@ -1188,7 +1191,7 @@
       "head_sha": "3152cf177d756293c96090e1f1c65f6060d6a3b4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/app-atlas-mobile-ai-audit-integration",
@@ -1204,7 +1207,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/app-atlas-ready-2026-12-20",
@@ -1212,7 +1215,7 @@
       "head_sha": "6a10be3e6ac3f042721f6c2896b055507f317731",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/apparel-print-industrial-atlases",
@@ -1228,7 +1231,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/applied-systems-engineering-atlas",
@@ -1236,7 +1239,7 @@
       "head_sha": "0af0950eb4d29fe6451f072d1e04652b8f42a70e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/applied-systems-studio-commercialization",
@@ -1244,7 +1247,7 @@
       "head_sha": "f5438b631f25a6ae35225bd6518a7138db9e11b0",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/asset-intelligence-registry-clean-v1",
@@ -1252,7 +1255,7 @@
       "head_sha": "8dd0ab10808c627f31a2a471cd08a000757e58a0",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/asset-intelligence-registry-v1",
@@ -1260,7 +1263,7 @@
       "head_sha": "389ac07d6c2133fddcb23fa639f110630b0b2610",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/atlas-of-atlases-v1",
@@ -1268,7 +1271,7 @@
       "head_sha": "699d92f5dd9eb2db61012018be56b2447c5c4e3e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/au1210-source-provenance-current-main",
@@ -1276,7 +1279,7 @@
       "head_sha": "d9ff992c85f164cd74da731bdc10595d12ff6c4b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/baie-bus-architecture-v0-1-0",
@@ -1284,7 +1287,7 @@
       "head_sha": "44e10ba8d0ec2f4ff04ed0c2386d895e3b0a8200",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/baie-calculators-protocol-atlas-v0-2-0",
@@ -1292,7 +1295,7 @@
       "head_sha": "13d7bb8af8e2ded263272da5697ed5cc2625321d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/bottle-cap-ecosystem-atlas-v1",
@@ -1300,7 +1303,7 @@
       "head_sha": "671977825ac52a7816d49553b5bcdf8be4afdc2f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/business-systems-atlas-2026-12-23",
@@ -1316,7 +1319,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/caea-antenna-art-atlas-v0.1",
@@ -1324,7 +1327,7 @@
       "head_sha": "8ed429c15e77ffa6fd341897a90a2107cd8b5a65",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/caea-art-science-engineering-atlas-v0.1",
@@ -1332,7 +1335,7 @@
       "head_sha": "d36b4e42a034b8c54aa1f50e7e58e51e80a3b72d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/caea-creative-engineering-atlas-v0.2",
@@ -1340,7 +1343,7 @@
       "head_sha": "9b0a5269b379502263898e31e00014ada43551ea",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/caea-creative-workbench-mvp-v0.1",
@@ -1348,7 +1351,7 @@
       "head_sha": "19a70855d31cd8a5322a1973096e2e04f7cb8373",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/capability-genome-builder-v0.1.0",
@@ -1356,7 +1359,7 @@
       "head_sha": "44934a2db167fd1dfeb3a23dc1fc4280c6c6ed00",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/collaboration-organizational-atlas",
@@ -1364,7 +1367,7 @@
       "head_sha": "482f648bdaa46f4f9cec688a786f3c47255922ae",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/computational-engineering-atlas-v0.1",
@@ -1372,7 +1375,7 @@
       "head_sha": "49b29571fe01223e102a3a250c323b41f2649626",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/computational-intelligence-atlas-v0.1",
@@ -1380,7 +1383,7 @@
       "head_sha": "9f4c27d4f4b58a26b95f519ba0ccf6f54c213704",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/content-distribution-engine-atlas-v0.1.0",
@@ -1396,7 +1399,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/cpl-financial-control-system-v0-1",
@@ -1404,7 +1407,7 @@
       "head_sha": "6e8b0bc60609081c8b77692e76ec0854876a6a5c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/creative-arts-engineering-atlas-v0.1",
@@ -1412,7 +1415,7 @@
       "head_sha": "5ef6de5be0f645357a137d036b9232012a09def7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/creative-product-lab-foundation-v0-1",
@@ -1420,7 +1423,7 @@
       "head_sha": "60d3306c0af28a4fb4a2082abc5616ea11f62b69",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/customer-commerce-operations-atlas-v0.1.0",
@@ -1428,7 +1431,7 @@
       "head_sha": "8619b04c04ce037bc39644a508f0e2b73ec7bef8",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/dao-governance-atlas-v0.1",
@@ -1444,7 +1447,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/delivery-control-plane-v1",
@@ -1452,7 +1455,7 @@
       "head_sha": "0301d0bb54299feaed3db9cfefaa6aae3c1bf0bf",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/development-platform-atlas-2026-12-26",
@@ -1468,7 +1471,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/digital-civilization-atlas-0.1",
@@ -1476,7 +1479,7 @@
       "head_sha": "06fa7e4865b93454f5f1c34e38cd3e191aa2d842",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/digital-competency-graph-0.2",
@@ -1484,7 +1487,7 @@
       "head_sha": "ab97cbc72c511825b3d2694cfc3ce955a4e6428c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/dropbox-knowledge-intake-v0.1.0",
@@ -1492,7 +1495,7 @@
       "head_sha": "61a2e2b6de510d8f0f0998e00c604c6aabbccedc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/duality-knowledge-observatory-v0.1",
@@ -1500,7 +1503,7 @@
       "head_sha": "5ef3587aea19ac0f331d8b3c48d81b48fe097317",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/duality-observatory-v0.2-concept-links",
@@ -1508,7 +1511,7 @@
       "head_sha": "eb5773b6626dc12950482729317bf332e0897643",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ebegp-iran-cash-to-saas",
@@ -1516,7 +1519,7 @@
       "head_sha": "30b0823b5af83e7cc9049fa017b3a0feedc584db",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ecee-python-compute-runtime",
@@ -1532,7 +1535,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ecp-2.0-clean-integration",
@@ -1548,7 +1551,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ecp-2.0-collaboration-operating-system",
@@ -1564,7 +1567,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/eid-electronics-identification-atlas-v0.1.0",
@@ -1572,7 +1575,7 @@
       "head_sha": "e27e3ce2e91cfd0a6ed3d91a4c9e7c24898a7997",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/eid-runtime-v0.2.0-integrated",
@@ -1580,7 +1583,7 @@
       "head_sha": "a435baea7c9d270fe4e0961418805d76b6213cbc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-aeds-atlas-v0.1.0",
@@ -1588,7 +1591,7 @@
       "head_sha": "1b22ce6756728fcbe0b248c19ad0bd729bfc26f0",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-analytics-inventory-mainline-2026-12-11",
@@ -1596,7 +1599,7 @@
       "head_sha": "5caa09c290616c6d873d4a5121dd4fedaf420473",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-archive-uploader-cli-2026-12-21",
@@ -1604,7 +1607,7 @@
       "head_sha": "522bdc14fa055acefe3b912b15defa4e6e6bcc76",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-artifact-archive-release",
@@ -1620,7 +1623,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-artifact-workbench-v0.1.0",
@@ -1628,7 +1631,7 @@
       "head_sha": "60919ca10243fd51b99ad812897b7f4a2df7199e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-bookforge-digital-publishing-v0.1",
@@ -1636,7 +1639,7 @@
       "head_sha": "c86d3851e329229cb61ccc80bde3db33a4c2b73d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-cse-cold-start-v0.1.0",
@@ -1644,7 +1647,7 @@
       "head_sha": "fc80aae575c4752861369f20f01101ff9c92e004",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-engineering-studio-foundation",
@@ -1652,7 +1655,7 @@
       "head_sha": "6312e2356daef98921f5fa4d3c8581402c88d802",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-execution-environment-catalog-v0.1",
@@ -1660,7 +1663,7 @@
       "head_sha": "76c3636856dea0c4ee38dfdd5321c563a6a4ca88",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-external-repository-intelligence-2026-12-19",
@@ -1668,7 +1671,7 @@
       "head_sha": "8cff9c9f02a55233e533fe9a672aff3970b91ff8",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-forge-operating-runtime-v1",
@@ -1676,7 +1679,7 @@
       "head_sha": "9f7909c804d0b0bee7c9798c07d96d6b9fd791ef",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-game-motion-runtime-foundry-2026-12-20",
@@ -1684,7 +1687,7 @@
       "head_sha": "f4d5822b38d6bcca7bf2f04b1a217cc69e013b0f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-identity-agent-companion",
@@ -1692,7 +1695,7 @@
       "head_sha": "dcdbf3220d8e8dfe9bd9d3eb1db2a41397e2bda9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-imageforge-offline-core",
@@ -1700,7 +1703,7 @@
       "head_sha": "b4a4838c9a724ee370e98c87543887ab5e7e4263",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-jaryan-creative-studio-v0.1",
@@ -1708,7 +1711,7 @@
       "head_sha": "4f9a635ef005c405c2c21e53a4e5680f6aed5fc5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-kai-world-companion",
@@ -1716,7 +1719,7 @@
       "head_sha": "ceb6882082ce4288cac759b60cb05732879d0f21",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-media-motion-foundry-v01",
@@ -1724,7 +1727,7 @@
       "head_sha": "cfe1a5265dc6eba229f4d45a5df23f7e4a0ca407",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-music-local-first-foundation",
@@ -1732,7 +1735,7 @@
       "head_sha": "c2c2633eb04b0ebdf9ac21d92cf1bbf7f70349fd",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-opportunity-radar-v0.1.0",
@@ -1740,7 +1743,7 @@
       "head_sha": "80bc5e6e31d5c37e4a1462320ca80d93c3064c99",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-powerbox-p30-engineering",
@@ -1748,7 +1751,7 @@
       "head_sha": "90818f9cbaca738147ab81666624207b003cfc1d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-qrx-universal-matrix-workbench",
@@ -1756,7 +1759,7 @@
       "head_sha": "14292ed271a9ad954f0a751cbc0fc5f4a2ef4296",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-wbr-three-runtime-foundation",
@@ -1764,7 +1767,7 @@
       "head_sha": "6b8573271c609a2e65c53c0bddf0f77dd33fc1cc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-workbench-web-v0.1",
@@ -1772,7 +1775,7 @@
       "head_sha": "60ef257f02daa6f88570cc5ce9263711a4caa984",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-world-gameplay-engine-v0.2",
@@ -1788,7 +1791,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-world-intelligence-v0.2",
@@ -1796,7 +1799,7 @@
       "head_sha": "94d60347ee45f441df1e3cdf4563b37d9078cd6b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-world-isometric-v0.1",
@@ -1804,7 +1807,7 @@
       "head_sha": "fa081e349b02d5ee6b0f9299bd56f065da8ee906",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ekta-world-retro-game-v0.1",
@@ -1820,7 +1823,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/electronics-digital-logic-processor-atlas",
@@ -1828,7 +1831,7 @@
       "head_sha": "384dfeb55012137650c8b94a505e561bc6e29ef5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/emew-android-workstation-foundation",
@@ -1836,7 +1839,7 @@
       "head_sha": "d78ffd96a7c5f3bf917986f3fa39bd7caa9815fc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/engineering-enablement-foundation-0.1.0",
@@ -1844,7 +1847,7 @@
       "head_sha": "977cf0e44098f6b8db492d04a977d8a02295a055",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/engineering-fabric-foundation-v0.1",
@@ -1852,7 +1855,7 @@
       "head_sha": "8c23285723870ab5c88cb9a3983776de1ff74567",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/engineering-guide-agent-0.1.0",
@@ -1860,7 +1863,7 @@
       "head_sha": "f2be20e598ca86437e3118082cfc411e775af7f2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/engineering-guide-team-ops-0.1.0",
@@ -1868,7 +1871,7 @@
       "head_sha": "16ca4467d375e67c24ef11e634ae6568dbb04b14",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/engineering-toolchain-atlas-2026-12-23",
@@ -1884,7 +1887,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/epf-01-pin-intelligence",
@@ -1892,7 +1895,7 @@
       "head_sha": "f14aba16c08e1d0f94add2511ba62003a23795ff",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/esia-reengineering-atlas-v0.1.0",
@@ -1908,7 +1911,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ewar-capability-control-plane-v0.1",
@@ -1916,7 +1919,7 @@
       "head_sha": "52a2b4784db9b53874a655bf55cb862ea8b6249e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/executable-knowledge-catalog-0.1.0",
@@ -1924,7 +1927,7 @@
       "head_sha": "f969e6765846b798571d3e4b9da74d0441ed0256",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/execution-catalog-schema-enforcement",
@@ -1932,7 +1935,7 @@
       "head_sha": "6df21932271b60cadae3084cc97fc1ef3c160d5d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/flujo-runtime-integration-v0-1-0",
@@ -1948,7 +1951,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ganjoor-acquisition-engine-v0.1.0",
@@ -1956,7 +1959,7 @@
       "head_sha": "05aa23e3437ab243edc3a3c08ea4f3c133340837",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ganjoor-knowledge-integration-v0.1.0",
@@ -1964,7 +1967,7 @@
       "head_sha": "66a82d0cf47e924740cf48639e9d3943850e5563",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ganjoor-source-ingestion",
@@ -1972,7 +1975,7 @@
       "head_sha": "88138fb98b14835eb3fd01c17e5b6d02e75cb0e3",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/git-ecosystem-repository-control-v0.1",
@@ -1980,7 +1983,7 @@
       "head_sha": "23a37374d484c81af411d68d2e50326d88546a00",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/git-remote-connectivity-v0.1",
@@ -1996,7 +1999,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/global-knowledge-foundation",
@@ -2012,7 +2015,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/global-platform-community-atlas-v0.1.0",
@@ -2020,7 +2023,7 @@
       "head_sha": "bd556d2f8719af2c8739aefc456dc26d18784624",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/global-technology-computing-atlas",
@@ -2028,7 +2031,7 @@
       "head_sha": "bcb2a5b39d1326acf33311925cd9827afa2eae30",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/h2ai-request-orchestrator-v0.1.0",
@@ -2044,7 +2047,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hardware-embedded-engineering-continuity",
@@ -2052,7 +2055,7 @@
       "head_sha": "42916798a90dc18d9a43a0ccb8c947887b855f0c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hawk300-rev02-current-main",
@@ -2060,7 +2063,7 @@
       "head_sha": "8112c767e2ca618147c96e4fc7ba4eae123cca48",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hdd-manual-scratch-instrument",
@@ -2068,7 +2071,7 @@
       "head_sha": "dba112a02805a23b36342ae472a355daeea12638",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hes-embedded-workbench-v1",
@@ -2076,7 +2079,7 @@
       "head_sha": "532cb3c29543b7ee30d3d55130e4109be0cfb25e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hes-hardware-architect-worker-skills-v0.1.0",
@@ -2084,7 +2087,7 @@
       "head_sha": "cccdc86d34eed84f58d6ac675f14685c496c4e44",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hes-plugin-orchestration-mainline-port",
@@ -2092,7 +2095,7 @@
       "head_sha": "50086fa6030bfb5f36478eaccff5a34af02f5fc5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hes-smart-building-automation-atlas",
@@ -2100,7 +2103,7 @@
       "head_sha": "59fb3948b49cb2064fd0db28399062c5fb7d9db8",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hexa-resource-aware-workbench-2026-12-24",
@@ -2116,7 +2119,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/huggingface-resource-worker",
@@ -2124,7 +2127,7 @@
       "head_sha": "7abefce586072a3d65ac3bd44bfcd17b65d3cf00",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/hypercompress-mvp",
@@ -2132,7 +2135,7 @@
       "head_sha": "94a6c48a96b4d79516ae8b04a8cb1200452d235e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ibdsa-atlas-foundation-v0.1",
@@ -2140,7 +2143,7 @@
       "head_sha": "818f7815551c04aaaed27c0bee40ff671266a940",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ici-android-share-target-v0.3",
@@ -2148,7 +2151,7 @@
       "head_sha": "39b7092a92f2422184c57d43b1a33158a1c39ee4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ici-instaloader-intelligence-v0.1.0",
@@ -2164,7 +2167,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ici-local-media-attach-ui-v0.5",
@@ -2172,7 +2175,7 @@
       "head_sha": "2b17f6c27851e0ec47e8ec54d0f2cba474031525",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ici-media-share-v0.4",
@@ -2180,7 +2183,7 @@
       "head_sha": "54c2be937e083b2829543de4fe03bf22da088724",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ici-multiplatform-acquisition-v0.1",
@@ -2188,7 +2191,7 @@
       "head_sha": "797fb8bfd27b85a6d9b3e4cd602beb159992a5eb",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/identifier-integrity-audit-v0.1",
@@ -2196,7 +2199,7 @@
       "head_sha": "81ad182f75e8f003bf4cc06df48d931af0705ec2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/instagram-content-intelligence-v0.1",
@@ -2204,7 +2207,7 @@
       "head_sha": "b3460c149c4b46b6e57cde161014003e449a8583",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/internet-resource-acquisition-engine-v0.1.0",
@@ -2212,7 +2215,7 @@
       "head_sha": "3e106791884ce77e37cc677753d5c17905bd9e55",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/invention-factory-capability-discovery-portfolio",
@@ -2220,7 +2223,7 @@
       "head_sha": "23b5b3b18b3d4b9eb359b9a65d02a3fafde6dd4c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/invention-factory-evidence-registry-v0.2",
@@ -2228,7 +2231,7 @@
       "head_sha": "00582b712f2d1125c1c4532d68211d48c7c3d1b6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/invention-factory-portfolio-v0.1",
@@ -2236,7 +2239,7 @@
       "head_sha": "da61b69e0f8f84d8732e0a2ccee1a7133f5ff8c0",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-creative-studio-api-v0.3",
@@ -2244,7 +2247,7 @@
       "head_sha": "84cd9d87b686e07aa3eb174bf84cfbded2a69e57",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-creative-studio-project-store-v0.2",
@@ -2252,7 +2255,7 @@
       "head_sha": "313efe4024b6828ffb807ab98140dfdeffe1d02d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-crx-foundation-0.1.0",
@@ -2260,7 +2263,7 @@
       "head_sha": "d4145b17a26fbc6771db5b9db7e94789a8e95cf1",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-intelligent-browser-runtime-mvp",
@@ -2268,7 +2271,7 @@
       "head_sha": "7e33da83f88c851bc1a986553ec92868502afac1",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-orchestration-unification-v0.1.0",
@@ -2276,7 +2279,7 @@
       "head_sha": "1c32a2d53be259d567bed8eee73adf8687c8cb8b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-policy-process-adapter",
@@ -2284,7 +2287,7 @@
       "head_sha": "a4d5053f5b5f4a73c73705429ac519f97ee1deab",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-realityprobe-chatgpt-v0.1.1",
@@ -2292,7 +2295,7 @@
       "head_sha": "2f43c30cdd52286619f637057eb35689b94d6749",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-realityprobe-v0.1.0",
@@ -2300,7 +2303,7 @@
       "head_sha": "e30aa139e10d1c87d7275342a7892ab474224152",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-realityprobe-v0.2.0",
@@ -2308,7 +2311,7 @@
       "head_sha": "2e69441f9bff27f3c195aaa69cf2e9591d72d01f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/jaryan-workstation-foundation",
@@ -2316,7 +2319,7 @@
       "head_sha": "189a4b191acd2bd1a913737ed581c3f2b31399a3",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/knot-engineering-foundation",
@@ -2324,7 +2327,7 @@
       "head_sha": "e260cbd22ac30942e05af464d5003c7eb4f481ab",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/knot-join-semantics",
@@ -2332,7 +2335,7 @@
       "head_sha": "5b540594bb26fb8bc23752425625feeec40aa9ea",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/knowledge-graph-explorer-v0.1.0",
@@ -2340,7 +2343,7 @@
       "head_sha": "94536d0b5c790b7cc51520f842f8caff96a0bb5c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/knowledge-intelligence-fabric-v0.1",
@@ -2348,7 +2351,7 @@
       "head_sha": "a7eefe0894ec0e7908f55d471612ecb1d5d1da13",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/knowledge-intelligence-rag-mcp-foundation-v0.1.0",
@@ -2356,7 +2359,7 @@
       "head_sha": "cc9550ec60df21746bd883a0b0cce1a2d9df41f5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/knowledge-library-lexicon-reference-system",
@@ -2364,7 +2367,7 @@
       "head_sha": "309f4b53233fe0c042c5c0c79effb82eb3ff2755",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/knowledge-repository-harvester-100",
@@ -2372,7 +2375,7 @@
       "head_sha": "5b8c0a4ad0f6c9dac2d71344e15901c6bfacb120",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/language-systems-atlas-v0.1",
@@ -2380,7 +2383,7 @@
       "head_sha": "ed8ce06dc2e7201d49b24883896c86512b41b8cc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/life-systems-atlas-0.1.0",
@@ -2388,7 +2391,7 @@
       "head_sha": "875b11b5e3710879784a383b8bab8ea9792b0ad9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/life-systems-atlas-phase-2",
@@ -2396,7 +2399,7 @@
       "head_sha": "da7e0db0a717a01321e01863814808e9907ba4c4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/local-file-draft-editor-2026-12-13",
@@ -2404,7 +2407,7 @@
       "head_sha": "1c2f28e2be404438197319ba2a2bb19b282100f9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/local-inference-gateway",
@@ -2412,7 +2415,7 @@
       "head_sha": "57525c2e970a1b36ca8d3a184041c1c1d925fe57",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/local-source-tools-import-2026-12-13",
@@ -2420,7 +2423,7 @@
       "head_sha": "3e94a129a5f3c4b7bdde36164fd4badb9d63bde2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/local-source-workbench-2026-12-13",
@@ -2428,7 +2431,7 @@
       "head_sha": "23a25f1f3e9fedb1481066787324be144ce5a9de",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/media-foundry-execution-blueprint",
@@ -2436,7 +2439,7 @@
       "head_sha": "21c0ee80ac87be44e6ff088f858c3c48fa95d672",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/meysam-identity-vault-v2",
@@ -2444,7 +2447,7 @@
       "head_sha": "0e727005f512ebdbbd5061117a456accaadacad7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/miv-evidence-claims-adapter",
@@ -2452,7 +2455,7 @@
       "head_sha": "ca341878010b6a43d92b18e7b75ac7a397dc4a9a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/miv-local-professional-network",
@@ -2460,7 +2463,7 @@
       "head_sha": "6b8ca6416478d0d704eeb223d4311e97862bed36",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/miv-network-profile-and-relationships",
@@ -2468,7 +2471,7 @@
       "head_sha": "86c4147a48bbe676b516d545180077bdbc76c567",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/miv-network-profile-and-relationships-v2",
@@ -2476,7 +2479,7 @@
       "head_sha": "75d374f4f203f1cdbc8dca2e8c2c461bad675f5c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/miv-open-source-and-durable-engine",
@@ -2484,7 +2487,7 @@
       "head_sha": "f5d9a791586142eca85fe2f2b4730a1331d0d7c9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/nemati-pulse-production-twin",
@@ -2500,7 +2503,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/neon-frontier-vertical-slice",
@@ -2516,7 +2519,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/neurocognitive-atlas-v1",
@@ -2524,7 +2527,7 @@
       "head_sha": "4352361cd998c034ed7ca89b8fb6a0c5f570b6dc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/neurocognitive-intuition-nutrition-atlas-v1",
@@ -2540,7 +2543,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/nextadmin-offline-atlas-2026-12-23",
@@ -2556,7 +2559,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/nvidia-computational-engineering-atlas",
@@ -2564,7 +2567,7 @@
       "head_sha": "395c2a7c82f89bd4cfd077dc011b6e4772e79269",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/offline-dependency-manifest",
@@ -2572,7 +2575,7 @@
       "head_sha": "5d935019d53e2f613f1c7c84e61814d668a17bf2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/offline-first-capability-core",
@@ -2580,7 +2583,7 @@
       "head_sha": "0448734bba04857794f76f7f52ea184b07afdf5a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/offline-vault-manager-v1",
@@ -2588,7 +2591,7 @@
       "head_sha": "b1755a78fe2ae6817edbb10fee4d3f4072d16c12",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/offline-wheelhouse-hardening",
@@ -2596,7 +2599,7 @@
       "head_sha": "ed977a04b0a47fb991fecf64fe54e23107a23a50",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/omnimind-role-charter-v0.1",
@@ -2604,7 +2607,7 @@
       "head_sha": "d5ed31fef6732ca4c60e5f9e0aeb333ebcef011d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/omnimind-role-charter-v0.1-rebased",
@@ -2612,7 +2615,7 @@
       "head_sha": "3865feca9563ad63da9ec4cd00fc50f991695857",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/omnimind-v0.2-current-main",
@@ -2628,7 +2631,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/omnimind-v0.2.1-current-main",
@@ -2644,7 +2647,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/orbit-to-karaj-cinematic-web",
@@ -2660,7 +2663,7 @@
           "base": "feat/universal-creative-production-atlas"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/orchestration-atlas-v0.1.0",
@@ -2668,7 +2671,7 @@
       "head_sha": "51557baf5bbd2a7a4dd1c8ed041af3abd778be68",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/paper-print-color-atlas-v0.1",
@@ -2676,7 +2679,7 @@
       "head_sha": "e61fc9f23acd245f10faf828151b3dd4fa52a022",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/persistent-project-execution-2026-12-23",
@@ -2692,7 +2695,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/physical-intelligence-source-assets",
@@ -2700,7 +2703,7 @@
       "head_sha": "6055e8761ba08bc7c8207d7c5a58f4ac37e8c8f5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/physical-intelligence-visual-discovery-v0.1",
@@ -2708,7 +2711,7 @@
       "head_sha": "4d0abb2c6d7daf2e839513204cfffe46fe4857fa",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/platform-zip-import-and-docs",
@@ -2724,7 +2727,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/pmcs-project-control-evaluation-0.1.0",
@@ -2732,7 +2735,7 @@
       "head_sha": "d5a1df4358fe4b6d60cb789fe0acd335eafb4216",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/poetic-engineering-atlas-v0.1",
@@ -2740,7 +2743,7 @@
       "head_sha": "30bfe7b59e57ef87899cd97b5cc27bb4b75d7f67",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/powerbox-p30-current-main",
@@ -2748,7 +2751,7 @@
       "head_sha": "ca291da9364e504fa3c0de3cfd2a144f8c664178",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/processing-adapter-contracts-v0.1.0",
@@ -2756,7 +2759,7 @@
       "head_sha": "fcba5a0ab81cbcb062f3d73fd1b7b2d6275b50d7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/processing-engine-runtime-v0.1.0",
@@ -2764,7 +2767,7 @@
       "head_sha": "3916157288c0dcba66328419ba49c00a85b2c2b2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/processing-engine-runtime-v0.1.1",
@@ -2772,7 +2775,7 @@
       "head_sha": "d27e2d7b29173646bcd2f8cecfc3eb262a89b5c4",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/qr-fast-response-v0.1.0",
@@ -2780,7 +2783,7 @@
       "head_sha": "9a047411271e6c58e3adf2a0b5bf0bbf7d80bc9d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/rag-ecosystem-atlas-v0.1.0",
@@ -2788,7 +2791,7 @@
       "head_sha": "2338ac18d7acc7d7677efeb3658da8465125647c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/repository-intelligence-assessment-v1",
@@ -2796,7 +2799,7 @@
       "head_sha": "004809515d08b488a473b2c7a9fd5bf806486364",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/repository-intelligence-gitingest-gitdiagram",
@@ -2804,7 +2807,7 @@
       "head_sha": "2cbc875008fc919208b73a9957a3091830cd813d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/resource-registry-release-mainline",
@@ -2820,7 +2823,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/resource-storage-release-pipeline-2026-12-21",
@@ -2828,7 +2831,7 @@
       "head_sha": "4aa71a0a5edc35d38d73e5c388aae89b3d513521",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/resources-acquisition-artifact-index-2026-12-21",
@@ -2836,7 +2839,7 @@
       "head_sha": "b8c44eb93ea9a8b28f554f77bca1f19c93ad96e0",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ringforge-recursive-exploration",
@@ -2852,7 +2855,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/rka-external-repository-adapters-2026-12-23",
@@ -2868,7 +2871,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/robotics-manufacturing-factory-0.1.0",
@@ -2876,7 +2879,7 @@
       "head_sha": "382af84cc5a131483acbce1bd7a869b29cb7057b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/scientific-engineering-atlas-foundation",
@@ -2884,7 +2887,7 @@
       "head_sha": "975c05e5137dec1c793fe3d4384b01b49bbd8e0e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/semantic-integrity-integration-v0.1.0",
@@ -2892,7 +2895,7 @@
       "head_sha": "26957308206ba2fdad53f94be65a1f713bc92b9e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/semantic-integrity-integration-v0.1.1",
@@ -2900,7 +2903,7 @@
       "head_sha": "700269e4a9e0c44b023f3688cad0ed96235f0258",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/sheed-forge-inference-shell-0.1.0",
@@ -2908,7 +2911,7 @@
       "head_sha": "463b0bf5e718bdad568dc3c762c8d44ad47348e7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/sheed-powerhub-design-baseline",
@@ -2916,7 +2919,7 @@
       "head_sha": "3b86b1e7a7e8681d0c9d93ece181ef1af1b2aefb",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/signal-noise-code-film",
@@ -2932,7 +2935,7 @@
           "base": "feat/universal-creative-production-atlas"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/smpa-canonical-concepts-v1",
@@ -2940,7 +2943,7 @@
       "head_sha": "ebbbb3403bf3a00815628f712b4661f59241cc0b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/social-platform-connectors-v0.1.0",
@@ -2948,7 +2951,7 @@
       "head_sha": "37c2ba8d7d8db0eefdb552a21d6cd1047ff7b948",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/software-intelligence-atlas-v0.1",
@@ -2956,7 +2959,7 @@
       "head_sha": "7ae77c320d2aa1414e7359671ec6cc57da5bda3e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/sonic-production-lab-v0.1",
@@ -2964,7 +2967,7 @@
       "head_sha": "3cc0d4e438d52ea06ef42473b5a026b4f4726974",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/source-compute-atlas-acquisition",
@@ -2972,7 +2975,7 @@
       "head_sha": "66df3c3824179b6e518b2d468804f9159cb281e3",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/source-huggingface-model-acquirer",
@@ -2980,7 +2983,7 @@
       "head_sha": "fb98d5f2283582db0d0d5c67076af9465cf2959a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/source-rake-engine-2026-12-20",
@@ -2988,7 +2991,7 @@
       "head_sha": "fe9c50fe08324438ef75f51490beef048b4ab89b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/source-registry-foundation",
@@ -2996,7 +2999,7 @@
       "head_sha": "a73853db988d9ac8d94c1c8474735cee6f193e9b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/stickerforge-pipeline",
@@ -3004,7 +3007,7 @@
       "head_sha": "9e2b1623816bbafa034a33d1c8b281f9fa00c1d9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/systems-graphs-vectors-signals-atlas-v0.1",
@@ -3012,7 +3015,7 @@
       "head_sha": "ca6fba5c2158b0d80d88f498739ed400b91ce525",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/technology-powerhouse-2040-foundation-v0-1-0",
@@ -3020,7 +3023,7 @@
       "head_sha": "953c6ac40cd6a066a4e1242fb170559d9da2b6c1",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/telegram-theme-publishing-engine-v0.1.0",
@@ -3036,7 +3039,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/termux-mcp-bridge-v0.1.0",
@@ -3044,7 +3047,7 @@
       "head_sha": "4809eefd3361e691d55ee49de1615ca0ff570b2d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/uapge-application-builder-v0.2",
@@ -3052,7 +3055,7 @@
       "head_sha": "86fe56a1de4747f0c11108465ccd3c8271519815",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/uapge-application-packaging-foundation",
@@ -3060,7 +3063,7 @@
       "head_sha": "3239d021eb67daa0936c9f47e25b0d8b5c53b087",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/uapge-website-factory-atlas-federation-v0.1.0",
@@ -3076,7 +3079,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucap-universal-ai-accessibility-v0.1.0",
@@ -3084,7 +3087,7 @@
       "head_sha": "e0fb74e7334223dfc745cafdfd69a01fc146668f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-context-runtime-v0.3",
@@ -3100,7 +3103,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-context-runtime-v0.3-final",
@@ -3116,7 +3119,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-context-runtime-v0.3-review",
@@ -3132,7 +3135,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-narrative-temporal-context-v0.2",
@@ -3140,7 +3143,7 @@
       "head_sha": "7f6950e4838a750659a4006649177823057a0a6e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-runtime-v0.1",
@@ -3148,7 +3151,7 @@
       "head_sha": "9ebadeff573b2d6312dc88eaceba36b92e6c2674",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-runtime-v0.1-mainline",
@@ -3156,7 +3159,7 @@
       "head_sha": "4d405a4c67521923ede33c9001517f3bf2b6b5b8",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-universal-canonical-memory",
@@ -3164,7 +3167,7 @@
       "head_sha": "bee000a09dda23ef7ae9d92c9247a4cb771d4392",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/ucm-universal-canonical-memory-mainline",
@@ -3172,7 +3175,7 @@
       "head_sha": "da6794f9652669d59104ed95529cac803eb106b2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/uddf-device-driver-framework-v0.1.0",
@@ -3180,7 +3183,7 @@
       "head_sha": "0e108a8440af4348c1cfe8afc1cc0e3e8664cd12",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/uka-cross-disciplinary-expansion-2026-12-23",
@@ -3196,7 +3199,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/uka-sport-movement-health-atlas-v1",
@@ -3204,7 +3207,7 @@
       "head_sha": "b2c36981e1c81376e7d4a4f927e5f677c787f98e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/unclassified-technical-source-atlas-2026-12-23",
@@ -3220,7 +3223,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/unified-repository-consolidation-foundation",
@@ -3228,7 +3231,7 @@
       "head_sha": "b2e0c1b0af7db10dff4c72dcb8b7bcb8df3b88d5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-capability-execution-fabric",
@@ -3236,7 +3239,7 @@
       "head_sha": "8830c76aa701976fcdf80f68deaddb00467a5e52",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-creative-production-atlas",
@@ -3252,7 +3255,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-engineering-lab-v0.1.0",
@@ -3260,7 +3263,7 @@
       "head_sha": "30e75d62e61e47e05b7c10928eecdc88cb554df7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-knowledge-atlas-v1",
@@ -3268,7 +3271,7 @@
       "head_sha": "1539c49b6d2e3debf7cef8362ea1d5210a2a1385",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-localos-mvp-0.1.0",
@@ -3276,7 +3279,7 @@
       "head_sha": "8b875c3eb6f0b1451b736d35df2ddc43aaf48c93",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-repository-platform",
@@ -3284,7 +3287,7 @@
       "head_sha": "e6d86cf3ba37e26110955d00db4cfdb80abf1709",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-workbench-foundation-v0.1",
@@ -3292,7 +3295,7 @@
       "head_sha": "fbf0b01de5c0be7c9e8fbfcc329502e04aea0bd6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/universal-workbench-integration-architecture-v0.1.0",
@@ -3300,7 +3303,7 @@
       "head_sha": "7d1a3cad2eb86edaf2c05fccc46971fa28635df6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/upload-post-provider-adapter-v0.1.0",
@@ -3316,7 +3319,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/usef-universal-system-enterprise-framework",
@@ -3332,7 +3335,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/vazir-next-bilingual-type-system",
@@ -3340,7 +3343,7 @@
       "head_sha": "044af66f2b468f3d0aeb48e1e2098628a6d7ae8b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/via-dropbox-metadata-intake-current-main",
@@ -3348,7 +3351,7 @@
       "head_sha": "0fc8ccf3bece8ec648454ce9d8d03288e3399f73",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/via-dropbox-revision-safe-intake-v1",
@@ -3356,7 +3359,7 @@
       "head_sha": "b3c1093d466fbd006f4ae5403d25f00f96a20e0f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/via-visual-resource-catalog-v0.1",
@@ -3372,7 +3375,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/via-visual-resource-catalog-v0.1-rebased",
@@ -3388,7 +3391,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/vibe-brand-engineering-atlas-v0.1",
@@ -3404,7 +3407,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/vide-crawler-fabric-v0.2",
@@ -3420,7 +3423,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/vide-universal-hybrid-engine-v0.1",
@@ -3436,7 +3439,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/vision-intelligence-agent-foundation",
@@ -3444,7 +3447,7 @@
       "head_sha": "c740c434ba0664a9623a7da46e5a371eebc175ab",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/vision-intelligence-agent-foundation-v2",
@@ -3452,7 +3455,7 @@
       "head_sha": "e306b5746f83c05b5eb5f99bab1289f7ef4cac32",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/wasm-wire-art-schematic-v0.1.0",
@@ -3460,7 +3463,7 @@
       "head_sha": "d2e410e63fb779e96c4edf05f534441b2550bc0b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/web-template-gallery-takrazm-v0.1.0",
@@ -3476,7 +3479,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/website-maker-engineering-atlas-v0.1.0",
@@ -3492,7 +3495,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/what-why-how-studio-clean",
@@ -3508,7 +3511,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/what-why-how-studio-v0.1",
@@ -3524,7 +3527,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/workbench-forge-board-v1",
@@ -3532,7 +3535,7 @@
       "head_sha": "970541502dcae7ff1e55cfeb5ad4bd1278f62472",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/writing-system-v1",
@@ -3548,7 +3551,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feat/yeksoo-impact-intelligence-v0.2.0",
@@ -3556,7 +3559,7 @@
       "head_sha": "dc4e0198ba36017e672fb46998078219935f46a7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/capability-continuity-v0.1",
@@ -3564,7 +3567,7 @@
       "head_sha": "bce7e6f2eb8abe9a46e66f5e4245e6d33e26a306",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/content-distribution-ecosystem-v0.1.0",
@@ -3572,7 +3575,7 @@
       "head_sha": "a50ca6cd454a80c837ec4e4956f7ee698bd01131",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/content-operations-local-mvp-v0.1.0",
@@ -3580,7 +3583,7 @@
       "head_sha": "84a19480c20dfe06de5c5b682705d25c6a1d77e2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/darbast-contract-validator-v0.2",
@@ -3588,7 +3591,7 @@
       "head_sha": "c3fba3f34179cb0dc3a9e15caf20628343b22580",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/darbast-registry-crosswalk-v0.3",
@@ -3596,7 +3599,7 @@
       "head_sha": "5a76e5aa3e9b8b13c456ca76a2f93f72a4565b5c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/eee-capability-engineering",
@@ -3604,7 +3607,7 @@
       "head_sha": "7eeeb76bad1e2b2e3884733455a7fa9fea82c1fb",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/ekta-fontlab-foundation-2026-12-19",
@@ -3612,7 +3615,7 @@
       "head_sha": "f181aeaf12a4009ca11c75489879acf6cdf387e6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/ekta-traceability-contracts-2026-12-09",
@@ -3620,7 +3623,7 @@
       "head_sha": "ef6c6f2d67e55ebeb6039f25e78c6ff248c48525",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/esnr-v0.1.0",
@@ -3628,7 +3631,7 @@
       "head_sha": "04228ee174411d1d5cd61a5839fee41c46c20889",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/fontlab-continuity-and-validation-2026-12-19",
@@ -3636,7 +3639,7 @@
       "head_sha": "e6aef176d2c4b5f888049c74549af8f516147653",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/fontlab-engine-pipeline-2026-12-19",
@@ -3644,7 +3647,7 @@
       "head_sha": "4318d5b496c7a996ad245bd5fbf03995f908c7eb",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/fontlab-full-stack-2026-12-19",
@@ -3652,7 +3655,7 @@
       "head_sha": "8b09ba1f22b644026c079571496735e257042b55",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/fontlab-full-stack-2026-12-19-v2",
@@ -3660,7 +3663,7 @@
       "head_sha": "f2d375e942fa753b614ffbbaf8f50c123ba4202d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/gamefoundry-foundation",
@@ -3676,7 +3679,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/jaf-local-cli-v0.1",
@@ -3684,7 +3687,7 @@
       "head_sha": "a7ff05258d41fc51b5cd7824af0ee76d58204658",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/jaryan-android-forge-v0.1",
@@ -3692,7 +3695,7 @@
       "head_sha": "470b24eed1d8dac2d93d6a04e90452a25d39a3be",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/pamga-persian-geometry-atlas",
@@ -3700,7 +3703,7 @@
       "head_sha": "69e71297d8b6956b32df773061ca529539f2cb5b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/polyglot-engineering-v0.1.0",
@@ -3708,7 +3711,7 @@
       "head_sha": "81fe7597cea3604f14f1fd71c1b19e11c4bde122",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/telegram-connector-v0.1",
@@ -3716,7 +3719,7 @@
       "head_sha": "599313463aad1d0dc48393cc789b496efa12946c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/texture-pattern-atlas-0.1.0",
@@ -3724,7 +3727,7 @@
       "head_sha": "b558b61a428211e56b7336af023c938e3db7b4e1",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "feature/wpea-wordpress-atlas-0.1.0",
@@ -3740,7 +3743,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/agent-skills-research-id-declaration",
@@ -3748,7 +3751,7 @@
       "head_sha": "9eeb698cf221b1ca3e32f07143694b6706b5276b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/catalog-id-identity-2026-12-20",
@@ -3756,7 +3759,7 @@
       "head_sha": "406cbe65022a6d9919530b5f7251b8a75e23ed99",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/ci-impact-baseline-first-push",
@@ -3772,7 +3775,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/darbast-registry-crosswalk-rebased-v0.3.1",
@@ -3780,7 +3783,7 @@
       "head_sha": "ec5050f0ef6aef6aaa3ec20d89a1f8216ccd1daa",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/design-vault-scoped-validation",
@@ -3788,7 +3791,7 @@
       "head_sha": "73a83c4e7ab257e81fecb7009681ee4f0f0b348c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/execution-capability-catalog-contract-2026-12-11",
@@ -3796,7 +3799,7 @@
       "head_sha": "c01117c38c055830d779c5d8890a0fce19f308e6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/pmcs-canonical-id-declarations",
@@ -3804,7 +3807,7 @@
       "head_sha": "1f8ecb3c2ffd398a7b4e01c6beb7e6df480ede51",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/processing-adapter-side-effects-contract-2026-12-11",
@@ -3812,7 +3815,7 @@
       "head_sha": "6e50165aff6b6b4f0be467e4ead1691a47b64c1c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/release-publication-governance-2026-12-26",
@@ -3828,7 +3831,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/repo-intelligence-output-boundary",
@@ -3836,7 +3839,7 @@
       "head_sha": "a415ca492a933b58e222e83c2b1221f383292ca8",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/repository-assessment-transient-retries",
@@ -3852,7 +3855,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/repository-consolidation-identifier-integrity-v0.1.1",
@@ -3860,7 +3863,7 @@
       "head_sha": "f7fc5a9ada59e440aa95b11dcc5ef8781b08768c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/repository-platform-pages-enablement",
@@ -3876,7 +3879,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/repository-platform-pages-gate",
@@ -3892,7 +3895,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/runtime-search-test-result-window",
@@ -3908,7 +3911,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/semantic-relationship-graph-2026-12-15",
@@ -3916,7 +3919,7 @@
       "head_sha": "c3a8136eb5bd51d2e80346f0262cd31a5bd2daf9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/source-acquisition-batch-offset",
@@ -3924,7 +3927,7 @@
       "head_sha": "d247b6fd585ea7115f596e6a30e4dc758f85700c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/source-ledger-concurrent-push",
@@ -3940,7 +3943,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/source-profile-membership",
@@ -3948,7 +3951,7 @@
       "head_sha": "b8e2b847c48f16af7446b10e0a28cfa53c6ee920",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/source-streaming-download",
@@ -3956,7 +3959,7 @@
       "head_sha": "2b8d9b39faba97a01dee9fd92a4425cbcc6aa35c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/ttcpe-reproducible-archives",
@@ -3972,7 +3975,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "fix/uddf-integration-after-localos-merge-v0.1.1",
@@ -3980,7 +3983,7 @@
       "head_sha": "1adbbec59cc5bc2fd65a1f72378bf83df7018385",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integrate/atlas-of-atlases-mainline-20261219",
@@ -3988,7 +3991,7 @@
       "head_sha": "a5ae0b9c55ac60da59b3536254501591a708524f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integrate/emew-atlas-mainline-20261219",
@@ -3996,7 +3999,7 @@
       "head_sha": "9ab5ab696a81b1a9e69f243a2c6f6bfb3b5e6b72",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integrate/emew-mainline-v2-20261219",
@@ -4004,7 +4007,7 @@
       "head_sha": "3f6e57081e567240bb558b85f7e544466d2fb3e3",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/3dcap-capture-reconstruction-v0.1",
@@ -4012,7 +4015,7 @@
       "head_sha": "bd5caf086e4cfffd12a803b3f82a6786d97f42ff",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/3dcap-mainline-v0.1",
@@ -4020,7 +4023,7 @@
       "head_sha": "8a8a986fbd94e22b2441fda4e290cde904e4412b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/commercial-evidence-refresh-2026-12-11",
@@ -4028,7 +4031,7 @@
       "head_sha": "50246de81e04ecbb44b444343b92b3f9fd403b86",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/commercial-hardening-v0.3.0",
@@ -4036,7 +4039,7 @@
       "head_sha": "9e2b7e98eeaac4bf4efab41c5844749aecccd85c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/commercialization-reconcile-2026-12-11",
@@ -4044,7 +4047,7 @@
       "head_sha": "9c759587016028240cbc283483578c6075baf071",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/coordination-baseline-2026-12-11",
@@ -4052,7 +4055,7 @@
       "head_sha": "fc158c14a65417bd34cb4ff61862249d1e619563",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/coordination-refresh-2026-12-11",
@@ -4060,7 +4063,7 @@
       "head_sha": "ee900eb4542581647b0866977c2e93059b6bda77",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/coordination-refresh-v2-2026-12-11",
@@ -4068,7 +4071,7 @@
       "head_sha": "6ef7761cf64374c0fb4e65966204499a31f624ce",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/creative-project-store-current-main",
@@ -4076,7 +4079,7 @@
       "head_sha": "4090877b61ca2362ed9e12c877c308d17e32005d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/creative-studio-api-current-main",
@@ -4084,7 +4087,7 @@
       "head_sha": "6025b444ec0ceec21656f0e32bf89bd05222c9b1",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/darbast-context-mainline",
@@ -4092,7 +4095,7 @@
       "head_sha": "d4bfb2d0f9ec15b6d7703271eb369eeab972ee66",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/eid-runtime-v0.2.0-mainline",
@@ -4100,7 +4103,7 @@
       "head_sha": "cf02f31e6d48fd85f66cc0eaefb942f9f2ddd19c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/eid-runtime-v0.2.0-mainline-v2",
@@ -4108,7 +4111,7 @@
       "head_sha": "b55bf37fec9668644db7c934e3d30edef7ce2593",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/ekta-world-kai-combined",
@@ -4116,7 +4119,7 @@
       "head_sha": "fee12669029378ddadcb1bd57b9285162ce5496d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/executable-knowledge-catalog-mainline",
@@ -4124,7 +4127,7 @@
       "head_sha": "658076784e42875d95856008ecaff44f00b19165",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/github-docs-source-v1",
@@ -4132,7 +4135,7 @@
       "head_sha": "b3503726d11ca50097cee2ab3017de62f8a0d32b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/gtc-hardware-atlas-2026-11-24",
@@ -4140,7 +4143,7 @@
       "head_sha": "464cc8fda8bd8a498c53c4d593e8afe5efecc248",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/jaryan-device-compatibility-2026-12-11",
@@ -4148,7 +4151,7 @@
       "head_sha": "9321e45541627e702fe743a9117138c35103bd3f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/jaryan-policy-process-adapter-current-main",
@@ -4156,7 +4159,7 @@
       "head_sha": "0ede18f77caabd8882a9c1209d6a1bbe774eeb82",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/knot-foundation-current-main",
@@ -4164,7 +4167,7 @@
       "head_sha": "2201a51a64eac19aeef1396a98ede9bd96629908",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/pmcs-current-main-2",
@@ -4172,7 +4175,7 @@
       "head_sha": "d00a28fb592c34d73ebf32ac8cc0e7cb4f19b135",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/pmcs-current-main-2026-12-11",
@@ -4180,7 +4183,7 @@
       "head_sha": "347f1c1e97f0837c6861380c397409779849e7a5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/pmcs-current-main-v0.1.1",
@@ -4188,7 +4191,7 @@
       "head_sha": "e63ae3b83d2466d5bf0af5d03f7b3abcbcff3ae1",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/pmcs-reconciled-2026-12-11",
@@ -4196,7 +4199,7 @@
       "head_sha": "58a1ad2bcd99c31baac2e9677aab1e3119bc8292",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/processing-adapter-runtime-final",
@@ -4204,7 +4207,7 @@
       "head_sha": "5fe56d064940cbca45be15dc983e60530c6afc43",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/processing-adapter-runtime-mainline",
@@ -4212,7 +4215,7 @@
       "head_sha": "29b857eb0c8ae9b6f4d9c00a6d089797544d233f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/rebased-pr-batch-2026-12-02",
@@ -4220,7 +4223,7 @@
       "head_sha": "4983964aef4d148ec09248d84f8e6d10c65abf73",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/reference-assurance-final",
@@ -4228,7 +4231,7 @@
       "head_sha": "e155a1be17831c0ad782b92fcca9466eb36f742b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/reference-assurance-mainline-2026-12-11",
@@ -4236,7 +4239,7 @@
       "head_sha": "f384dfd340c07d5c3650b36b8d4e32894e2b26d6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/scientific-atlas-reconcile-2026-12-11",
@@ -4244,7 +4247,7 @@
       "head_sha": "397ad0a651497d1c314f7f3e4d81d29539bc0e55",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/semantic-integrity-final",
@@ -4252,7 +4255,7 @@
       "head_sha": "e6100aa09a88e5363ac5ac3651da038573108636",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/semantic-integrity-final-v2",
@@ -4260,7 +4263,7 @@
       "head_sha": "740539f7a574f6a5fb22517dada3e1ec699ca7b9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/uddf-current-main-v0.1.1",
@@ -4268,7 +4271,7 @@
       "head_sha": "99ef5ec7b44ac92f29a49e449bb8a9276784d26a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/upds-documentation-architecture",
@@ -4276,7 +4279,7 @@
       "head_sha": "64e60a34c76ea2be54bc624699590866f8715fd2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/upds-independent-continuity",
@@ -4284,7 +4287,7 @@
       "head_sha": "440c65d644e722e48dbbe5cf4d97e88c974d09be",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/workstream-registry-current-main",
@@ -4292,7 +4295,7 @@
       "head_sha": "14bb1e2d58fcee0352baf6f7900ed02349b6e28e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/workstream-registry-final",
@@ -4300,7 +4303,7 @@
       "head_sha": "958cc6bc820c089a59eaa347e7a3f510cffa75a2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/workstream-registry-mainline",
@@ -4308,7 +4311,7 @@
       "head_sha": "a4445e92b7c88ff733c9d4e82ac69e5e103862d3",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/workstream-registry-refresh-2026-12-11",
@@ -4316,7 +4319,7 @@
       "head_sha": "fd89406016cebe8739e60846a8ab325b793cd497",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "integration/workstream-registry-refresh-2026-12-11-v2",
@@ -4324,7 +4327,7 @@
       "head_sha": "1218764f9a0f7f97a5087e072fb7c2d06b24eb47",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "jaryan/workstation-v0.1",
@@ -4332,7 +4335,7 @@
       "head_sha": "ba3708504e853266b8ac57670f500ad4a833b5b2",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "jaryan-os/foundation-v0.1.0",
@@ -4340,7 +4343,7 @@
       "head_sha": "fd8b0b0ec6ad705cb808bbb744a5a62050b9bc30",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "knowledge/engineering-organization-v1",
@@ -4348,7 +4351,7 @@
       "head_sha": "bf759902809282713d2c2a9354070132d702a150",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "knowledge/independent-concept-series-rebuild-2026-12-15",
@@ -4356,7 +4359,7 @@
       "head_sha": "d5f0ed5efdb81704d2f85c459b431224626e0ee9",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "knowledge/semiconductor-atlas-expansion-v0.2.0",
@@ -4364,7 +4367,7 @@
       "head_sha": "44f8e0a859224b474e687bd8a6c715cebfc76e25",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "knowledge/semiconductor-device-records-v0.3.0",
@@ -4372,7 +4375,7 @@
       "head_sha": "38bb2d4460723d62c2069758ac5dacfbd0e8f33d",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "knowledge/semiconductor-family-expansion-v0.4.0",
@@ -4380,7 +4383,7 @@
       "head_sha": "eed7d458861459fdc84597fc874fc79f516c91df",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "knowledge/semiconductor-processor-atlas-v0.1.0",
@@ -4388,7 +4391,7 @@
       "head_sha": "ab9d59b557d4c15b2d0a6725e1d60e61754be74e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "knowledge/usdo-ontology-foundation",
@@ -4396,7 +4399,7 @@
       "head_sha": "71861fa8cd7b1f8d95ca4eef5010db74f11404a5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "methodology/epidm-parallel-execution-profile",
@@ -4412,7 +4415,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "ops/hf-source-acquisition-run-2026-12-20",
@@ -4420,7 +4423,7 @@
       "head_sha": "dabb36e81b388680cac6ec67dbc8f24bd399c383",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "orchestration/ekta-canonical-artifact-governance-2026-12-09",
@@ -4428,7 +4431,7 @@
       "head_sha": "b8134e1e4e66211c78c50412ba34edb3981ef316",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "orchestration/parallel-workstreams-v1",
@@ -4436,7 +4439,7 @@
       "head_sha": "8719e6151ba583bba84484a25ce5575eac3e8b8b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "parseh/standalone-workspace-0.1.0",
@@ -4444,7 +4447,7 @@
       "head_sha": "12a22db6512aade9859d0445063536010c4dbcb3",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "project/ecps-coordinate-engine-v0.1",
@@ -4452,7 +4455,7 @@
       "head_sha": "8cde7b641dc471a70d32a4eb92ea375909992b4b",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "project/vel-language-v0.1",
@@ -4460,7 +4463,7 @@
       "head_sha": "874ba763fcc09d572cc0be0fd697d3d46d56defd",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "project/ves-foundation-v0.1",
@@ -4468,7 +4471,7 @@
       "head_sha": "10b239719f0fb3cd826ecbb2da13414da40a771f",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "refactor/app-atlas-consolidate-mobile-ai-ecosystem",
@@ -4476,7 +4479,7 @@
       "head_sha": "ccfd927df836a96d637e3c4f5390a127914f13a5",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "references/coverage-balance-2026-12-11",
@@ -4484,7 +4487,7 @@
       "head_sha": "18d729778ea577225792927323d88ebec9b18def",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/chap-sch-ir-byte-audit-2026-12-23",
@@ -4500,7 +4503,7 @@
           "base": "main"
         }
       ],
-      "association_scope": "matched_open_or_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/chap-textbook-corpus-v0.1",
@@ -4508,7 +4511,7 @@
       "head_sha": "d460c0cf3f11110661bf646cb8d46b84aa2e163c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/electronics-robotics-mechatronics-atlas-2026-12-15",
@@ -4516,7 +4519,7 @@
       "head_sha": "ef81ae7e1e4df07d3c32b008d1eadc636879bf80",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/electronics-robotics-mechatronics-handoff-2026-12-15",
@@ -4524,7 +4527,7 @@
       "head_sha": "73d3a1265b7b3c407c45e184ecc01958d828b9f8",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/miv-github-nature-atlas-2026-12",
@@ -4532,7 +4535,7 @@
       "head_sha": "bd61ea0d94661df236158d8678f5d2e09a86cf37",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/mobile-ai-app-ecosystem-audit-2026-12-19",
@@ -4540,7 +4543,7 @@
       "head_sha": "9f76259caf434bd8b9ca5caed5ef21541fb6f2b3",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/nature-multimodal-methods-v0.2",
@@ -4548,7 +4551,7 @@
       "head_sha": "8b97e96e6e15f5febbc7444bfe872b1dbf385763",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/nature-scientific-intelligence-v0.1",
@@ -4556,7 +4559,7 @@
       "head_sha": "306a892521b971a1e1286d60de4bc19d867e718e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "research/workshop-hotair-soldering-market-2026-12-16",
@@ -4564,7 +4567,7 @@
       "head_sha": "d24fda6c4cbe68ca179c80b804c056d28da35dc7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "runtime/v0.1-foundation",
@@ -4572,7 +4575,7 @@
       "head_sha": "fa78d8207e4dcdf463dd333ac7eb601fc5befa1c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "security/adversarial-audit-hardening-2026-12-11",
@@ -4580,7 +4583,7 @@
       "head_sha": "d41e05812e5a314b86e381d5698c3c1d8f10023a",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "test/agent-inference-provider-failure-gates",
@@ -4588,7 +4591,7 @@
       "head_sha": "7fdf5606f265ca8786e38a98b9385cc69ba96ea6",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "work/programming-language-trends-2020-2025",
@@ -4596,7 +4599,7 @@
       "head_sha": "6722d309a0d0399384b637e57a6f2e2c4ae63ccc",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "workbench/mua-foundation-0.1.0",
@@ -4604,7 +4607,7 @@
       "head_sha": "8233bb8dfbff2fc084c74938f45cceb820634158",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "workbench/operational-suite-v0.4",
@@ -4612,7 +4615,7 @@
       "head_sha": "37d8e892aa9cf9210c43231f5ffcf9464f67bcb7",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "workbench/v0.2-explorer",
@@ -4620,7 +4623,7 @@
       "head_sha": "70ec97d932060d10820110cf81edd80f0510180e",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     },
     {
       "name": "workbench/verification-hardening-v0.4",
@@ -4628,7 +4631,70 @@
       "head_sha": "99c5870d14f3659d3a71147f9a97b49d1bf7064c",
       "protected": false,
       "pr_associations": [],
-      "association_scope": "no_match_in_open_plus_latest_100_all_prs"
+      "association_scope": "open_prs_plus_latest_100_all_state_prs"
     }
-  ]
+  ],
+  "open_prs": [
+    {
+      "number": 491,
+      "title": "audit: refresh Git branch topology and post-architecture byte census",
+      "head": "fix/refresh-branch-inventory-post-architecture",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 488,
+      "title": "AI Business Harness & AI Harnesses Forge — product foundation",
+      "head": "feat/ai-business-harness-forge",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 487,
+      "title": "feat(case-study): NEMATI PULSE production twin, atlas and manufacturing skills",
+      "head": "feat/nemati-pulse-production-twin",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 486,
+      "title": "feat(web): add Orbit to Karaj cinematic website scenario",
+      "head": "feat/orbit-to-karaj-cinematic-web",
+      "base": "feat/universal-creative-production-atlas",
+      "draft": true
+    },
+    {
+      "number": 485,
+      "title": "feat(creative): add SIGNAL / NOISE code-generated motion project",
+      "head": "feat/signal-noise-code-film",
+      "base": "feat/universal-creative-production-atlas",
+      "draft": true
+    },
+    {
+      "number": 484,
+      "title": "feat(creative): NEON FRONTIER cross-media vertical slice",
+      "head": "feat/neon-frontier-vertical-slice",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 483,
+      "title": "docs(media): add universal creative production atlas",
+      "head": "feat/universal-creative-production-atlas",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 482,
+      "title": "docs(ai-model-lab): establish hybrid model laboratory foundation",
+      "head": "feat/ai-model-lab-foundation",
+      "base": "main",
+      "draft": false
+    }
+  ],
+  "excluded_branch": {
+    "name": "fix/refresh-branch-inventory-post-architecture",
+    "reason": "The branch containing this inventory is excluded from branch rows to avoid self-referential moving-head data.",
+    "associated_pull_request": 491
+  }
 }

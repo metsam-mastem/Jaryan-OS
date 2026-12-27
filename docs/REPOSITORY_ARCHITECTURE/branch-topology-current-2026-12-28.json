@@ -1,12 +1,13 @@
 {
   "schema_version": "1.0.0",
   "graph_id": "jaryan.git-branch-topology",
-  "snapshot_id": "jaryan-branch-inventory-2026-12-28",
+  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge",
   "summary": {
+    "observed_branch_count": 485,
     "branch_count": 484,
     "unique_head_commit_count": 483,
     "protected_branch_count": 0,
-    "open_pull_request_count": 9,
+    "open_pull_request_count": 8,
     "exact_duplicate_head_groups": 1
   },
   "nodes": [
@@ -212,7 +213,7 @@
       "id": "branch:main",
       "type": "branch",
       "label": "main",
-      "head_sha": "0234cc1ec6ddeffc995e91e15952305893ec5d8b",
+      "head_sha": "ab9673f1a2f392c6e3cb411771e9f7902ef7e226",
       "protected": false,
       "pr_associations": []
     },
@@ -238,7 +239,7 @@
       "id": "branch:architecture/repository-structure-governance-2026-12-28",
       "type": "branch",
       "label": "architecture/repository-structure-governance-2026-12-28",
-      "head_sha": "4aab9cdd56035b88e6c4f3f25525db9490047e15",
+      "head_sha": "acb4f7b81c97a8940884b88e0e79067c9b958548",
       "protected": false,
       "pr_associations": [
         490
@@ -4255,21 +4256,19 @@
       "pr_associations": []
     },
     {
-      "id": "pr:490",
-      "type": "pull_request",
-      "label": "#490 Architecture: repository structure, branch governance and knowledge atlas model",
-      "state": "open",
-      "draft": true,
-      "head": "architecture/repository-structure-governance-2026-12-28",
-      "base": "main"
+      "id": "branch:fix/refresh-branch-inventory-post-architecture",
+      "type": "snapshot_generator_branch",
+      "label": "fix/refresh-branch-inventory-post-architecture",
+      "excluded_from_inventory": true,
+      "exclusion_reason": "The branch containing this inventory is excluded to avoid self-referential moving-head data."
     },
     {
-      "id": "pr:489",
+      "id": "pr:491",
       "type": "pull_request",
-      "label": "#489 Audit: Jaryan-OS recursive byte inventory and repository graph",
+      "label": "#491 audit: refresh Git branch topology and post-architecture byte census",
       "state": "open",
       "draft": true,
-      "head": "audit/jaryan-os-byte-inventory-2026-12-28",
+      "head": "fix/refresh-branch-inventory-post-architecture",
       "base": "main"
     },
     {
@@ -6758,13 +6757,8 @@
       "relation": "classified_by_namespace"
     },
     {
-      "source": "branch:architecture/repository-structure-governance-2026-12-28",
-      "target": "pr:490",
-      "relation": "tracked_by_open_pull_request"
-    },
-    {
-      "source": "branch:audit/jaryan-os-byte-inventory-2026-12-28",
-      "target": "pr:489",
+      "source": "branch:fix/refresh-branch-inventory-post-architecture",
+      "target": "pr:491",
       "relation": "tracked_by_open_pull_request"
     },
     {
