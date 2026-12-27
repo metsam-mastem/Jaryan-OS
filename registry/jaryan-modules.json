@@ -280,8 +280,7 @@
       "canonical_paths": [
         "docs/JARYAN_PLATFORM/HARNESS_FACTORY_ARCHITECTURE.md",
         "docs/AGENT_ECOSYSTEM/",
-        "docs/PLUGIN_ORCHESTRATION/",
-        "projects/ai-business-harness/"
+        "docs/PLUGIN_ORCHESTRATION/"
       ],
       "purpose": "Generate, compose, validate, evaluate and package task, tool, agent, workflow, domain and product harnesses using existing runtime and policy authorities.",
       "interfaces": [
