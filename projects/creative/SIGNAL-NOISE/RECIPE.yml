@@ -1,0 +1,111 @@
+recipe_id: JRY-RECIPE-SIGNAL-NOISE-001
+schema_version: 1.0.0
+title: SIGNAL / NOISE — procedural motion microfilm
+version: 0.1.0
+maturity: defined
+project_id: JRY-CRE-002
+outcome:
+  description: "Generate a deterministic 6-second abstract motion microfilm."
+  audience: "Digital creative audience"
+  success_measure: "Readable motion, valid frame sequence and reproducible render."
+inputs:
+  - id: canvas_profile
+    required: true
+  - id: duration_and_frame_rate
+    required: true
+  - id: color_palette
+    required: true
+objects:
+  - JRY-OBJ-SIGNAL-CORE
+  - JRY-OBJ-SIGNAL-RING
+  - JRY-OBJ-CITY-SILHOUETTE
+  - JRY-OBJ-NIGHT-ATMOSPHERE
+  - JRY-OBJ-WINDOW-LIGHTS
+roles:
+  - id: producer
+    responsibility: "Scope, approvals and delivery."
+  - id: motion_designer
+    responsibility: "Visual grammar, timing and composition."
+  - id: creative_coder
+    responsibility: "Deterministic frame generator and manifest."
+  - id: qa_reviewer
+    responsibility: "Frame, timing, visual and file-integrity review."
+skills:
+  - CRE-INT-001
+  - CRE-OBJ-001
+  - CRE-PRM-001
+  - CRE-WFL-001
+  - CRE-AUT-001
+  - CRE-ASM-001
+  - CRE-QA-001
+  - CRE-DEL-001
+tools:
+  - id: python-stdlib
+    state: available_in_standard_python
+  - id: ffmpeg
+    state: optional_candidate
+    requirement: "Must already be installed; no automatic download."
+prompts:
+  - JARYAN-PROMPT-CORE-001
+  - JARYAN-PROMPT-CORE-003
+  - JARYAN-PROMPT-CORE-007
+  - JARYAN-PROMPT-CORE-010
+workflow:
+  stages:
+    - id: define
+      action: "Set duration, frame rate, canvas and visual beats."
+      outputs: [project_brief, storyboard]
+    - id: generate
+      action: "Render numbered PPM frames from deterministic code."
+      outputs: [frames, render_manifest.json]
+    - id: encode
+      action: "Optionally encode frames to MP4 with FFmpeg."
+      outputs: [signal-noise.mp4]
+    - id: inspect
+      action: "Check frame count, dimensions, duration, motion and decode integrity."
+      outputs: [qa_report]
+    - id: archive
+      action: "Package source, recipe, parameters, manifest, rights and evidence."
+      outputs: [delivery_bundle]
+parameters:
+  default_preview:
+    width: 320
+    height: 180
+    fps: 12
+    duration_seconds: 6
+  output_intermediate: PPM_P6
+  audio: none
+outputs:
+  - editable_python_source
+  - storyboard
+  - numbered_frame_sequence
+  - render_manifest
+  - optional_mp4
+  - qa_report
+quality:
+  acceptance_criteria:
+    - "Frame payload has exactly width × height × 3 bytes after the PPM header."
+    - "Generated frames are deterministic for the same parameters."
+    - "Frame count and duration match the manifest."
+    - "Optional encoded MP4 decodes fully."
+    - "Visual signal remains legible at the target output size."
+  tests:
+    - "python -m unittest tests.test_signal_noise -v"
+  review_roles: [motion_designer, qa_reviewer]
+recovery:
+  failure_modes:
+    - "Generation interrupted: preserve completed frames and resume only after adding a verified resume mechanism."
+    - "FFmpeg missing: preserve PPM frames and report MP4 as blocked."
+    - "Disk budget exceeded: lower resolution/frame rate or reduce duration."
+  fallback_routes:
+    - "Deliver a frame sequence and manifest without MP4."
+variants:
+  - vertical_9_16
+  - square_1_1
+  - seamless_loop
+provenance:
+  source_script: tools/creative/signal_noise.py
+  model_use: none
+learning:
+  observations: []
+  change_requests: []
