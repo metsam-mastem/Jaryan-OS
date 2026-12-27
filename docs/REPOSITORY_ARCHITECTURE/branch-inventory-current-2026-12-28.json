@@ -7,20 +7,23 @@
   "pagination": {
     "pages": 5,
     "per_page": 100,
-    "returned": 485
+    "observed_branch_count": 485,
+    "inventory_branch_excluded": "fix/refresh-branch-inventory-post-architecture",
+    "returned": 484
   },
   "summary": {
-    "branch_count": 485,
+    "observed_branch_count": 485,
+    "branch_count": 484,
     "unique_head_commit_count": 483,
     "protected_branch_count": 0,
     "open_pull_request_count": 7,
-    "exact_duplicate_head_groups": 2
+    "exact_duplicate_head_groups": 1
   },
   "prefix_counts": {
     "feat": 268,
     "docs": 52,
     "integration": 40,
-    "fix": 23,
+    "fix": 22,
     "feature": 21,
     "audit": 19,
     "research": 9,
@@ -52,13 +55,6 @@
     "work": 1
   },
   "duplicate_heads": [
-    {
-      "head_sha": "ab9673f1a2f392c6e3cb411771e9f7902ef7e226",
-      "branches": [
-        "main",
-        "fix/refresh-branch-inventory-post-architecture"
-      ]
-    },
     {
       "head_sha": "1791bd05293cee5123f678a78a988faa00078ae6",
       "branches": [
@@ -3817,14 +3813,6 @@
       "name": "fix/processing-adapter-side-effects-contract-2026-12-11",
       "namespace": "fix",
       "head_sha": "6e50165aff6b6b4f0be467e4ead1691a47b64c1c",
-      "protected": false,
-      "pr_associations": [],
-      "association_scope": "open_prs_plus_latest_100_all_state_prs"
-    },
-    {
-      "name": "fix/refresh-branch-inventory-post-architecture",
-      "namespace": "fix",
-      "head_sha": "ab9673f1a2f392c6e3cb411771e9f7902ef7e226",
       "protected": false,
       "pr_associations": [],
       "association_scope": "open_prs_plus_latest_100_all_state_prs"
