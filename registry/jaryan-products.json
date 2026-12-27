@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "jaryan.product-catalog",
+  "product_id": "jaryan",
+  "generated_at": "2026-12-28",
+  "products": [
+    {
+      "product_id": "JRY-PRD-0001",
+      "slug": "jaryan-os",
+      "name": "Jaryan OS",
+      "entity_type": "operating_environment",
+      "status": "DOCUMENTED",
+      "canonical_path": "projects/jaryan-os/",
+      "purpose": "Cross-platform user-space operating environment and capability/runtime fabric; no custom kernel claim.",
+      "interfaces": [
+        "workspace",
+        "capability",
+        "runtime",
+        "workflow",
+        "agent",
+        "governance"
+      ],
+      "targets": [
+        "linux-first",
+        "windows",
+        "android",
+        "web"
+      ],
+      "evidence": [
+        "projects/jaryan-os/README.md",
+        "projects/jaryan-os/docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0002",
+      "slug": "universal-workbench",
+      "name": "Universal Workbench",
+      "entity_type": "platform_product",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/UNIVERSAL_WORKBENCH/",
+      "purpose": "Cross-domain workbench composition architecture for workspaces, toolboxes, adapters and governed execution.",
+      "interfaces": [
+        "workspace-model",
+        "toolbox-contract",
+        "domain-profile"
+      ],
+      "targets": [
+        "web",
+        "desktop",
+        "mobile",
+        "cli"
+      ],
+      "evidence": [
+        "docs/UNIVERSAL_WORKBENCH/README.md"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0003",
+      "slug": "jaryan-workstation",
+      "name": "Jaryan Workstation",
+      "entity_type": "application",
+      "status": "IMPLEMENTED",
+      "canonical_path": "projects/jaryan-workstation/",
+      "purpose": "Local-first workstation implementation with a Python service and web interface; current scope and tests are defined by its own project documents.",
+      "interfaces": [
+        "local-api",
+        "workspace-ui",
+        "process-adapter"
+      ],
+      "targets": [
+        "linux",
+        "windows",
+        "android-roadmap"
+      ],
+      "evidence": [
+        "projects/jaryan-workstation/README.md",
+        "projects/jaryan-workstation/ACCEPTANCE_TESTS.md"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0004",
+      "slug": "ekta-knowledge-system",
+      "name": "EKTA Knowledge and Evidence System",
+      "entity_type": "knowledge_subsystem",
+      "status": "IMPLEMENTED",
+      "canonical_path": "encyclopedia/",
+      "purpose": "Canonical engineering knowledge, taxonomy, evidence and specialist atlas federation within JARYAN.",
+      "interfaces": [
+        "taxonomy",
+        "atlas-registry",
+        "knowledge-records",
+        "source-evidence"
+      ],
+      "targets": [
+        "repository",
+        "offline-bundle",
+        "knowledge-workbench"
+      ],
+      "evidence": [
+        "docs/ATLAS_OF_ATLASES/README.md",
+        "taxonomy/"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0005",
+      "slug": "ai-platform-runtime",
+      "name": "AI Platform Runtime",
+      "entity_type": "service",
+      "status": "IMPLEMENTED",
+      "canonical_path": "docs/AI_PLATFORM_RUNTIME/",
+      "purpose": "Provider-neutral model gateway and locality-aware model invocation boundary; production adapters and operations remain separately gated.",
+      "interfaces": [
+        "model-gateway",
+        "provider-adapter"
+      ],
+      "targets": [
+        "local",
+        "hybrid"
+      ],
+      "evidence": [
+        "docs/AI_PLATFORM_RUNTIME/README.md",
+        "runtime/ekta_runtime/model_gateway.py"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0006",
+      "slug": "harness-factory",
+      "name": "JARYAN Harness Factory",
+      "entity_type": "factory",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/JARYAN_PLATFORM/HARNESS_FACTORY_ARCHITECTURE.md",
+      "purpose": "Governed generation, composition, evaluation and packaging of reusable task, tool, agent, workflow, domain and product harnesses.",
+      "interfaces": [
+        "harness-manifest",
+        "capability-manifest",
+        "workflow-contract",
+        "evaluation-suite"
+      ],
+      "targets": [
+        "local",
+        "hybrid",
+        "distributed"
+      ],
+      "evidence": [
+        "docs/JARYAN_PLATFORM/HARNESS_FACTORY_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0007",
+      "slug": "ai-business-harness-forge",
+      "name": "AI Business Harness & AI Harnesses Forge",
+      "entity_type": "factory_product",
+      "status": "PROPOSED",
+      "canonical_path": "projects/ai-business-harness/",
+      "purpose": "Commercial harness-factory workstream proposed in open PR #488; not yet part of main.",
+      "interfaces": [
+        "product-charter",
+        "forge-specification"
+      ],
+      "targets": [
+        "web",
+        "local"
+      ],
+      "evidence": [
+        "https://github.com/metsam-mastem/Jaryan-OS/pull/488"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0008",
+      "slug": "invention-factory",
+      "name": "Invention Factory",
+      "entity_type": "factory",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/INVENTION_FACTORY/",
+      "purpose": "Research-to-product pipeline for opportunity discovery, engineering design, experimentation, verification and commercialization.",
+      "interfaces": [
+        "portfolio",
+        "evidence",
+        "design",
+        "experiment",
+        "verification"
+      ],
+      "targets": [
+        "cross-domain"
+      ],
+      "evidence": [
+        "docs/INVENTION_FACTORY/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0009",
+      "slug": "robotics-manufacturing-factory",
+      "name": "Robotics Manufacturing Factory",
+      "entity_type": "factory",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/ROBOTICS_MANUFACTURING_FACTORY/",
+      "purpose": "Domain production architecture for robotics and manufacturing knowledge, design, process planning and verification.",
+      "interfaces": [
+        "component-catalog",
+        "workflows",
+        "safety-verification"
+      ],
+      "targets": [
+        "engineering-workbench"
+      ],
+      "evidence": [
+        "docs/ROBOTICS_MANUFACTURING_FACTORY/README.md"
+      ]
+    },
+    {
+      "product_id": "JRY-PRD-0010",
+      "slug": "media-motion-foundry",
+      "name": "Media and Motion Foundry",
+      "entity_type": "factory",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/MEDIA_MOTION_FOUNDRY/",
+      "purpose": "Media production workflows and local/hybrid engine integration for image, audio, animation and video outputs.",
+      "interfaces": [
+        "workflow-catalog",
+        "engine-adapters",
+        "asset-manifests"
+      ],
+      "targets": [
+        "local",
+        "hybrid"
+      ],
+      "evidence": [
+        "docs/MEDIA_MOTION_FOUNDRY/README.md"
+      ]
+    }
+  ]
+}
