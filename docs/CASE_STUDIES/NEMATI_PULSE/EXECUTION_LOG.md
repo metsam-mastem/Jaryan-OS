@@ -29,4 +29,4 @@
 - Added planning snapshot with explicit blockers and non-release constraints.
 - Added unit tests and factory engine/data contract documentation.
 - No real Nemati machine, stock, supplier, operator, price or capacity data was imported; Nematisport remains read-only.
-- Current branch head at phase start: undefined. New commits trigger the existing GitHub Actions workflow; verification pending.
+- Current branch head at phase start: `28d63a399f433f9a2649011e7e87dc73dc6d6ae1`. New commits trigger the existing GitHub Actions workflow; verification pending.
