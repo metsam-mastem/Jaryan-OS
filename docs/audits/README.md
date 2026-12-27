@@ -38,3 +38,14 @@ The workflow tested the GitHub-generated pull-request merge ref, which contains 
 - PR #354 merge: NOT DONE; latest metadata reports mergeable/clean, but merge still requires the repository's review and required-check policy.
 
 Update this index only with exact commit and evidence references. Do not mark pending items complete from plans alone.
+
+
+## Jaryan-OS recursive repository inventory — 2026-12-28
+
+1. [Byte and resource audit](JARYAN_OS_BYTE_LEVEL_AUDIT_2026-12-28.md) — recursive tracked-tree census, file-type breakdown, source/resource/gallery findings and verification limits.
+2. [Tracked file inventory](JARYAN_OS_TRACKED_FILE_INVENTORY_2026-12-28.csv) — all 3,997 tracked blobs with path, mode, Git object ID and declared size.
+3. [Full repository structure graph](JARYAN_OS_REPOSITORY_GRAPH_2026-12-28.json) — 4,475 nodes and 4,474 containment edges.
+4. [Repository overview graph](JARYAN_OS_REPOSITORY_GRAPH_2026-12-28.mmd) — Mermaid overview by top-level path.
+5. [Raw-byte census workflow](../../.github/workflows/jaryan-os-byte-audit.yml) — runs the existing SHA-256 census script on the exact checkout and uploads its evidence artifact.
+
+The 2026-12-28 inventory is a recursive Git tree metadata census. Raw-byte SHA-256 execution is pending; do not treat the metadata census as a completed content-hash census.
