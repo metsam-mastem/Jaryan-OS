@@ -94,7 +94,7 @@ There are 268 feat branches, 52 docs, 40 integration, 22 fix, 21 feature and 19 
 
 The owner-approved identity is JARYAN — Engineering & Production Superfactory. Jaryan OS is the user-space operating environment and shared capability/runtime fabric; EKTA is the engineering knowledge and evidence subsystem; Universal Workbench is the experience/composition surface; Harness Factory and domain factories are production systems. The repository is not evidenced as a conventional OS source tree with a custom kernel, boot chain, device drivers and dedicated distribution build. The Jaryan-OS repository name is not proof of those capabilities.
 
-The initial machine-readable architecture baseline registers 12 modules, 10 products, 11 artifact families and 10 release profiles. The typed graph contains 19 nodes and 22 edges. Structural reference checks against the branch tree were run and returned zero unresolved module dependencies, canonical paths, product paths or graph endpoints. Full CI execution remains pending.
+The initial machine-readable architecture baseline registers 12 modules, 10 products, 11 artifact families and 10 release profiles. The typed graph contains 19 nodes and 22 edges. Structural reference checks against the branch tree were run and returned zero unresolved module dependencies, canonical paths, product paths or graph endpoints. Architecture registry/path/dependency/graph validation and validator unit tests passed on main after merge of PR #490. The full repository test suite and every product build matrix remain NOT RUN.
 
 ## 7. Scope limits
 
@@ -117,9 +117,20 @@ A GitHub Actions run completed successfully for the PR 489 synthetic merge snaps
 - Workflow run: https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52187918563
 - Artifact SHA-256: f9b21be321cd72fa0575ee6c28ccc1e8abf63f142d4f0c806bc65807b6c55845.
 
-This PASS applies only to the recorded PR merge tree. The main baseline commit 0234cc1ec6ddeffc995e91e15952305893ec5d8b still has a metadata census but no independently observed raw-byte SHA-256 run. Do not combine these two snapshots into one count.
+This PASS applies only to the recorded pre-architecture main tree. The post-architecture main commit ab9673f1a2f392c6e3cb411771e9f7902ef7e226 still requires its own raw-byte SHA-256 census. Do not combine these snapshots into one count.
 
 
 ## 9. Branch-head equivalence
 
-The latest 484-branch recount contains 483 unique head commits. Exactly one pair of branch names points to the same commit: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review (1791bd05293cee5123f678a78a988faa00078ae6). This is an exact commit-equivalence signal, not deletion authorization. The current open PR count is 9 after opening PR #490; the committed branch inventory retains the earlier 8-PR snapshot.
+The post-merge inventory observes 485 branch refs, excluding the self-generating inventory branch from its 484 rows; those rows contain 483 unique head commits. Exactly one remaining duplicate pair points to 1791bd05293cee5123f678a78a988faa00078ae6: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review. This is not deletion authorization. Seven PRs remain open after PRs #489 and #490 were merged.
+
+
+## 10. Post-merge live state — 2026-12-28
+
+- JARYAN identity, architecture and root navigation merged to `main` in commit `ab9673f1a2f392c6e3cb411771e9f7902ef7e226` (PR #490).
+- Repository byte inventory and census workflow merged to `main` in commit `b3266ffd87203381b6afdb3b1df34cf3b92f16c4` (PR #489).
+- Current main tree: 4,048 tracked blobs and 477 directory entries; recursive tree not truncated.
+- Architecture CI on main: PASS — run [52191175804](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191175804).
+- Raw-byte census on pre-architecture main commit: PASS — run [52191125977](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191125977). The current post-architecture main commit requires a separate census.
+- GitHub repository description remains the legacy text `Actually Actionable Audit`; the connected GitHub integration does not expose repository-description editing. Root README and in-repository identity documents are corrected.
+- Branch protection/ruleset activation remains BLOCKED because no repository ruleset write operation is exposed. CODEOWNERS is present but does not enforce review without a ruleset.
