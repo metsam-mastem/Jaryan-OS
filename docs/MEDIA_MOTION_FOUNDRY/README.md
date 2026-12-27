@@ -84,3 +84,18 @@ Tests: `python -m unittest tests.test_media_foundry -v`. Real media render in CI
 ## Local model acquisition
 
 The governed model catalog, hardware profiler, model checksum tooling and offline acquisition procedure are maintained by [EKTA AI Foundry](../AI_FOUNDRY/README.md). Media model weights remain separate from this source repository and must pass the Foundry's license, revision, hardware and checksum gates.
+
+
+## Universal creative production architecture
+
+The Foundry is scenario-neutral. Film, games, animation, motion graphics, still design, interactive media and simulation are configurations over shared objects, skills, prompts, workflows and adapters. See:
+
+- [Universal Creative Production Atlas](UNIVERSAL_CREATIVE_ATLAS.md)
+- [Universal Object & Asset Atlas](OBJECT_ATLAS.md)
+- [Universal Core Workflow](CORE_WORKFLOW.md)
+- [Scenario & Product-Form Atlas](SCENARIO_ATLAS.md)
+- [Universal Skill Atlas](CORE_SKILLS.md)
+- [Universal Prompt Library](CORE_PROMPT_LIBRARY.md)
+- [Universal Creative Knowledge Map](KNOWLEDGE_MAP.md)
+
+These are target architecture and knowledge foundations. Their existence does not upgrade the implementation status of staged adapters or workflows.
