@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaryan-os.local/schemas/creative-object.schema.json",
+  "title": "Jaryan Universal Creative Object",
+  "description": "Scenario-neutral identity and provenance contract for reusable creative objects. Type-specific fields are optional and should be validated by specialized schemas where available.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "object_id", "name", "object_type", "revision", "status"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "object_id": {"type": "string", "pattern": "^JRY-OBJ-[A-Z0-9][A-Z0-9-]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "object_type": {"type": "string", "enum": ["character", "actor", "prop", "product", "environment", "structure", "organic_entity", "geometry", "material", "image", "graphic", "text", "audio", "motion", "camera", "light", "particle_simulation", "scene", "level", "ui", "interaction", "data", "signal", "code", "logic", "document", "narrative", "timeline", "composition", "package", "deliverable", "other"]},
+    "description": {"type": "string"},
+    "purpose": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "scenario_refs": {"type": "array", "items": {"type": "string"}},
+    "source_asset_refs": {"type": "array", "items": {"type": "string"}},
+    "derived_from": {"type": "array", "items": {"type": "string"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "spatial": {"$ref": "#/$defs/spatial"},
+    "temporal": {"$ref": "#/$defs/temporal"},
+    "appearance": {"type": "object"},
+    "behavior": {"type": "object"},
+    "technical": {"type": "object"},
+    "rights": {"$ref": "#/$defs/rights"},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "quality": {"type": "object"},
+    "revision": {"type": "integer", "minimum": 1},
+    "status": {"type": "string", "enum": ["draft", "concept", "specified", "blockout", "authored", "reviewed", "approved", "integrated", "validated", "released", "archived", "blocked", "rejected", "deprecated", "unknown"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relation_type", "target_id"],
+      "properties": {
+        "relation_type": {"type": "string", "enum": ["part_of", "instance_of", "uses", "controls", "appears_in", "derived_from", "depends_on", "replaces", "variant_of", "synchronized_with", "references"]},
+        "target_id": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "spatial": {
+      "type": "object",
+      "properties": {
+        "unit": {"type": "string"},
+        "coordinate_system": {"type": "string"},
+        "dimensions": {"type": "array", "items": {"type": "number"}, "minItems": 1},
+        "transform": {"type": "array", "items": {"type": "number"}},
+        "bounds": {"type": "object"}
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "timebase": {"type": "string"},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "frame_rate": {"type": "number", "exclusiveMinimum": 0},
+        "start_frame": {"type": "integer", "minimum": 0},
+        "end_frame": {"type": "integer", "minimum": 0}
+      }
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "creator": {"type": "string"},
+        "source": {"type": "string"},
+        "license": {"type": "string"},
+        "attribution": {"type": "string"},
+        "consent_state": {"type": "string", "enum": ["not_applicable", "required", "pending", "granted", "denied", "unknown"]},
+        "permitted_uses": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "lineage": {"type": "array", "items": {"type": "string"}},
+        "tool_id": {"type": "string"},
+        "tool_version": {"type": "string"},
+        "model_id": {"type": "string"},
+        "model_revision": {"type": "string"},
+        "parameters_ref": {"type": "string"}
+      }
+    }
+  }
+}
