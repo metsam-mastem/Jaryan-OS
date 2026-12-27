@@ -1,0 +1,18 @@
+flowchart TB
+  IN["Input and Intake"] --> SRC["Research / Source Acquisition"]
+  IN --> DATA["Data / Graph Engineering"]
+  SRC --> KNOW["EKTA Knowledge Engineering"]
+  DATA --> KNOW
+  KNOW --> CAP["Capability and Workflow Orchestration"]
+  AG["Agent Runtime"] --> CAP
+  HF["Harness Factory"] --> CAP
+  HF --> AG
+  CAP --> RUN["Runtime and Execution Fabric"]
+  AI["AI Model Platform"] --> RUN
+  DOMAIN["Domain Product Factories"] --> HF
+  DOMAIN --> RUN
+  RUN --> REL["Release Engineering"]
+  QA["Evidence and Assurance"] -.governs and verifies.-> CAP
+  QA -.governs and verifies.-> RUN
+  QA -.verifies.-> REL
+  REL --> OUT["Outputs: Software · Services · Harnesses · Knowledge · Data · Models · Engineering · Media"]
