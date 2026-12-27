@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JARYAN Product Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "products"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "registry_id": {
+      "type": "string"
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "slug",
+          "name",
+          "entity_type",
+          "status",
+          "canonical_path",
+          "purpose",
+          "interfaces",
+          "targets",
+          "evidence"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "pattern": "^JRY-PRD-[0-9]{4}$"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "entity_type": {
+            "enum": [
+              "operating_environment",
+              "platform_product",
+              "application",
+              "service",
+              "library",
+              "tool",
+              "knowledge_subsystem",
+              "factory",
+              "factory_product",
+              "agent",
+              "dataset",
+              "model"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PROPOSED",
+              "DOCUMENTED",
+              "IMPLEMENTED",
+              "TESTED",
+              "VALIDATED",
+              "RELEASED",
+              "BLOCKED",
+              "DEPRECATED"
+            ]
+          },
+          "canonical_path": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
