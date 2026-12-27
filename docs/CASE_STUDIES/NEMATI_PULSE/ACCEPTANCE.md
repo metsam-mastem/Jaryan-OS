@@ -11,6 +11,7 @@
 - [ ] Mobile and keyboard use are practical.
 - [ ] Reduced-motion preference is respected.
 - [ ] No external fonts, images, analytics, APIs or credentials are required.
+- [x] GitHub Actions route-engine tests, syntax checks and demo fixture JSON parse passed in run [52179648797](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52179648797).
 
 ## Domain acceptance — NOT PASSED
 - [ ] Review routing with qualified apparel/print practitioner.
