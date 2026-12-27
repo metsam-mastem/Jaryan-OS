@@ -31,7 +31,7 @@ These paths are not automatically duplicates. They have different, sometimes ove
 
 | ID | Finding | Evidence | Risk | Required correction |
 |---|---|---|---|---|
-| RA-001 | Repository slug and product identity mismatch | GitHub slug Jaryan-OS; root README and consolidation ADR identify EKTA | Users, tooling and releases may refer to different product identities | Identity ADR and explicit naming crosswalk |
+| RA-001 | Historical identity mismatch | Prior root README identified EKTA as sole product; owner decision now accepted in ADR-JOS-IDENTITY-0001 | Historical links and module names may still reflect EKTA-only identity | Root README updated; legacy README preserved; JARYAN/EKTA crosswalk published |
 | RA-002 | Large branch inventory | 483 branches across 30+ prefixes | Stale work, duplicate implementation, difficult release traceability | Branch inventory, PR association, merge-base and last-commit audit |
 | RA-003 | No protected branches reported | GitHub branches API returned protected=false for all 483, including main | Accidental direct updates/deletions and weak merge controls | Owner/admin configure ruleset; verify status checks and review requirements |
 | RA-004 | Broad root ownership | 40+ top-level directories and multiple registry/catalog/data roots | Ambiguous source of truth and inconsistent contribution paths | Machine-readable topology and module contracts |
@@ -90,9 +90,11 @@ There are 268 feat branches, 52 docs, 40 integration, 22 fix, 21 feature and 19 
 - #483 docs(media): add universal creative production atlas — feat/universal-creative-production-atlas → main; DRAFT; updated 2026-12-27T21:19:23Z.
 - #482 docs(ai-model-lab): establish hybrid model laboratory foundation — feat/ai-model-lab-foundation → main; READY; updated 2026-12-27T07:58:25Z.
 
-## 6. Identity and architecture interpretation
+## 6. Accepted identity and architecture interpretation
 
-The current repository is an EKTA knowledge-engineering platform with Jaryan-related runtime and workstation workstreams. It is not yet evidenced as a conventional operating-system source tree with a kernel, boot chain, device drivers and distribution build. The Jaryan-OS repository name must not be used as proof of OS implementation.
+The owner-approved identity is JARYAN — Engineering & Production Superfactory. Jaryan OS is the user-space operating environment and shared capability/runtime fabric; EKTA is the engineering knowledge and evidence subsystem; Universal Workbench is the experience/composition surface; Harness Factory and domain factories are production systems. The repository is not evidenced as a conventional OS source tree with a custom kernel, boot chain, device drivers and dedicated distribution build. The Jaryan-OS repository name is not proof of those capabilities.
+
+The initial machine-readable architecture baseline registers 12 modules, 10 products, 11 artifact families and 10 release profiles. The typed graph contains 19 nodes and 22 edges. Structural reference checks against the branch tree were run and returned zero unresolved module dependencies, canonical paths, product paths or graph endpoints. Full CI execution remains pending.
 
 ## 7. Scope limits
 
