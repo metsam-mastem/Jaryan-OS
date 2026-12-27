@@ -26,6 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
       - name: Run raw-byte census
         run: python tools/audit_repository_bytes.py --out audit-output
       - name: Upload census evidence
