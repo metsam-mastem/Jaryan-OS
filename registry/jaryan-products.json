@@ -151,7 +151,7 @@
       "name": "AI Business Harness & AI Harnesses Forge",
       "entity_type": "factory_product",
       "status": "PROPOSED",
-      "canonical_path": "projects/ai-business-harness/",
+      "canonical_path": "docs/JARYAN_PLATFORM/HARNESS_FACTORY_ARCHITECTURE.md",
       "purpose": "Commercial harness-factory workstream proposed in open PR #488; not yet part of main.",
       "interfaces": [
         "product-charter",
