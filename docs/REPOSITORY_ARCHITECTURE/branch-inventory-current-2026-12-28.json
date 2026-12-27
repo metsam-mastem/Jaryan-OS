@@ -16,7 +16,7 @@
     "branch_count": 484,
     "unique_head_commit_count": 483,
     "protected_branch_count": 0,
-    "open_pull_request_count": 7,
+    "open_pull_request_count": 8,
     "exact_duplicate_head_groups": 1
   },
   "prefix_counts": {
@@ -4633,5 +4633,68 @@
       "pr_associations": [],
       "association_scope": "open_prs_plus_latest_100_all_state_prs"
     }
-  ]
+  ],
+  "open_prs": [
+    {
+      "number": 491,
+      "title": "audit: refresh Git branch topology and post-architecture byte census",
+      "head": "fix/refresh-branch-inventory-post-architecture",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 488,
+      "title": "AI Business Harness & AI Harnesses Forge — product foundation",
+      "head": "feat/ai-business-harness-forge",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 487,
+      "title": "feat(case-study): NEMATI PULSE production twin, atlas and manufacturing skills",
+      "head": "feat/nemati-pulse-production-twin",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 486,
+      "title": "feat(web): add Orbit to Karaj cinematic website scenario",
+      "head": "feat/orbit-to-karaj-cinematic-web",
+      "base": "feat/universal-creative-production-atlas",
+      "draft": true
+    },
+    {
+      "number": 485,
+      "title": "feat(creative): add SIGNAL / NOISE code-generated motion project",
+      "head": "feat/signal-noise-code-film",
+      "base": "feat/universal-creative-production-atlas",
+      "draft": true
+    },
+    {
+      "number": 484,
+      "title": "feat(creative): NEON FRONTIER cross-media vertical slice",
+      "head": "feat/neon-frontier-vertical-slice",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 483,
+      "title": "docs(media): add universal creative production atlas",
+      "head": "feat/universal-creative-production-atlas",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 482,
+      "title": "docs(ai-model-lab): establish hybrid model laboratory foundation",
+      "head": "feat/ai-model-lab-foundation",
+      "base": "main",
+      "draft": false
+    }
+  ],
+  "excluded_branch": {
+    "name": "fix/refresh-branch-inventory-post-architecture",
+    "reason": "The branch containing this inventory is excluded from branch rows to avoid self-referential moving-head data.",
+    "associated_pull_request": 491
+  }
 }
