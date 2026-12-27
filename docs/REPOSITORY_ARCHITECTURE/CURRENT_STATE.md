@@ -122,7 +122,7 @@ This PASS applies only to the recorded pre-architecture main tree. The post-arch
 
 ## 9. Branch-head equivalence
 
-The post-merge inventory observes 485 branch refs, excluding the self-generating inventory branch from its 484 rows; those rows contain 483 unique head commits. Exactly one remaining duplicate pair points to 1791bd05293cee5123f678a78a988faa00078ae6: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review. This is not deletion authorization. Seven PRs remain open after PRs #489 and #490 were merged.
+The post-merge inventory observes 485 branch refs, excluding the self-generating inventory branch from its 484 rows; those rows contain 483 unique head commits. Exactly one remaining duplicate pair points to 1791bd05293cee5123f678a78a988faa00078ae6: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review. This is not deletion authorization. Eight PRs remain open after PRs #489 and #490 were merged, including PR #491 for the refreshed inventory and byte-audit trigger.
 
 
 ## 10. Post-merge live state — 2026-12-28
