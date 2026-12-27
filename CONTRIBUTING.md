@@ -1,13 +1,13 @@
-# Contributing to EKTA
+# Contributing to JARYAN
 
 ## Read first
-Project Charter, Governance, Knowledge Architecture, Concept Schema, and Context Continuity.
+[JARYAN System Charter](docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md), [JARYAN System Architecture](docs/JARYAN_PLATFORM/SYSTEM_ARCHITECTURE.md), [Repository Architecture](docs/REPOSITORY_ARCHITECTURE/README.md), Governance, module contracts and the owning subsystem README. For EKTA knowledge records, also follow the canonical EKTA taxonomy and schemas.
 
 ## Workflow
-Follow [the Knowledge Operating Workflow](docs/KNOWLEDGE_OPERATING_WORKFLOW.md) and the reusable [Knowledge Intake Playbook](workflows/knowledge-intake.md).
+Follow the owning module workflow. For knowledge intake, use [the Knowledge Operating Workflow](docs/KNOWLEDGE_OPERATING_WORKFLOW.md) and [Knowledge Intake Playbook](workflows/knowledge-intake.md).
 
 1. Identify a knowledge gap or defect and define acceptance criteria.
-2. Search the runtime explorer for existing concepts and repository documents before creating a duplicate.
+2. Search canonical module/product registries, EKTA knowledge records, schemas and repository documents before creating a duplicate.
 3. Propose taxonomy/schema/architecture changes before making them.
 4. Use the appropriate template and stable ID.
 5. Add primary sources and separate facts from interpretation.
