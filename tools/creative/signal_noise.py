@@ -68,10 +68,10 @@ def render_frame(width: int, height: int, frame: int, total: int) -> bytes:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate a small abstract signal-film frame sequence.")
     parser.add_argument("--out", default="build/signal-noise")
-    parser.add_argument("--width", type=int, default=640)
-    parser.add_argument("--height", type=int, default=360)
-    parser.add_argument("--fps", type=int, default=24)
-    parser.add_argument("--seconds", type=float, default=8.0)
+    parser.add_argument("--width", type=int, default=320)
+    parser.add_argument("--height", type=int, default=180)
+    parser.add_argument("--fps", type=int, default=12)
+    parser.add_argument("--seconds", type=float, default=6.0)
     parser.add_argument("--encode", action="store_true", help="Encode MP4 with an already installed FFmpeg.")
     args = parser.parse_args()
 
