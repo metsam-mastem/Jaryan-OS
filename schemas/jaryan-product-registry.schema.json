@@ -96,6 +96,13 @@
         },
         "additionalProperties": false
       }
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
     }
   },
   "additionalProperties": false
