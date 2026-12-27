@@ -27,8 +27,8 @@
         "UI composition contracts"
       ],
       "dependencies": [
-        "project-registry",
-        "capability-registry"
+        "capability-orchestration",
+        "evidence-assurance"
       ],
       "outputs": [
         "workspace sessions",
@@ -40,7 +40,8 @@
         "implementation": "PARTIAL",
         "tests": "NOT_ASSESSED",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000002",
@@ -64,8 +65,8 @@
         "typed graph crosswalk"
       ],
       "dependencies": [
-        "source-provenance",
-        "data-engineering"
+        "research-source-acquisition",
+        "data-graph-engineering"
       ],
       "outputs": [
         "knowledge records",
@@ -77,7 +78,8 @@
         "implementation": "PARTIAL",
         "tests": "NOT_ASSESSED",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000003",
@@ -114,7 +116,8 @@
         "implementation": "PARTIAL",
         "tests": "NOT_ASSESSED",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000004",
@@ -151,7 +154,8 @@
         "implementation": "IMPLEMENTED",
         "tests": "EXISTING_TESTS_REQUIRES_CURRENT_RUN",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000005",
@@ -188,7 +192,8 @@
         "implementation": "PARTIAL_PLAN_ONLY",
         "tests": "EXISTING_TESTS_REQUIRES_CURRENT_RUN",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000006",
@@ -225,7 +230,8 @@
         "implementation": "PARTIAL",
         "tests": "EXISTING_TESTS_REQUIRES_CURRENT_RUN",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000007",
@@ -261,7 +267,8 @@
         "implementation": "PARTIAL",
         "tests": "FOCUSED_TESTS_EXIST_CURRENT_RUN_REQUIRED",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000008",
@@ -299,7 +306,8 @@
         "implementation": "PROPOSED_OR_SEPARATE_PR_488",
         "tests": "NOT_RUN",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000009",
@@ -340,7 +348,8 @@
         "implementation": "MIXED_PER_FACTORY",
         "tests": "MIXED_PER_FACTORY",
         "release": "MIXED_PER_PRODUCT"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000010",
@@ -378,7 +387,8 @@
         "implementation": "PARTIAL_BY_SUBSYSTEM",
         "tests": "NOT_ASSESSED",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000011",
@@ -417,7 +427,8 @@
         "implementation": "PARTIAL_EXISTING_PIPELINES",
         "tests": "NOT_ASSESSED",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     },
     {
       "module_id": "JRY-MOD-000012",
@@ -453,7 +464,8 @@
         "implementation": "PARTIAL",
         "tests": "TESTS_EXIST_CURRENT_RUN_REQUIRED",
         "release": "NOT_RELEASED"
-      }
+      },
+      "version": "0.1.0"
     }
   ]
 }
