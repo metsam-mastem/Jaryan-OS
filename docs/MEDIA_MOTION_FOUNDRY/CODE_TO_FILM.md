@@ -17,13 +17,13 @@ From the repository root:
 python tools/creative/signal_noise.py --out build/signal-noise
 ```
 
-Generate a small test:
+The default preview is deliberately lightweight (320×180, 12 fps, 6 seconds). Increase the dimensions and frame rate only after checking available storage and render time.\n\nGenerate a small test:
 
 ```bash
 python tools/creative/signal_noise.py --out build/test --width 160 --height 90 --fps 2 --seconds 1
 ```
 
-If FFmpeg is already installed:
+Run the unit tests from the repository root:\n\n```bash\npython -m unittest tests.test_signal_noise -v\n```\n\nIf FFmpeg is already installed:
 
 ```bash
 python tools/creative/signal_noise.py --out build/signal-noise --encode
@@ -62,4 +62,4 @@ The sample contains an animated luminous signal moving across an abstract night 
 - PPM is an uncompressed intermediate and can consume substantial disk space.
 - The sample has no dialogue, soundtrack, typography, transitions or editing UI.
 - FFmpeg availability and codec support vary by build.
-- The source is committed; runtime, output quality and Android performance remain NOT RUN until tested in a declared environment.
+- The source and unit-test definitions are committed. The unit tests have not yet been executed against the repository checkout; CLI runtime, output quality, FFmpeg encoding and Android performance remain NOT RUN until tested in a declared environment.
