@@ -1,0 +1,8 @@
+flowchart TB
+  C["Commit 1791bd05293c"]
+  B1["feat/ucm-context-runtime-v0.3-final"]
+  B2["feat/ucm-context-runtime-v0.3-review"]
+  C --> B1
+  C --> B2
+  N["Exact same HEAD commit; no branch deletion implied"]
+  C --> N
