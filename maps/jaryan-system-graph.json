@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "graph_id": "jaryan.system-architecture",
+  "generated_at": "2026-12-28",
+  "status": "ARCHITECTURE_BASELINE",
+  "source_registry": "registry/jaryan-modules.json",
+  "nodes": [
+    {
+      "id": "JRY-MOD-000001",
+      "type": "module",
+      "label": "Workspace and Experience",
+      "slug": "workspace-experience",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "JRY-MOD-000002",
+      "type": "module",
+      "label": "Knowledge and Atlas Engineering",
+      "slug": "knowledge-engineering",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "JRY-MOD-000003",
+      "type": "module",
+      "label": "Research and Source Acquisition",
+      "slug": "research-source-acquisition",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": "JRY-MOD-000004",
+      "type": "module",
+      "label": "Capability Registry and Workflow Orchestration",
+      "slug": "capability-orchestration",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": "JRY-MOD-000005",
+      "type": "module",
+      "label": "Agent Profiles and Runtime",
+      "slug": "agent-runtime",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": "JRY-MOD-000006",
+      "type": "module",
+      "label": "Runtime and Execution Fabric",
+      "slug": "runtime-fabric",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": "JRY-MOD-000007",
+      "type": "module",
+      "label": "AI Model Platform and Foundry",
+      "slug": "ai-model-platform",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": "JRY-MOD-000008",
+      "type": "module",
+      "label": "Intelligent Harness Factory",
+      "slug": "harness-factory",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "JRY-MOD-000009",
+      "type": "module",
+      "label": "Domain and Product Factories",
+      "slug": "domain-product-factories",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "JRY-MOD-000010",
+      "type": "module",
+      "label": "Data, Dataset and Graph Engineering",
+      "slug": "data-graph-engineering",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "JRY-MOD-000011",
+      "type": "module",
+      "label": "Build, Package and Release Engineering",
+      "slug": "release-engineering",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "JRY-MOD-000012",
+      "type": "module",
+      "label": "Evidence, Quality and Assurance",
+      "slug": "evidence-assurance",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "id": "JRY-PLANE-INPUT",
+      "type": "architecture_plane",
+      "label": "Input and Intake"
+    },
+    {
+      "id": "JRY-PLANE-PROCESS",
+      "type": "architecture_plane",
+      "label": "Processing and Production"
+    },
+    {
+      "id": "JRY-PLANE-OUTPUT",
+      "type": "architecture_plane",
+      "label": "Output and Release"
+    },
+    {
+      "id": "JRY-PLANE-CONTROL",
+      "type": "architecture_plane",
+      "label": "Control and Assurance"
+    },
+    {
+      "id": "JRY-PRODUCT-EKTA",
+      "type": "subsystem",
+      "label": "EKTA Knowledge and Evidence"
+    },
+    {
+      "id": "JRY-FACTORY-HARNESS",
+      "type": "factory",
+      "label": "Harness Factory"
+    },
+    {
+      "id": "JRY-FACTORY-DOMAIN",
+      "type": "factory_federation",
+      "label": "Domain Product Factories"
+    }
+  ],
+  "edges": [
+    {
+      "source": "JRY-PLANE-INPUT",
+      "target": "JRY-MOD-000003",
+      "predicate": "routes_to",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-PLANE-INPUT",
+      "target": "JRY-MOD-000010",
+      "predicate": "routes_to",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000003",
+      "target": "JRY-MOD-000002",
+      "predicate": "feeds",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000002",
+      "target": "JRY-MOD-000010",
+      "predicate": "projects_into",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000004",
+      "target": "JRY-MOD-000006",
+      "predicate": "plans_execution",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000005",
+      "target": "JRY-MOD-000004",
+      "predicate": "uses",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000008",
+      "target": "JRY-MOD-000004",
+      "predicate": "composes",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000008",
+      "target": "JRY-MOD-000005",
+      "predicate": "composes",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000008",
+      "target": "JRY-MOD-000006",
+      "predicate": "targets",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000007",
+      "target": "JRY-MOD-000006",
+      "predicate": "adapts",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000009",
+      "target": "JRY-MOD-000008",
+      "predicate": "uses",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000009",
+      "target": "JRY-MOD-000006",
+      "predicate": "uses",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000006",
+      "target": "JRY-MOD-000011",
+      "predicate": "produces_for_release",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000011",
+      "target": "JRY-PLANE-OUTPUT",
+      "predicate": "publishes",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000012",
+      "target": "JRY-PLANE-CONTROL",
+      "predicate": "governs",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000012",
+      "target": "JRY-MOD-000006",
+      "predicate": "verifies",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000012",
+      "target": "JRY-MOD-000011",
+      "predicate": "verifies",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-PRODUCT-EKTA",
+      "target": "JRY-MOD-000002",
+      "predicate": "implements_knowledge_authority",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-FACTORY-HARNESS",
+      "target": "JRY-MOD-000008",
+      "predicate": "is_realized_by",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-FACTORY-DOMAIN",
+      "target": "JRY-MOD-000009",
+      "predicate": "is_realized_by",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-PLANE-CONTROL",
+      "target": "JRY-MOD-000004",
+      "predicate": "governs",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-PLANE-CONTROL",
+      "target": "JRY-MOD-000005",
+      "predicate": "governs",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    }
+  ]
+}
