@@ -1,0 +1,81 @@
+{
+  "schema": "jaryan-os.git-branch-head-equivalence",
+  "schema_version": "1.0.0",
+  "captured_on": "2026-12-28",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "default_branch": "main",
+  "summary": {
+    "remote_branches": 484,
+    "unique_head_commits": 483,
+    "exact_duplicate_head_groups": 1,
+    "branches_in_duplicate_groups": 2,
+    "branches_at_main_head": 1,
+    "open_pull_requests": 9
+  },
+  "duplicate_groups": [
+    {
+      "commit_sha": "1791bd05293cee5123f678a78a988faa00078ae6",
+      "branches": [
+        "feat/ucm-context-runtime-v0.3-final",
+        "feat/ucm-context-runtime-v0.3-review"
+      ],
+      "interpretation": "Both branch refs point to the exact same Git commit. This establishes commit identity, not that either branch is safe to delete; check PRs, releases, owners and branch references first."
+    }
+  ],
+  "open_pull_requests": [
+    {
+      "number": 490,
+      "head": "architecture/repository-structure-governance-2026-12-28",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 489,
+      "head": "audit/jaryan-os-byte-inventory-2026-12-28",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 488,
+      "head": "feat/ai-business-harness-forge",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 487,
+      "head": "feat/nemati-pulse-production-twin",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 486,
+      "head": "feat/orbit-to-karaj-cinematic-web",
+      "base": "feat/universal-creative-production-atlas",
+      "draft": true
+    },
+    {
+      "number": 485,
+      "head": "feat/signal-noise-code-film",
+      "base": "feat/universal-creative-production-atlas",
+      "draft": true
+    },
+    {
+      "number": 484,
+      "head": "feat/neon-frontier-vertical-slice",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 483,
+      "head": "feat/universal-creative-production-atlas",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 482,
+      "head": "feat/ai-model-lab-foundation",
+      "base": "main",
+      "draft": false
+    }
+  ]
+}

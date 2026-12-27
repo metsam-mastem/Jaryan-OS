@@ -1,0 +1,36 @@
+name: JARYAN architecture registry validation
+
+on:
+  pull_request:
+    paths:
+      - "registry/jaryan-*.json"
+      - "schemas/jaryan-*.json"
+      - "maps/jaryan-system-graph.*"
+      - "tools/validate_jaryan_architecture.py"
+      - "tests/test_jaryan_architecture.py"
+      - ".github/workflows/jaryan-architecture-validation.yml"
+      - ".github/CODEOWNERS"
+  push:
+    branches: [main, "architecture/**"]
+    paths:
+      - "registry/jaryan-*.json"
+      - "schemas/jaryan-*.json"
+      - "maps/jaryan-system-graph.*"
+      - "tools/validate_jaryan_architecture.py"
+      - "tests/test_jaryan_architecture.py"
+
+permissions:
+  contents: read
+
+jobs:
+  architecture-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate architecture registries and graph
+        run: python tools/validate_jaryan_architecture.py
+      - name: Run validator unit tests
+        run: python -m unittest discover -s tests -p "test_jaryan_architecture.py" -v

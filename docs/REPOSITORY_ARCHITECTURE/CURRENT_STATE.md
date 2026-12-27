@@ -1,0 +1,125 @@
+# Current-State Architecture Assessment
+
+Snapshot: 2026-12-28
+Commit: 0234cc1ec6ddeffc995e91e15952305893ec5d8b
+
+## 1. Measured repository baseline
+
+| Metric | Value |
+|---|---:|
+| Recursive Git tree entries | 4,474 |
+| Tracked blobs | 3,997 |
+| Directories | 475 |
+| Sum of declared blob sizes | 15,385,882 bytes |
+| Remote branches at initial snapshot | 483 |
+| Protected branches at initial snapshot | 0 |
+| Latest recount after creating this architecture branch | 484 |
+| Protected branches at latest recount | 0 |
+| Open pull requests at initial branch snapshot | 8 |
+| Latest open pull request recount | 9 |
+| Tree truncated | No |
+
+Branch inventory includes all five API pages (100 + 100 + 100 + 100 + 83) and is a point-in-time snapshot taken before this architecture branch was created. A fresh five-page recount now returns 484 branches, all 484 reported unprotected. The committed inventory remains the original 483-branch snapshot for reproducibility; the additional architecture branch is identified separately. It does not infer branch age or safe deletion from names.
+
+## 2. Structural observations
+
+The root contains multiple classification and ownership areas: docs, architecture, governance, maps, taxonomy, encyclopedia, catalogs, registry, data, sources, resources, references, research, projects, apps, runtime, rust, tools, scripts, tests, workflows, orchestration, execution-lab, decision-lab, plugins, integrations, assets, cad, examples, manifests, schemas, templates, benchmarks, config, enablement and upds.
+
+These paths are not automatically duplicates. They have different, sometimes overlapping roles. Their canonical authority, scope, file types and read/write ownership must be explicit in the topology map before consolidation.
+
+## 3. High-priority deviations
+
+| ID | Finding | Evidence | Risk | Required correction |
+|---|---|---|---|---|
+| RA-001 | Historical identity mismatch | Prior root README identified EKTA as sole product; owner decision now accepted in ADR-JOS-IDENTITY-0001 | Historical links and module names may still reflect EKTA-only identity | Root README updated; legacy README preserved; JARYAN/EKTA crosswalk published |
+| RA-002 | Large branch inventory | 483 branches across 30+ prefixes | Stale work, duplicate implementation, difficult release traceability | Branch inventory, PR association, merge-base and last-commit audit |
+| RA-003 | No protected branches reported | GitHub branches API returned protected=false for all 483, including main | Accidental direct updates/deletions and weak merge controls | Owner/admin configure ruleset; verify status checks and review requirements |
+| RA-004 | Broad root ownership | 40+ top-level directories and multiple registry/catalog/data roots | Ambiguous source of truth and inconsistent contribution paths | Machine-readable topology and module contracts |
+| RA-005 | Repository map is not synchronized with every current root | docs/REPOSITORY_MAP.md does not enumerate every root and later addition | Navigation drift | Generate root inventory from Git tree and validate map coverage |
+| RA-006 | Atlas registry and knowledge coverage have different maturity | Atlas of Atlases says registry/federation foundation; explorer/graph/search coverage remain staged | False completeness claims | Separate content, runtime, evidence and validation maturity |
+| RA-007 | External submodule content is outside parent tree | .gitmodules references GTC and 3DCAP | Parent byte census misses external payloads | Recursive submodule audit and source provenance |
+
+## 4. Branch namespace distribution
+
+| Prefix | Branches |
+|---|---:|
+| feat | 268 |
+| docs | 52 |
+| integration | 40 |
+| fix | 22 |
+| feature | 21 |
+| audit | 19 |
+| research | 9 |
+| knowledge | 7 |
+| chore | 6 |
+| architecture | 4 |
+| dependabot | 4 |
+| workbench | 4 |
+| integrate | 3 |
+| project | 3 |
+| data | 2 |
+| orchestration | 2 |
+| archive-intake | 1 |
+| artwork | 1 |
+| assurance | 1 |
+| build | 1 |
+| engineering | 1 |
+| jaryan | 1 |
+| jaryan-os | 1 |
+| (root) | 1 |
+| methodology | 1 |
+| ops | 1 |
+| parseh | 1 |
+| refactor | 1 |
+| references | 1 |
+| runtime | 1 |
+| security | 1 |
+| test | 1 |
+| work | 1 |
+
+There are 268 feat branches, 52 docs, 40 integration, 22 fix, 21 feature and 19 audit. Simultaneous use of feat/ and feature/ is a naming inconsistency. This snapshot does not establish that these branches are stale or redundant.
+
+## 5. Open pull requests
+
+- #489 Audit: Jaryan-OS recursive byte inventory and repository graph — audit/jaryan-os-byte-inventory-2026-12-28 → main; DRAFT; updated 2026-12-27T23:25:59Z.
+- #488 AI Business Harness & AI Harnesses Forge — product foundation — feat/ai-business-harness-forge → main; DRAFT; updated 2026-12-27T22:46:56Z.
+- #487 feat(case-study): NEMATI PULSE production twin, atlas and manufacturing skills — feat/nemati-pulse-production-twin → main; DRAFT; updated 2026-12-27T22:45:18Z.
+- #486 feat(web): add Orbit to Karaj cinematic website scenario — feat/orbit-to-karaj-cinematic-web → feat/universal-creative-production-atlas; DRAFT; updated 2026-12-27T22:03:40Z.
+- #485 feat(creative): add SIGNAL / NOISE code-generated motion project — feat/signal-noise-code-film → feat/universal-creative-production-atlas; DRAFT; updated 2026-12-27T21:19:16Z.
+- #484 feat(creative): NEON FRONTIER cross-media vertical slice — feat/neon-frontier-vertical-slice → main; DRAFT; updated 2026-12-27T21:11:35Z.
+- #483 docs(media): add universal creative production atlas — feat/universal-creative-production-atlas → main; DRAFT; updated 2026-12-27T21:19:23Z.
+- #482 docs(ai-model-lab): establish hybrid model laboratory foundation — feat/ai-model-lab-foundation → main; READY; updated 2026-12-27T07:58:25Z.
+
+## 6. Accepted identity and architecture interpretation
+
+The owner-approved identity is JARYAN — Engineering & Production Superfactory. Jaryan OS is the user-space operating environment and shared capability/runtime fabric; EKTA is the engineering knowledge and evidence subsystem; Universal Workbench is the experience/composition surface; Harness Factory and domain factories are production systems. The repository is not evidenced as a conventional OS source tree with a custom kernel, boot chain, device drivers and dedicated distribution build. The Jaryan-OS repository name is not proof of those capabilities.
+
+The initial machine-readable architecture baseline registers 12 modules, 10 products, 11 artifact families and 10 release profiles. The typed graph contains 19 nodes and 22 edges. Structural reference checks against the branch tree were run and returned zero unresolved module dependencies, canonical paths, product paths or graph endpoints. Full CI execution remains pending.
+
+## 7. Scope limits
+
+- Branch age and reachability are not assessed; no commit-date or merge-base scan was performed.
+- No branch was deleted, merged, rebased or force-pushed.
+- No protection rule was changed; administrative configuration was not available.
+- Full semantic duplicate detection across all branch contents is NOT RUN.
+- Root path ownership is proposed in the topology manifest and requires validation against subsystem contracts.
+
+
+## 8. Raw-byte verification evidence
+
+A GitHub Actions run completed successfully for the PR 489 synthetic merge snapshot:
+- Commit: a0520c78e24aed6a0797c7a2e29fcd1976bde06c
+- Tree SHA: dcfceed65fedd6f3abc536352a16dbb7dd012d02
+- 4,002 tracked blobs; 4,002 successful raw-byte reads; 0 read failures.
+- Total blob bytes: 17,980,824.
+- 2 gitlinks; 0 symlinks; 0 LFS pointers.
+- 3 exact SHA-256 duplicate groups across 6 paths.
+- Workflow run: https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52187918563
+- Artifact SHA-256: f9b21be321cd72fa0575ee6c28ccc1e8abf63f142d4f0c806bc65807b6c55845.
+
+This PASS applies only to the recorded PR merge tree. The main baseline commit 0234cc1ec6ddeffc995e91e15952305893ec5d8b still has a metadata census but no independently observed raw-byte SHA-256 run. Do not combine these two snapshots into one count.
+
+
+## 9. Branch-head equivalence
+
+The latest 484-branch recount contains 483 unique head commits. Exactly one pair of branch names points to the same commit: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review (1791bd05293cee5123f678a78a988faa00078ae6). This is an exact commit-equivalence signal, not deletion authorization. The current open PR count is 9 after opening PR #490; the committed branch inventory retains the earlier 8-PR snapshot.

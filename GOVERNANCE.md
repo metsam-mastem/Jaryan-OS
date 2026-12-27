@@ -1,5 +1,6 @@
-# EKTA Governance Entry Point
+# JARYAN Governance Entry Point
 
+JARYAN system charter: [docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md](docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md).  
 Canonical governance policy: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).  
 Project charter: [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md).  
 Contribution process: [CONTRIBUTING.md](CONTRIBUTING.md).

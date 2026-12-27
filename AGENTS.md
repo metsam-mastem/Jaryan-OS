@@ -1,11 +1,11 @@
-# EKTA Agent Operating Contract
+# JARYAN Repository Operating Contract
 
-This file defines repository-wide operating rules for human and automated contributors. It supplements, and does not replace, `GOVERNANCE.md`, `CONTRIBUTING.md`, the project charter, schemas, and subsystem-specific instructions.
+This file defines repository-wide operating rules for human and automated contributors across the JARYAN ecosystem. It supplements `GOVERNANCE.md`, `CONTRIBUTING.md`, the [JARYAN System Charter](docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md), schemas and subsystem-specific instructions.
 
 ## Authority and scope
 
 1. The checked-in repository is the canonical project record. Chat history, model memory, generated summaries, and temporary tool state are non-canonical.
-2. EKTA is an independent project. Do not import decisions, files, naming systems, or requirements from another project unless an explicit EKTA decision records the integration.
+2. JARYAN is the ecosystem and engineering/production superfactory. EKTA is its canonical engineering knowledge and evidence subsystem. Preserve EKTA-owned taxonomy, IDs and records; integrate other modules only through explicit contracts and recorded decisions.
 3. Before changing a subsystem, read its local README, governing architecture, schema, decision records, and tests.
 4. Existing canonical IDs, taxonomy values, schemas, source records, implementations, evidence, and history are immutable unless a reviewed migration explicitly governs the change.
 
@@ -15,7 +15,7 @@ This file defines repository-wide operating rules for human and automated contri
 - Do not delete, bulk-move, rename, or silently rewrite existing content.
 - Do not collapse distinct concepts or duplicate-looking records without a provenance-aware decision.
 - When material is superseded, preserve it and record the successor, reason, date, and mapping.
-- Keep changes scoped to EKTA. Never merge unrelated project repositories or workstreams.
+- Keep changes scoped to the authorized JARYAN work package and its owning module. Never merge unrelated project repositories or workstreams.
 - Prefer a feature branch and pull request. Do not merge a PR or alter protected/default branches without explicit owner authorization.
 - Preserve open PRs and blocked work unless the owner explicitly directs otherwise.
 
@@ -53,4 +53,4 @@ Allowed evidence states: `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`. A successful docu
 
 ## ECP 2.0 interaction and delivery protocol
 
-For substantial research, engineering, repository, product and delivery tasks, use docs/HUMAN_AI_COLLABORATION/ECP_2.0/README.md and its operating runbook. ECP is a procedure layer, not a permission authority or autonomous runtime. The canonical Agent Task schema, orchestration/agents.yml, Plugin Orchestration and this repository contract remain authoritative. Maximum autonomy applies only within actual tool permissions, exact task scope and applicable approval gates. Preserve the repository's explicit owner-authorization requirement for canonical writes, protected branches, merges, releases and external side effects. Run python tools/validate_ecp.py and python -m unittest tests.test_ecp_validation -v and python -m unittest tests.test_ecp_adapter -v when changing the ECP package.
+For substantial research, engineering, repository, product and delivery tasks, use docs/HUMAN_AI_COLLABORATION/ECP_2.0/README.md and its operating runbook. ECP is a procedure layer, not a permission authority or autonomous runtime. The canonical Agent Task schema, orchestration/agents.yml, Plugin Orchestration and this repository contract remain authoritative. Maximum autonomy applies only within actual tool permissions, exact task scope and applicable approval gates. Preserve the repository's owner-authorization requirement for canonical writes, protected branches, merges, releases and external side effects. An explicit task-level authorization applies only to its declared scope and does not override safety, license or security controls. Run python tools/validate_ecp.py and python -m unittest tests.test_ecp_validation -v and python -m unittest tests.test_ecp_adapter -v when changing the ECP package.

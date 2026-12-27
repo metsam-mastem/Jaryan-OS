@@ -1,0 +1,79 @@
+schema_version: "1.0.0"
+topology_id: "JARYAN-OS-REPOSITORY-TOPOLOGY-2026-12-28"
+repository: "metsam-mastem/Jaryan-OS"
+default_branch: "main"
+baseline_commit: "0234cc1ec6ddeffc995e91e15952305893ec5d8b"
+status: "PROPOSED_CANONICAL_PATH_OWNERSHIP"
+policy:
+  physical_restructure: "NOT_AUTHORIZED_BY_THIS_MAP"
+  preserve_existing_paths: true
+  preserve_stable_ids: true
+  no_duplicate_canonical_registries: true
+  generated_projections_are_noncanonical: true
+  new_roots_require_module_contract: true
+ownership_rules:
+  - "One canonical owner per record family and capability."
+  - "Cross-domain classification is many-to-many; do not duplicate records."
+  - "Schemas define data shape; registries define canonical identity and membership."
+  - "Maps and generated graphs are projections, not competing sources of truth."
+  - "External resources require provenance, rights, version and integrity metadata."
+  - "No root path is moved or renamed without an approved migration manifest."
+areas:
+  - {path: ".github/", layer: "delivery-governance", owner: "repository-automation", responsibility: "CI workflows, PR templates, issue templates and GitHub-specific governance.", canonical: true}
+  - {path: ".agents/", layer: "agent-instructions", owner: "agent-operating-contracts", responsibility: "Scoped agent instructions and task operating constraints.", canonical: true}
+  - {path: ".ekta/", layer: "project-tooling", owner: "ekta-project-metadata", responsibility: "Project-local configuration and metadata; exact contracts require local audit.", canonical: true}
+  - {path: "apps/", layer: "experience", owner: "application-modules", responsibility: "User-facing applications and interfaces.", canonical: true}
+  - {path: "architecture/", layer: "architecture", owner: "cross-cutting-architecture", responsibility: "System architecture frameworks and architecture-specific contracts.", canonical: true}
+  - {path: "assets/", layer: "artifact", owner: "visual-and-design-assets", responsibility: "Authored visual and design assets; generated assets require provenance.", canonical: true}
+  - {path: "benchmarks/", layer: "verification", owner: "performance-assurance", responsibility: "Benchmark definitions, fixtures and measured results.", canonical: true}
+  - {path: "cad/", layer: "engineering-artifact", owner: "mechanical-design", responsibility: "CAD models, drawings and parametric engineering assets.", canonical: true}
+  - {path: "catalogs/", layer: "discovery-index", owner: "catalog-registries", responsibility: "Curated catalogs; each catalog must declare source registry and schema.", canonical: "conditional"}
+  - {path: "config/", layer: "configuration", owner: "runtime-configuration", responsibility: "Non-secret defaults and environment templates.", canonical: true}
+  - {path: "data/", layer: "data", owner: "domain-data", responsibility: "Structured datasets and derived data; sensitive or rebuildable data policy applies.", canonical: "conditional"}
+  - {path: "decision-lab/", layer: "decision-governance", owner: "engineering-decisions", responsibility: "ADRs, RFCs, alternatives, trade-offs and approval records.", canonical: true}
+  - {path: "docs/", layer: "documentation", owner: "documentation-governance", responsibility: "Architecture, user, developer, research, operational and audit documentation.", canonical: true}
+  - {path: "enablement/", layer: "developer-enablement", owner: "engineering-enablement", responsibility: "Onboarding, toolchain and developer capability material.", canonical: true}
+  - {path: "encyclopedia/", layer: "canonical-knowledge", owner: "knowledge-records", responsibility: "Canonical concept records and specialist knowledge content.", canonical: true}
+  - {path: "examples/", layer: "reference-implementation", owner: "engineering-examples", responsibility: "Minimal, safe, reproducible examples and fixtures.", canonical: true}
+  - {path: "execution-lab/", layer: "execution-method", owner: "engineering-procedures", responsibility: "Repeatable procedures, experiments, checklists and verification playbooks.", canonical: true}
+  - {path: "governance/", layer: "policy", owner: "repository-governance", responsibility: "Operational policy and governance artifacts; cross-link docs/GOVERNANCE.", canonical: "conditional"}
+  - {path: "integrations/", layer: "integration", owner: "external-adapters", responsibility: "External repositories, services and compatibility adapters.", canonical: true}
+  - {path: "manifests/", layer: "machine-contract", owner: "artifact-and-module-manifests", responsibility: "Versioned declarations for modules, resources, builds and releases.", canonical: true}
+  - {path: "maps/", layer: "navigation-projection", owner: "knowledge-navigation", responsibility: "Human-readable and generated maps derived from canonical registries and graph data.", canonical: false}
+  - {path: "orchestration/", layer: "workflow-control", owner: "workflow-orchestration", responsibility: "Cross-module workflow definitions and coordination policy.", canonical: true}
+  - {path: "plugins/", layer: "extension", owner: "plugin-contracts", responsibility: "Plugin interfaces, manifests and plugin-specific implementations.", canonical: true}
+  - {path: "projects/", layer: "product-domain", owner: "product-modules", responsibility: "Applied products and bounded engineering projects.", canonical: true}
+  - {path: "references/", layer: "source-reference", owner: "reference-library", responsibility: "Curated standards, official documentation and primary-source indexes.", canonical: true}
+  - {path: "registry/", layer: "canonical-registry", owner: "identity-and-membership-registries", responsibility: "Canonical machine-readable registries and stable entity membership.", canonical: true}
+  - {path: "research/", layer: "research-evidence", owner: "research-intake", responsibility: "Literature discovery, source assessment and research evidence.", canonical: true}
+  - {path: "resources/", layer: "resource-acquisition", owner: "resource-lifecycle", responsibility: "Acquired resource metadata, packages and lifecycle manifests.", canonical: "conditional"}
+  - {path: "runtime/", layer: "runtime", owner: "ekta-runtime", responsibility: "Runtime services, repository facade, search, APIs and workbench.", canonical: true}
+  - {path: "rust/", layer: "native-runtime", owner: "native-components", responsibility: "Rust-native components; ownership with runtime module must be explicit.", canonical: true}
+  - {path: "schemas/", layer: "contract", owner: "cross-module-schemas", responsibility: "Canonical machine-readable schemas where no subsystem-local schema owns the family.", canonical: true}
+  - {path: "scripts/", layer: "developer-tooling", owner: "maintenance-automation", responsibility: "Local launch, maintenance and deterministic automation scripts.", canonical: true}
+  - {path: "sources/", layer: "source-provenance", owner: "source-ledger", responsibility: "Source records, origin metadata, version and provenance.", canonical: true}
+  - {path: "SOURCE/", layer: "source-acquisition", owner: "source-acquisition-registry", responsibility: "Acquisition catalogs and source acquisition workflow; reconcile with sources/ before expanding.", canonical: "conditional"}
+  - {path: "taxonomy/", layer: "classification", owner: "canonical-taxonomy", responsibility: "Controlled vocabularies and orthogonal classification axes.", canonical: true}
+  - {path: "templates/", layer: "authoring-contract", owner: "record-templates", responsibility: "Reusable templates for canonical records and engineering work items.", canonical: true}
+  - {path: "tests/", layer: "verification", owner: "test-engineering", responsibility: "Unit, contract and integration tests.", canonical: true}
+  - {path: "tools/", layer: "developer-tooling", owner: "engineering-tools", responsibility: "Validators, graph builders, importers, auditors and generators.", canonical: true}
+  - {path: "upds/", layer: "distribution-and-continuity", owner: "update-and-delivery-system", responsibility: "Update, packaging and continuity artifacts; local module contract required.", canonical: true}
+  - {path: "workflows/", layer: "knowledge-workflow", owner: "knowledge-lifecycle", responsibility: "Knowledge intake, review, publication and maintenance workflows.", canonical: true}
+
+root_files:
+  - {path: "README.md", layer: "product-entrypoint", owner: "jaryan-product-identity", responsibility: "Canonical ecosystem identity, navigation and contribution entry point.", canonical: true}
+  - {path: "AGENTS.md", layer: "agent-governance", owner: "agent-operating-contracts", responsibility: "Repository-wide agent instructions and execution constraints.", canonical: true}
+  - {path: "GOVERNANCE.md", layer: "governance-entrypoint", owner: "repository-governance", responsibility: "Entry point to repository policy and product governance.", canonical: true}
+  - {path: "CONTRIBUTING.md", layer: "contribution-process", owner: "repository-governance", responsibility: "Contribution, review and change acceptance process.", canonical: true}
+  - {path: "SECURITY.md", layer: "security-policy", owner: "security-governance", responsibility: "Vulnerability reporting and security response policy.", canonical: true}
+  - {path: "LICENSE", layer: "legal-license", owner: "license-governance", responsibility: "Primary repository code license; scoped notices may refine coverage.", canonical: true}
+  - {path: "LICENSE-CONTENT", layer: "legal-license", owner: "license-governance", responsibility: "Content license notice for covered authored content.", canonical: true}
+  - {path: "LICENSES.md", layer: "legal-notices", owner: "license-governance", responsibility: "Third-party and repository license inventory.", canonical: true}
+  - {path: "LICENSE-STATUS.md", layer: "legal-review", owner: "license-governance", responsibility: "License review status and unresolved rights questions.", canonical: true}
+  - {path: "NOTICE", layer: "legal-notices", owner: "license-governance", responsibility: "Attribution and third-party notice record.", canonical: true}
+  - {path: "CHANGELOG.md", layer: "change-history", owner: "release-engineering", responsibility: "Human-readable repository change history.", canonical: true}
+  - {path: "REPOSITORY_CONSOLIDATION.md", layer: "migration-history", owner: "repository-architecture", responsibility: "Historical consolidation decisions and migration context.", canonical: true}
+  - {path: "pyproject.toml", layer: "build-configuration", owner: "python-toolchain", responsibility: "Python project metadata, dependencies, tooling and test configuration.", canonical: true}
+  - {path: ".gitmodules", layer: "external-dependency-manifest", owner: "integration-governance", responsibility: "Pinned external submodule paths and upstream repositories.", canonical: true}
+  - {path: ".gitignore", layer: "repository-hygiene", owner: "repository-tooling", responsibility: "Generated, local and sensitive paths excluded from Git.", canonical: true}
+  - {path: ".gitingestignore", layer: "repository-tooling", owner: "repository-tooling", responsibility: "Paths excluded from repository text-ingestion tooling.", canonical: true}

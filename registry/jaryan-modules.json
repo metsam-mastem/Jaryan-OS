@@ -1,0 +1,470 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "jaryan.module-registry",
+  "product_id": "jaryan",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "baseline_commit": "0234cc1ec6ddeffc995e91e15952305893ec5d8b",
+  "generated_at": "2026-12-28",
+  "authority": "Canonical JARYAN module identity and ownership registry. Existing subsystem registries remain authoritative for their own entity families.",
+  "status": "INITIAL_ARCHITECTURE_BASELINE",
+  "modules": [
+    {
+      "module_id": "JRY-MOD-000001",
+      "slug": "workspace-experience",
+      "name": "Workspace and Experience",
+      "entity_type": "platform_subsystem",
+      "layer": "experience",
+      "status": "DOCUMENTED",
+      "canonical_paths": [
+        "apps/",
+        "projects/jaryan-workstation/",
+        "docs/UNIVERSAL_WORKBENCH/"
+      ],
+      "purpose": "Provide consistent user-facing workspaces, project navigation and interaction surfaces across web, Android, desktop and CLI targets.",
+      "interfaces": [
+        "workspace APIs",
+        "project metadata",
+        "UI composition contracts"
+      ],
+      "dependencies": [
+        "capability-orchestration",
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "workspace sessions",
+        "project views",
+        "user interaction events"
+      ],
+      "maturity": {
+        "documentation": "DOCUMENTED",
+        "implementation": "PARTIAL",
+        "tests": "NOT_ASSESSED",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000002",
+      "slug": "knowledge-engineering",
+      "name": "Knowledge and Atlas Engineering",
+      "entity_type": "knowledge_subsystem",
+      "layer": "knowledge_data",
+      "status": "DOCUMENTED",
+      "canonical_paths": [
+        "encyclopedia/",
+        "taxonomy/",
+        "registry/atlases.json",
+        "docs/ATLAS_OF_ATLASES/",
+        "docs/JARYAN_PLATFORM/KNOWLEDGE_DATA_GRAPH_ENGINEERING.md"
+      ],
+      "purpose": "Maintain canonical engineering knowledge, specialist atlases, taxonomy references, evidence links and federated knowledge navigation.",
+      "interfaces": [
+        "EKTA stable identifiers",
+        "atlas registry",
+        "knowledge record schemas",
+        "typed graph crosswalk"
+      ],
+      "dependencies": [
+        "research-source-acquisition",
+        "data-graph-engineering"
+      ],
+      "outputs": [
+        "knowledge records",
+        "atlas indexes",
+        "knowledge graph projections"
+      ],
+      "maturity": {
+        "documentation": "DOCUMENTED",
+        "implementation": "PARTIAL",
+        "tests": "NOT_ASSESSED",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000003",
+      "slug": "research-source-acquisition",
+      "name": "Research and Source Acquisition",
+      "entity_type": "platform_subsystem",
+      "layer": "input_intake",
+      "status": "IMPLEMENTED",
+      "canonical_paths": [
+        "SOURCE/",
+        "sources/",
+        "resources/",
+        "references/",
+        "research/"
+      ],
+      "purpose": "Discover, assess, pin, acquire and track external sources and resources with provenance, licensing, version and integrity metadata.",
+      "interfaces": [
+        "source record schema",
+        "resource manifest schema",
+        "acquisition scripts",
+        "source registry"
+      ],
+      "dependencies": [
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "source records",
+        "resource manifests",
+        "acquired archives",
+        "license reviews"
+      ],
+      "maturity": {
+        "documentation": "IMPLEMENTED",
+        "implementation": "PARTIAL",
+        "tests": "NOT_ASSESSED",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000004",
+      "slug": "capability-orchestration",
+      "name": "Capability Registry and Workflow Orchestration",
+      "entity_type": "platform_subsystem",
+      "layer": "capability_control",
+      "status": "IMPLEMENTED",
+      "canonical_paths": [
+        "orchestration/",
+        "plugins/",
+        "runtime/ekta_runtime/plugin_orchestrator.py",
+        "schemas/plugin-workflow.schema.json",
+        "docs/PLUGIN_ORCHESTRATION/"
+      ],
+      "purpose": "Register capability metadata, validate workflow graphs, plan invocation and enforce the existing capability-policy boundary.",
+      "interfaces": [
+        "plugin manifest schema",
+        "workflow schema",
+        "capability catalog",
+        "orchestration planner"
+      ],
+      "dependencies": [
+        "runtime-fabric",
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "validated capability manifests",
+        "workflow plans",
+        "policy decisions"
+      ],
+      "maturity": {
+        "documentation": "IMPLEMENTED",
+        "implementation": "IMPLEMENTED",
+        "tests": "EXISTING_TESTS_REQUIRES_CURRENT_RUN",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000005",
+      "slug": "agent-runtime",
+      "name": "Agent Profiles and Runtime",
+      "entity_type": "platform_subsystem",
+      "layer": "agent_execution",
+      "status": "IMPLEMENTED",
+      "canonical_paths": [
+        "docs/AGENT_ECOSYSTEM/",
+        "orchestration/agents.yml",
+        "runtime/ekta_runtime/agent_factory.py",
+        "schemas/agent-profile.schema.json",
+        "schemas/agent-task.schema.json"
+      ],
+      "purpose": "Define agent identities, typed task envelopes, descriptor generation and bounded planning over authorized capabilities.",
+      "interfaces": [
+        "agent profile schema",
+        "agent task schema",
+        "agent factory",
+        "workflow planner"
+      ],
+      "dependencies": [
+        "capability-orchestration",
+        "knowledge-engineering"
+      ],
+      "outputs": [
+        "agent descriptors",
+        "task plans",
+        "agent evidence references"
+      ],
+      "maturity": {
+        "documentation": "IMPLEMENTED",
+        "implementation": "PARTIAL_PLAN_ONLY",
+        "tests": "EXISTING_TESTS_REQUIRES_CURRENT_RUN",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000006",
+      "slug": "runtime-fabric",
+      "name": "Runtime and Execution Fabric",
+      "entity_type": "platform_subsystem",
+      "layer": "execution",
+      "status": "IMPLEMENTED",
+      "canonical_paths": [
+        "runtime/",
+        "rust/",
+        "projects/jaryan-os/contracts/",
+        "projects/jaryan-workstation/src/"
+      ],
+      "purpose": "Provide adapter-based execution boundaries for local processes, APIs, languages, WASM and future model or simulation workers.",
+      "interfaces": [
+        "runtime contract",
+        "process adapter",
+        "job and evidence contracts",
+        "capability invocation interface"
+      ],
+      "dependencies": [
+        "capability-orchestration",
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "execution runs",
+        "logs",
+        "artifacts",
+        "typed terminal states"
+      ],
+      "maturity": {
+        "documentation": "IMPLEMENTED",
+        "implementation": "PARTIAL",
+        "tests": "EXISTING_TESTS_REQUIRES_CURRENT_RUN",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000007",
+      "slug": "ai-model-platform",
+      "name": "AI Model Platform and Foundry",
+      "entity_type": "platform_subsystem",
+      "layer": "model_inference",
+      "status": "IMPLEMENTED",
+      "canonical_paths": [
+        "docs/AI_PLATFORM_RUNTIME/",
+        "docs/AI_FOUNDRY/",
+        "runtime/ekta_runtime/model_gateway.py"
+      ],
+      "purpose": "Discover and govern models, local inference and provider adapters through locality, compatibility, license and security policies.",
+      "interfaces": [
+        "model gateway request schema",
+        "provider adapter contract",
+        "model catalog",
+        "acquisition lock"
+      ],
+      "dependencies": [
+        "runtime-fabric",
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "model invocation results",
+        "model bundles",
+        "hardware profiles",
+        "evaluation records"
+      ],
+      "maturity": {
+        "documentation": "IMPLEMENTED",
+        "implementation": "PARTIAL",
+        "tests": "FOCUSED_TESTS_EXIST_CURRENT_RUN_REQUIRED",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000008",
+      "slug": "harness-factory",
+      "name": "Intelligent Harness Factory",
+      "entity_type": "factory",
+      "layer": "production_orchestration",
+      "status": "DOCUMENTED",
+      "canonical_paths": [
+        "docs/JARYAN_PLATFORM/HARNESS_FACTORY_ARCHITECTURE.md",
+        "docs/AGENT_ECOSYSTEM/",
+        "docs/PLUGIN_ORCHESTRATION/"
+      ],
+      "purpose": "Generate, compose, validate, evaluate and package task, tool, agent, workflow, domain and product harnesses using existing runtime and policy authorities.",
+      "interfaces": [
+        "harness manifest contract (target)",
+        "capability manifest",
+        "agent task schema",
+        "workflow schema"
+      ],
+      "dependencies": [
+        "capability-orchestration",
+        "agent-runtime",
+        "runtime-fabric",
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "harness manifests",
+        "compiled harness packages",
+        "conformance results"
+      ],
+      "maturity": {
+        "documentation": "DOCUMENTED",
+        "implementation": "PROPOSED_OR_SEPARATE_PR_488",
+        "tests": "NOT_RUN",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000009",
+      "slug": "domain-product-factories",
+      "name": "Domain and Product Factories",
+      "entity_type": "factory_federation",
+      "layer": "domain_production",
+      "status": "DOCUMENTED",
+      "canonical_paths": [
+        "docs/INVENTION_FACTORY/",
+        "docs/ROBOTICS_MANUFACTURING_FACTORY/",
+        "docs/MEDIA_MOTION_FOUNDRY/",
+        "docs/CREATIVE_ARTS_ATLAS/",
+        "docs/COMMERCIALIZATION/"
+      ],
+      "purpose": "Compose domain-specific design, research, production and validation lines for software, AI, hardware, manufacturing, media and commercial products.",
+      "interfaces": [
+        "product module contract",
+        "domain workflow",
+        "artifact schemas",
+        "acceptance records"
+      ],
+      "dependencies": [
+        "knowledge-engineering",
+        "runtime-fabric",
+        "harness-factory",
+        "release-engineering"
+      ],
+      "outputs": [
+        "product specifications",
+        "designs",
+        "software",
+        "media",
+        "engineering artifacts"
+      ],
+      "maturity": {
+        "documentation": "IMPLEMENTED",
+        "implementation": "MIXED_PER_FACTORY",
+        "tests": "MIXED_PER_FACTORY",
+        "release": "MIXED_PER_PRODUCT"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000010",
+      "slug": "data-graph-engineering",
+      "name": "Data, Dataset and Graph Engineering",
+      "entity_type": "platform_subsystem",
+      "layer": "knowledge_data",
+      "status": "DOCUMENTED",
+      "canonical_paths": [
+        "data/",
+        "maps/",
+        "schemas/",
+        "docs/JARYAN_PLATFORM/KNOWLEDGE_DATA_GRAPH_ENGINEERING.md"
+      ],
+      "purpose": "Manage typed datasets, transformations, lineage, graph nodes/edges, validation and rebuildable search/index projections.",
+      "interfaces": [
+        "dataset manifest (target)",
+        "graph schema (target)",
+        "existing domain schemas",
+        "provenance contracts"
+      ],
+      "dependencies": [
+        "knowledge-engineering",
+        "research-source-acquisition",
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "versioned datasets",
+        "graph snapshots",
+        "indexes",
+        "quality reports"
+      ],
+      "maturity": {
+        "documentation": "DOCUMENTED",
+        "implementation": "PARTIAL_BY_SUBSYSTEM",
+        "tests": "NOT_ASSESSED",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000011",
+      "slug": "release-engineering",
+      "name": "Build, Package and Release Engineering",
+      "entity_type": "platform_subsystem",
+      "layer": "delivery",
+      "status": "DOCUMENTED",
+      "canonical_paths": [
+        ".github/",
+        "upds/",
+        "workflows/",
+        "manifests/",
+        "docs/JARYAN_PLATFORM/RELEASE_ENGINEERING.md"
+      ],
+      "purpose": "Build, verify, sign, package, publish and maintain versioned outputs across software, runtime, harness, data, model and engineering targets.",
+      "interfaces": [
+        "release manifest (target)",
+        "artifact manifest",
+        "CI workflows",
+        "SBOM and digest records"
+      ],
+      "dependencies": [
+        "runtime-fabric",
+        "evidence-assurance"
+      ],
+      "outputs": [
+        "build artifacts",
+        "release records",
+        "SBOMs",
+        "signatures",
+        "deployment bundles"
+      ],
+      "maturity": {
+        "documentation": "DOCUMENTED",
+        "implementation": "PARTIAL_EXISTING_PIPELINES",
+        "tests": "NOT_ASSESSED",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "module_id": "JRY-MOD-000012",
+      "slug": "evidence-assurance",
+      "name": "Evidence, Quality and Assurance",
+      "entity_type": "platform_subsystem",
+      "layer": "governance_assurance",
+      "status": "IMPLEMENTED",
+      "canonical_paths": [
+        "tests/",
+        "benchmarks/",
+        "docs/audits/",
+        "docs/REPOSITORY_ARCHITECTURE/",
+        "SECURITY.md",
+        "GOVERNANCE.md"
+      ],
+      "purpose": "Define and collect test, security, benchmark, provenance, audit and acceptance evidence linked to exact revisions and outputs.",
+      "interfaces": [
+        "test reports",
+        "audit manifests",
+        "provenance metadata",
+        "quality gates"
+      ],
+      "dependencies": [],
+      "outputs": [
+        "verification records",
+        "audit reports",
+        "benchmark results",
+        "assurance decisions"
+      ],
+      "maturity": {
+        "documentation": "IMPLEMENTED",
+        "implementation": "PARTIAL",
+        "tests": "TESTS_EXIST_CURRENT_RUN_REQUIRED",
+        "release": "NOT_RELEASED"
+      },
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JARYAN Module Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "product_id",
+    "modules"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "registry_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "baseline_commit": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "jaryan-module.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}
