@@ -99,3 +99,6 @@ The Foundry is scenario-neutral. Film, games, animation, motion graphics, still 
 - [Universal Creative Knowledge Map](KNOWLEDGE_MAP.md)
 
 These are target architecture and knowledge foundations. Their existence does not upgrade the implementation status of staged adapters or workflows.
+
+
+- [Production Recipe Standard](PRODUCTION_RECIPE_STANDARD.md): convert knowledge into repeatable, testable recipes with ingredients, roles, skills, prompts, tools, workflow, outputs, QA, recovery and a learning loop.
