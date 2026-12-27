@@ -1,4 +1,4 @@
-# EKTA Unified Architecture
+> **Architecture boundary:** This document remains the EKTA subsystem integration architecture. The supersystem architecture for JARYAN is defined in [JARYAN System Architecture](JARYAN_PLATFORM/SYSTEM_ARCHITECTURE.md); EKTA remains the canonical knowledge/evidence subsystem and its existing internal contracts remain authoritative.\n\n# EKTA Unified Architecture
 
 **Document ID:** EKTA-ARCH-UNIFIED-0001  
 **Status:** PROPOSED — integration architecture baseline  
