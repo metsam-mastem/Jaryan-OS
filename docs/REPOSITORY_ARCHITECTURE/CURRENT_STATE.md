@@ -15,7 +15,8 @@ Commit: 0234cc1ec6ddeffc995e91e15952305893ec5d8b
 | Protected branches at initial snapshot | 0 |
 | Latest recount after creating this architecture branch | 484 |
 | Protected branches at latest recount | 0 |
-| Open pull requests | 8 |
+| Open pull requests at initial branch snapshot | 8 |
+| Latest open pull request recount | 9 |
 | Tree truncated | No |
 
 Branch inventory includes all five API pages (100 + 100 + 100 + 100 + 83) and is a point-in-time snapshot taken before this architecture branch was created. A fresh five-page recount now returns 484 branches, all 484 reported unprotected. The committed inventory remains the original 483-branch snapshot for reproducibility; the additional architecture branch is identified separately. It does not infer branch age or safe deletion from names.
@@ -115,3 +116,8 @@ A GitHub Actions run completed successfully for the PR 489 synthetic merge snaps
 - Artifact SHA-256: f9b21be321cd72fa0575ee6c28ccc1e8abf63f142d4f0c806bc65807b6c55845.
 
 This PASS applies only to the recorded PR merge tree. The main baseline commit 0234cc1ec6ddeffc995e91e15952305893ec5d8b still has a metadata census but no independently observed raw-byte SHA-256 run. Do not combine these two snapshots into one count.
+
+
+## 9. Branch-head equivalence
+
+The latest 484-branch recount contains 483 unique head commits. Exactly one pair of branch names points to the same commit: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review (1791bd05293cee5123f678a78a988faa00078ae6). This is an exact commit-equivalence signal, not deletion authorization. The current open PR count is 9 after opening PR #490; the committed branch inventory retains the earlier 8-PR snapshot.
