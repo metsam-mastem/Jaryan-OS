@@ -6760,6 +6760,41 @@
       "source": "branch:fix/refresh-branch-inventory-post-architecture",
       "target": "pr:491",
       "relation": "tracked_by_open_pull_request"
+    },
+    {
+      "source": "branch:feat/ai-business-harness-forge",
+      "target": "pr:488",
+      "relation": "tracked_by_open_pull_request"
+    },
+    {
+      "source": "branch:feat/nemati-pulse-production-twin",
+      "target": "pr:487",
+      "relation": "tracked_by_open_pull_request"
+    },
+    {
+      "source": "branch:feat/orbit-to-karaj-cinematic-web",
+      "target": "pr:486",
+      "relation": "tracked_by_open_pull_request"
+    },
+    {
+      "source": "branch:feat/signal-noise-code-film",
+      "target": "pr:485",
+      "relation": "tracked_by_open_pull_request"
+    },
+    {
+      "source": "branch:feat/neon-frontier-vertical-slice",
+      "target": "pr:484",
+      "relation": "tracked_by_open_pull_request"
+    },
+    {
+      "source": "branch:feat/universal-creative-production-atlas",
+      "target": "pr:483",
+      "relation": "tracked_by_open_pull_request"
+    },
+    {
+      "source": "branch:feat/ai-model-lab-foundation",
+      "target": "pr:482",
+      "relation": "tracked_by_open_pull_request"
     }
   ]
 }
