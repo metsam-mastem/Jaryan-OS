@@ -187,3 +187,42 @@ The repository already contains `tools/audit_repository_bytes.py` and `docs/audi
 - Byte census script: https://github.com/metsam-mastem/Jaryan-OS/blob/main/tools/audit_repository_bytes.py
 
 No tracked files were deleted or overwritten by this audit package. This report is an evidence-bounded snapshot, not a claim that every source dependency, external archive or historical Git object has been inspected.
+
+
+## Raw-byte SHA-256 census — CI evidence
+
+**Result: PASS for the exact audited PR merge snapshot.**
+
+- Workflow run: 52187918563
+- Run URL: https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52187918563
+- Workflow job: tracked-byte-census (job 161380550953)
+- Checked-out commit: a0520c78e24aed6a0797c7a2e29fcd1976bde06c
+- Git tree SHA: dcfceed65fedd6f3abc536352a16dbb7dd012d02
+- Tree entries including directories: 4,479
+- Tracked blobs read: 4,002
+- Successful raw-byte reads: 4,002
+- Read failures: 0
+- Total tracked blob bytes: 17,980,824
+- Gitlinks: 2
+- Symlinks: 0
+- Git LFS pointers detected: 0
+- Exact duplicate groups: 3 (6 path occurrences)
+- Uploaded artifact: jaryan-os-byte-census-a0520c78e24aed6a0797c7a2e29fcd1976bde06c
+- Artifact SHA-256: f9b21be321cd72fa0575ee6c28ccc1e8abf63f142d4f0c806bc65807b6c55845
+- Artifact size: 645,694 bytes; retention through 2027-03-27.
+
+### Exact duplicate groups
+
+| SHA-256 | Size | Paths |
+|---|---:|---|
+| 55a9c3dbd2e3925788619684eace456de8fcbdd4e0afb681237cdcff36d6bda9 | 179 B | projects/fontlab/tests/fixtures/minimal.ufo/groups.plist; projects/fontlab/tests/fixtures/minimal.ufo/kerning.plist |
+| d200a87d50db9c06f97348288838eceba16e628ab6877f55be2154694874d6db | 2,526 B | templates/project-control/project-record.yml; upds/pmcs/projects/EKTA-PRJ-PMCS-0001.yml |
+| e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 | 0 B | tests/poetic_engineering/__init__.py; tools/poetic_engineering/__init__.py |
+
+These are exact-byte equality groups, not proof of semantic redundancy. The two PMCS YAML files deserve an ownership/canonical-path review; the UFO fixture files and empty Python package markers may be intentionally identical. No duplicate was deleted or rewritten.
+
+### Important scope qualification
+
+The successful census was executed against the PR 489 synthetic merge commit (the GitHub pull/489/merge ref), not the unchanged main commit. It includes the proposed audit package. The default-branch baseline at commit 0234cc1ec6ddeffc995e91e15952305893ec5d8b has 3,997 blobs and 15,385,882 bytes by tree metadata, but its own raw-byte SHA-256 census is still NOT RUN. The two submodule payloads, external LFS payloads, unreachable Git history objects and semantic duplicates remain outside scope.
+
+The workflow was subsequently adjusted to pin pull-request scans to the exact base SHA. That adjustment is present in the updated PR branch; a second run for the base SHA has not yet been observed.
