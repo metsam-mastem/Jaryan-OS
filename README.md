@@ -597,6 +597,10 @@ HES connects electronics, component intelligence, circuit and PCB design, simula
 برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، آرشیو محلی و اتصال Agentهای چندوجهی از [ICI Project Guide](projects/instagram-content-intelligence/README.md) شروع کنید. ICI از CLI، MCP محلی و Agent Skill پشتیبانی می‌کند؛ اتصال ChatGPT راه دور به فایل‌های محلی نیازمند یک MCP host امن و جداگانه است و در این PR میزبانی نشده است.
 
 
+## AI Business Harness & AI Harnesses Forge
+
+برای محصول محیط عملیاتی هوشمند کسب‌وکار و کارخانه ساخت Harnessهای تخصصی، به [AI Business Harness & AI Harnesses Forge](projects/ai-business-harness/README.md) مراجعه کنید. این پروژه مکمل AI Business Ecosystem Builder است: Harness محیط کار مستقرشده را تعریف می‌کند و Forge چرخه ساخت، اعتبارسنجی، بسته‌بندی و استقرار آن را. این شاخه فعلاً بنیان محصول و مستندات معماری را اضافه می‌کند؛ اجرای محلی مدل، عامل‌های فعال و استقرار عملیاتی هنوز پیاده‌سازی/اعتبارسنجی نشده‌اند.
+
 ## AI Business Ecosystem Builder
 
 برای طراحی و استقرار اکوسیستم هوشمند کسب‌وکارها، به [AI Business Ecosystem Builder](docs/AI_BUSINESS_ECOSYSTEM/README.md) مراجعه کنید. این بسته افزایشی، Agent Ecosystem، Plugin Orchestration، Knowledge Intelligence و EKTA Studio را به‌عنوان مالکان canonical موجود بازاستفاده می‌کند؛ محصول SaaS، اجرای Connectorها و Autopilot هنوز پیشنهاد/مرحله‌بندی هستند و پیاده‌سازی‌شده فرض نمی‌شوند.
