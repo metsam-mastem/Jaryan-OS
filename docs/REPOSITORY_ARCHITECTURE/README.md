@@ -16,7 +16,9 @@ This package defines repository ownership, the owner-approved JARYAN product bou
 6. repository-topology.yml — machine-readable root path ownership.
 7. module-contract.schema.json — minimum module interface and governance metadata.
 8. [JARYAN module registry](../../registry/jaryan-modules.json), [product registry](../../registry/jaryan-products.json), [artifact types](../../registry/jaryan-artifact-types.json) and [release profiles](../../registry/jaryan-release-profiles.json).
-9. branch-inventory-2026-12-28.csv and branch-graph-2026-12-28.mmd.
+9. [Current 484-branch inventory](branch-inventory-current-2026-12-28.json) and [CSV](branch-inventory-current-2026-12-28.csv).
+10. [Current branch topology graph](branch-topology-current-2026-12-28.json) and [namespace overview](branch-topology-current-2026-12-28.mmd).
+11. Historical branch-inventory-2026-12-28.csv and branch-graph-2026-12-28.mmd.
 10. [JARYAN system graph](../../maps/jaryan-system-graph.json) and [architecture validator](../../tools/validate_jaryan_architecture.py).
 
 ## Architectural invariants
