@@ -15,6 +15,9 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
             "schemas/jaryan-module.schema.json",
             "schemas/jaryan-system-graph.schema.json",
             "schemas/jaryan-product-registry.schema.json",
+            "schemas/jaryan-module-registry.schema.json",
+            "schemas/jaryan-artifact-types.schema.json",
+            "schemas/jaryan-release-profiles.schema.json",
         ):
             (root / schema).write_text(json.dumps({"type": "object"}), encoding="utf-8")
         module = {
