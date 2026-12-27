@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "jaryan.artifact-types",
+  "artifact_types": [
+    {
+      "artifact_type_id": "JRY-ART-KNOWLEDGE",
+      "family": "knowledge",
+      "description": "Canonical concepts, methods, standards, architectures, atlases and documentation.",
+      "formats": [
+        "md",
+        "yaml",
+        "json"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-SOURCE",
+      "family": "source_provenance",
+      "description": "Source records, immutable upstream pins, license reviews and provenance.",
+      "formats": [
+        "json",
+        "csv",
+        "yaml"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-DATASET",
+      "family": "dataset",
+      "description": "Raw, normalized, annotated, benchmark and evaluation datasets.",
+      "formats": [
+        "csv",
+        "jsonl",
+        "parquet",
+        "sqlite",
+        "image-corpus",
+        "audio-corpus"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-GRAPH",
+      "family": "graph",
+      "description": "Typed graph nodes, edges, snapshots and indexes.",
+      "formats": [
+        "json",
+        "jsonl",
+        "graphml",
+        "rdf",
+        "mmd"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-MODEL",
+      "family": "model",
+      "description": "Model weights, tokenizers, adapters, runtime configuration and evaluation outputs.",
+      "formats": [
+        "safetensors",
+        "onnx",
+        "gguf",
+        "json",
+        "yaml"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-SOFTWARE",
+      "family": "software",
+      "description": "Source trees, libraries, SDKs, CLIs, apps, services, plugins and agents.",
+      "formats": [
+        "source",
+        "wheel",
+        "jar",
+        "apk",
+        "aab",
+        "exe",
+        "msix",
+        "wasm",
+        "oci"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-HARNESS",
+      "family": "harness_workflow",
+      "description": "Harness manifests, workflow graphs, policy bindings, evaluation suites and packaged harnesses.",
+      "formats": [
+        "yaml",
+        "json",
+        "zip",
+        "oci"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-ENGINEERING",
+      "family": "engineering",
+      "description": "CAD, EDA, BOM, simulation, firmware, drawings and test fixtures.",
+      "formats": [
+        "step",
+        "stl",
+        "fcstd",
+        "kicad",
+        "csv",
+        "elf",
+        "bin"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-MEDIA",
+      "family": "media",
+      "description": "Images, vectors, audio, video, animation and 3D scenes.",
+      "formats": [
+        "png",
+        "svg",
+        "wav",
+        "flac",
+        "mp4",
+        "webm",
+        "glb",
+        "gltf"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-EVIDENCE",
+      "family": "evidence",
+      "description": "Test reports, traces, benchmarks, SBOMs, signatures, audit and validation records.",
+      "formats": [
+        "junit-xml",
+        "json",
+        "sarif",
+        "spdx",
+        "cyclonedx",
+        "md"
+      ]
+    },
+    {
+      "artifact_type_id": "JRY-ART-RELEASE",
+      "family": "release",
+      "description": "Immutable distribution records and target-specific install/update bundles.",
+      "formats": [
+        "zip",
+        "tar",
+        "oci",
+        "apk",
+        "aab",
+        "exe",
+        "msix",
+        "pwa",
+        "appimage",
+        "deb",
+        "rpm"
+      ]
+    }
+  ]
+}
