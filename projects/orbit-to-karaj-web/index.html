@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05080d" />
+    <meta name="description" content="A cinematic journey from orbit to a real destination in Karaj." />
+    <title>ORBIT / KARAJ — A journey to a place</title>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <canvas id="space-canvas"></canvas>
+      <div class="scene-vignette"></div>
+      <div class="scanlines"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Orbit Karaj home"><span class="brand-mark">◉</span><span>JARYAN <i>/</i> FIELD JOURNAL</span></a>
+      <div class="topbar-right"><span class="live-dot"></span><span id="phase-label">ORBITAL SYSTEM / ONLINE</span><a href="#destination">DESTINATION ↗</a></div>
+    </header>
+
+    <main id="top">
+      <section class="chapter hero" data-phase="ORBITAL APPROACH">
+        <div class="eyebrow"><span>MISSION 001</span><span>35° 50′ N — 50° 59′ E / TARGET REGION</span></div>
+        <div class="hero-copy">
+          <p class="kicker">A JOURNEY THROUGH DISTANCE</p>
+          <h1>Some places<br /><em>are worth</em><br />the descent.</h1>
+          <p class="intro">From the quiet edge of orbit to a door on a street in Karaj. Follow the signal.</p>
+          <a class="round-cta" href="#approach"><span>BEGIN DESCENT</span><b>↓</b></a>
+        </div>
+        <div class="hero-index"><span>01</span><span>ORBIT / 400 KM</span></div>
+        <div class="side-note">SCROLL TO TRAVEL <span>↓</span></div>
+      </section>
+
+      <section class="chapter approach" id="approach" data-phase="EARTH APPROACH">
+        <div class="chapter-copy">
+          <p class="kicker">02 / THE BLUE PLANET</p>
+          <h2>A world<br />in motion.</h2>
+          <p>At first, the destination is only a coordinate. A point hidden in the curve of a living planet.</p>
+        </div>
+        <div class="telemetry"><span>ALTITUDE</span><strong id="altitude">400,000 <small>M</small></strong><span>DESCENT VECTOR <b>↘</b></span></div>
+      </section>
+
+      <section class="chapter atmosphere" data-phase="ATMOSPHERIC ENTRY">
+        <div class="chapter-copy">
+          <p class="kicker">03 / ATMOSPHERIC ENTRY</p>
+          <h2>Closer.<br /><em>More human.</em></h2>
+          <p>Cloud systems give way to land. The scale changes. The journey becomes local.</p>
+        </div>
+        <div class="coordinate-card"><span>TRACKING REGION</span><strong>IRAN / ALBORZ</strong><small>APPROXIMATE REGION · NOT A LIVE FIX</small></div>
+      </section>
+
+      <section class="chapter city" data-phase="CITY ACQUISITION">
+        <div class="chapter-copy">
+          <p class="kicker">04 / CITY ACQUISITION</p>
+          <h2>Karaj,<br />in sight.</h2>
+          <p>A city is not a pin on a map. It is streets, storefronts, familiar turns and people.</p>
+        </div>
+        <div class="city-stamp"><span>DESTINATION REGION</span><strong>KARAJ</strong><span>ALBORZ PROVINCE · IRAN</span></div>
+      </section>
+
+      <section class="chapter street" data-phase="FINAL APPROACH">
+        <div class="chapter-copy">
+          <p class="kicker">05 / FINAL APPROACH</p>
+          <h2>One street<br />at a time.</h2>
+          <p>The final descent will connect to a verified map, street imagery and the exact storefront once its location is confirmed.</p>
+        </div>
+        <div class="street-grid" aria-hidden="true"><span>BLOCK 00</span><span>STREET DATA</span><span>AWAITING VERIFIED ADDRESS</span></div>
+      </section>
+
+      <section class="chapter destination" id="destination" data-phase="LANDED / KARAJ">
+        <div class="destination-top"><span class="kicker">06 / YOU HAVE ARRIVED</span><span class="landing-status"><i></i> LANDING ZONE READY</span></div>
+        <div class="destination-content">
+          <p class="kicker">YOUR DESTINATION</p>
+          <h2>The last mile<br /><em>is the whole point.</em></h2>
+          <div class="shop-card">
+            <div class="shop-number">DESTINATION / 001</div>
+            <h3>[SHOP NAME]</h3>
+            <p>[Verified street address], Karaj, Alborz, Iran</p>
+            <div class="shop-meta"><span>COORDINATES <b>[LAT, LNG]</b></span><span>HOURS <b>[TO BE CONFIRMED]</b></span></div>
+            <div class="shop-actions"><a class="pill-button" href="mailto:hello@example.invalid">CONTACT DESTINATION ↗</a><span class="data-warning">PLACEHOLDER DATA — NOT A REAL LOCATION</span></div>
+          </div>
+        </div>
+        <footer class="landing-footer">
+          <div><span class="brand-mark">◉</span><strong>JARYAN / FIELD JOURNAL</strong><p>From orbit to a place on Earth.</p></div>
+          <div class="footer-location"><span>FINAL POSITION</span><strong>KARAJ, IRAN</strong><small>EXACT SHOP LOCATION PENDING OWNER CONFIRMATION</small></div>
+          <div class="footer-bottom"><span>© JARYAN OS / PROTOTYPE</span><a href="#top">RETURN TO ORBIT ↑</a><span>BUILT FOR THE JOURNEY</span></div>
+        </footer>
+      </section>
+    </main>
+    <div class="hud hud-left"><span>SYS / 01</span><span id="hud-phase">ORBIT</span></div>
+    <div class="progress-track"><span id="progress-bar"></span></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
