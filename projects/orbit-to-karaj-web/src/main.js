@@ -178,7 +178,7 @@ function initNarrative() {
     onUpdate: self => {
       progressBar.style.width = (self.progress * 100).toFixed(2) + '%';
       const meters = Math.round(400000 * (1 - self.progress) + 35);
-      altitude.textContent = meters.toLocaleString('en-US') + ' ';
+      altitude.innerHTML = meters.toLocaleString('en-US') + ' <small>M</small>';
     }
   });
 }

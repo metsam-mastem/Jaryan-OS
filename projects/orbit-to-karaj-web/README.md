@@ -1,4 +1,4 @@
-# ORBIT → KARAAJ — Cinematic Web Journey
+# ORBIT → KARAJ — Cinematic Web Journey
 
 **Project ID:** JOS-WEB-ORBIT-KARAJ-001  
 **Status:** IMPLEMENTED (prototype source) · REAL-WORLD DESTINATION: BLOCKED pending verified shop details  
@@ -16,7 +16,7 @@ The supplied reference video is a 69.6-second mobile capture of a minimalist por
 - `index.html`: semantic page structure and section narrative.
 - `src/style.css`: responsive visual system, cockpit HUD, transitions and reduced-motion behavior.
 - `src/main.js`: Three.js procedural Earth/space scene and GSAP ScrollTrigger choreography.
-- `package.json`: pinned major dependency ranges and local development scripts.
+- `package.json`: exact dependency versions (lockfile generation pending) and local development scripts.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ The prototype uses Three.js and GSAP from npm. It does not call Emergent, does n
 1. **BOOT / ORBIT:** cockpit frame, starfield, Earth horizon, mission status.
 2. **APPROACH:** camera closes on the planet; altitude and progress telemetry update.
 3. **ATMOSPHERE:** the globe becomes the visual transition surface; narrative introduces the destination.
-4. **IRAN / KARAAJ:** geographic identity is presented as a planned camera handoff. No false claim of precise satellite imagery is made.
+4. **IRAN / KARAJ:** geographic identity is presented as a planned camera handoff. No false claim of precise satellite imagery is made.
 5. **DISTRICT / STREET:** reserved for geocoded map/imagery integration after the address is verified.
 6. **SHOP / LANDING:** real storefront, address, opening hours, contact and directions populate the terminal footer.
 
@@ -62,7 +62,7 @@ The current prototype draws a stylized procedural Earth and a designed destinati
 ## Performance and accessibility
 
 - The visual layer is progressive enhancement; the narrative remains readable without WebGL.
-- Reduced-motion preference disables pinned cinematic transitions.
+- Reduced-motion preference disables scroll-linked scene choreography.
 - WebGL context failure is handled by retaining the HTML experience.
 - Mobile devices receive a lower star count and capped pixel ratio.
 - The prototype avoids downloading large 3D assets or model weights.
