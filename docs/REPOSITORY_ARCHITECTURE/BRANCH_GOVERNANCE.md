@@ -3,7 +3,7 @@
 Snapshot date: 2026-12-28
 Current live branch snapshot: 485 observed refs; 484 inventory rows (snapshot branch excluded) / 483 unique head commits
 Protected branches: 0 reported by GitHub API
-Open pull requests: 7
+Open pull requests: 8
 Current inventory: [JSON](branch-inventory-current-2026-12-28.json) · [CSV](branch-inventory-current-2026-12-28.csv) · [Topology graph JSON](branch-topology-current-2026-12-28.json) · [Namespace graph Mermaid](branch-topology-current-2026-12-28.mmd)
 
 ## 1. Findings
@@ -71,6 +71,7 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 
 ## 6. Current open PR snapshot — post-merge
 
+- #491: `fix/refresh-branch-inventory-post-architecture` → `main` — DRAFT — Refresh Git branch topology and post-architecture byte census.
 - #488: `feat/ai-business-harness-forge` → `main` — DRAFT — AI Business Harness & AI Harnesses Forge.
 - #487: `feat/nemati-pulse-production-twin` → `main` — DRAFT — NEMATI PULSE production twin.
 - #486: `feat/orbit-to-karaj-cinematic-web` → `feat/universal-creative-production-atlas` — DRAFT.
@@ -109,7 +110,7 @@ Both point to `1791bd05293cee5123f678a78a988faa00078ae6`. This is an exact commi
 - Inventory branch rows: 484 (the branch generating the inventory is excluded).
 - Unique head commit SHAs in inventory: 483.
 - Protected branches: 0 reported.
-- Open pull requests: 7.
+- Open pull requests: 8.
 - Exact duplicate head groups in inventory: 1.
 - Prefix inconsistency: `feat/` has 268 branches while legacy `feature/` has 21. New work uses `feat/`; existing refs are preserved pending PR/ancestry analysis.
 - PR association coverage: all open PRs plus the latest 100 all-state PR records were checked. No match in this sample is not proof that a branch has no PR history.
