@@ -9,6 +9,7 @@ on:
       - "tools/validate_jaryan_architecture.py"
       - "tests/test_jaryan_architecture.py"
       - ".github/workflows/jaryan-architecture-validation.yml"
+      - ".github/CODEOWNERS"
   push:
     branches: [main, "architecture/**"]
     paths:
