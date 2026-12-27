@@ -390,7 +390,6 @@ name,namespace,head_sha,protected,pr_numbers,pr_states,association_scope
 "fix/execution-capability-catalog-contract-2026-12-11","fix","c01117c38c055830d779c5d8890a0fce19f308e6","false","","","open_prs_plus_latest_100_all_state_prs"
 "fix/pmcs-canonical-id-declarations","fix","1f8ecb3c2ffd398a7b4e01c6beb7e6df480ede51","false","","","open_prs_plus_latest_100_all_state_prs"
 "fix/processing-adapter-side-effects-contract-2026-12-11","fix","6e50165aff6b6b4f0be467e4ead1691a47b64c1c","false","","","open_prs_plus_latest_100_all_state_prs"
-"fix/refresh-branch-inventory-post-architecture","fix","ab9673f1a2f392c6e3cb411771e9f7902ef7e226","false","","","open_prs_plus_latest_100_all_state_prs"
 "fix/release-publication-governance-2026-12-26","fix","75d9123720118b52d1acbf037c5a6d058b6c4c07","false","480","closed","open_prs_plus_latest_100_all_state_prs"
 "fix/repo-intelligence-output-boundary","fix","a415ca492a933b58e222e83c2b1221f383292ca8","false","","","open_prs_plus_latest_100_all_state_prs"
 "fix/repository-assessment-transient-retries","fix","8aa098f7a3716ccbcdbd9853575bb9d6096ed4b0","false","406","closed","open_prs_plus_latest_100_all_state_prs"
