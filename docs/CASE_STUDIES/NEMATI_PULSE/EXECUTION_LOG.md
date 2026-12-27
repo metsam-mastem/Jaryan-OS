@@ -9,3 +9,9 @@
 - Created local prototype, atlas, workflows, skills, data model, research, ADR, risk and acceptance docs.
 - Browser runtime and device QA NOT RUN.
 - Unknowns: actual machines, material stock, suppliers, recipes, operators, process capability, acceptance limits and capacity.
+
+## 2026-12-28 — Automated check correction
+- First GitHub Actions attempts failed at the synthetic fixture JSON parse step because the referenced fixture was absent from the first source commit.
+- Added `projects/nemati-pulse/data/demo-order.json` in commit `2264286e26df07a6186d615ca0ef388d1774a272`.
+- Earlier failed runs reference the pre-fixture commit; a successful run against the corrected head has not yet been observed.
+- Node route-engine tests and syntax checks passed in those earlier attempts; fixture check failed. Current head validation remains PENDING.
