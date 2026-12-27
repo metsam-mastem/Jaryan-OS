@@ -1,0 +1,35 @@
+name: Nemati PULSE Prototype Checks
+
+on:
+  pull_request:
+    paths:
+      - "projects/nemati-pulse/**"
+      - "docs/CASE_STUDIES/NEMATI_PULSE/**"
+      - "skills/manufacturing/**"
+      - ".github/workflows/nemati-pulse-check.yml"
+  push:
+    branches:
+      - "feat/nemati-pulse-production-twin"
+    paths:
+      - "projects/nemati-pulse/**"
+      - "docs/CASE_STUDIES/NEMATI_PULSE/**"
+      - "skills/manufacturing/**"
+
+permissions:
+  contents: read
+
+jobs:
+  route-engine:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/nemati-pulse/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: node --check app.js
+      - run: node --check route-engine.mjs
+      - run: node -e "JSON.parse(require('node:fs').readFileSync('../data/demo-order.json','utf8'))"
