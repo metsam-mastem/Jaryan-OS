@@ -24,6 +24,13 @@ on:
     paths:
       - "tools/audit_repository_bytes.py"
       - ".github/workflows/jaryan-os-byte-audit.yml"
+      - "docs/REPOSITORY_ARCHITECTURE/**"
+      - "docs/JARYAN_PLATFORM/**"
+      - "README.md"
+      - "registry/jaryan-*.json"
+      - "schemas/jaryan-*.json"
+      - "maps/jaryan-system-graph.*"
+      - "tools/validate_jaryan_architecture.py"
 
 permissions:
   contents: read
