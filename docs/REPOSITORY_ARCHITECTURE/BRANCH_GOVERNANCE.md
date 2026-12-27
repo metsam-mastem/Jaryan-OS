@@ -72,6 +72,7 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 
 ## 6. Current open PR snapshot
 
+- #490: architecture/repository-structure-governance-2026-12-28 → main — DRAFT — Architecture: repository structure, branch governance and knowledge atlas model.
 - #489: audit/jaryan-os-byte-inventory-2026-12-28 → main — DRAFT — Audit: Jaryan-OS recursive byte inventory and repository graph
 - #488: feat/ai-business-harness-forge → main — DRAFT — AI Business Harness & AI Harnesses Forge — product foundation
 - #487: feat/nemati-pulse-production-twin → main — DRAFT — feat(case-study): NEMATI PULSE production twin, atlas and manufacturing skills
