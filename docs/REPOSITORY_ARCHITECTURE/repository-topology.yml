@@ -59,3 +59,21 @@ areas:
   - {path: "tools/", layer: "developer-tooling", owner: "engineering-tools", responsibility: "Validators, graph builders, importers, auditors and generators.", canonical: true}
   - {path: "upds/", layer: "distribution-and-continuity", owner: "update-and-delivery-system", responsibility: "Update, packaging and continuity artifacts; local module contract required.", canonical: true}
   - {path: "workflows/", layer: "knowledge-workflow", owner: "knowledge-lifecycle", responsibility: "Knowledge intake, review, publication and maintenance workflows.", canonical: true}
+
+root_files:
+  - {path: "README.md", layer: "product-entrypoint", owner: "jaryan-product-identity", responsibility: "Canonical ecosystem identity, navigation and contribution entry point.", canonical: true}
+  - {path: "AGENTS.md", layer: "agent-governance", owner: "agent-operating-contracts", responsibility: "Repository-wide agent instructions and execution constraints.", canonical: true}
+  - {path: "GOVERNANCE.md", layer: "governance-entrypoint", owner: "repository-governance", responsibility: "Entry point to repository policy and product governance.", canonical: true}
+  - {path: "CONTRIBUTING.md", layer: "contribution-process", owner: "repository-governance", responsibility: "Contribution, review and change acceptance process.", canonical: true}
+  - {path: "SECURITY.md", layer: "security-policy", owner: "security-governance", responsibility: "Vulnerability reporting and security response policy.", canonical: true}
+  - {path: "LICENSE", layer: "legal-license", owner: "license-governance", responsibility: "Primary repository code license; scoped notices may refine coverage.", canonical: true}
+  - {path: "LICENSE-CONTENT", layer: "legal-license", owner: "license-governance", responsibility: "Content license notice for covered authored content.", canonical: true}
+  - {path: "LICENSES.md", layer: "legal-notices", owner: "license-governance", responsibility: "Third-party and repository license inventory.", canonical: true}
+  - {path: "LICENSE-STATUS.md", layer: "legal-review", owner: "license-governance", responsibility: "License review status and unresolved rights questions.", canonical: true}
+  - {path: "NOTICE", layer: "legal-notices", owner: "license-governance", responsibility: "Attribution and third-party notice record.", canonical: true}
+  - {path: "CHANGELOG.md", layer: "change-history", owner: "release-engineering", responsibility: "Human-readable repository change history.", canonical: true}
+  - {path: "REPOSITORY_CONSOLIDATION.md", layer: "migration-history", owner: "repository-architecture", responsibility: "Historical consolidation decisions and migration context.", canonical: true}
+  - {path: "pyproject.toml", layer: "build-configuration", owner: "python-toolchain", responsibility: "Python project metadata, dependencies, tooling and test configuration.", canonical: true}
+  - {path: ".gitmodules", layer: "external-dependency-manifest", owner: "integration-governance", responsibility: "Pinned external submodule paths and upstream repositories.", canonical: true}
+  - {path: ".gitignore", layer: "repository-hygiene", owner: "repository-tooling", responsibility: "Generated, local and sensitive paths excluded from Git.", canonical: true}
+  - {path: ".gitingestignore", layer: "repository-tooling", owner: "repository-tooling", responsibility: "Paths excluded from repository text-ingestion tooling.", canonical: true}
