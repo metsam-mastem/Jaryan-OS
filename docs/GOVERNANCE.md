@@ -1,7 +1,7 @@
-# EKTA Governance
+# JARYAN Governance
 
 ## Authority
-The repository maintainer is final authority for scope, canonical taxonomy, license, security policy, and releases. Contributors propose changes through pull requests or RFCs.
+The repository/product owner is final authority for JARYAN ecosystem scope, product identity, canonical module ownership, licensing, security policy and releases. EKTA remains the authority for its canonical engineering taxonomy and knowledge records. Contributors propose changes through pull requests or RFCs.
 
 ## Change classes
 | Class | Examples | Minimum control |
@@ -20,7 +20,7 @@ Prefer normative standards and official specifications; official project documen
 Cite sources for material claims. Record publication/version and access dates. Distinguish source statements from EKTA interpretation. Do not copy protected standards or third-party code without permission. Preserve upstream notices. Never commit secrets or private data. Do not claim tests, audits, builds, or deployments passed without evidence.
 
 ## Review gates
-Concepts: definition, scope, aliases, taxonomy, relationships, evidence, counterexamples.  
+Concepts: definition, scope, aliases, EKTA taxonomy references where applicable, relationships, evidence, counterexamples.  
 Tools: upstream URL, license, maintenance, security, platform requirements, fit.  
 Standards: issuer, exact designation, edition, status, scope, access.  
 Code: tests, input validation, error handling, dependency review, documentation, license compatibility.
