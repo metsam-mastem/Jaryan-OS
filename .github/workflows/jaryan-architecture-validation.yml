@@ -10,7 +10,7 @@ on:
       - "tests/test_jaryan_architecture.py"
       - ".github/workflows/jaryan-architecture-validation.yml"
   push:
-    branches: [main]
+    branches: [main, "architecture/**"]
     paths:
       - "registry/jaryan-*.json"
       - "schemas/jaryan-*.json"
