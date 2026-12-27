@@ -90,11 +90,13 @@ def validate_repository(root: Path = ROOT) -> list[str]:
     if not products:
         errors.append(f"{PRODUCTS}: registry must contain at least one product")
     for artifact in artifact_types:
+        artifact_id = artifact.get("artifact_type_id", "<unknown>")
         if not artifact.get("family") or not artifact.get("formats"):
-            errors.append(f"{ARTIFACTS}: incomplete artifact type {artifact.get(chr(97)+chr(114)+chr(116)+chr(105)+chr(102)+chr(97)+chr(99)+chr(116)+chr(95)+chr(116)+chr(121)+chr(112)+chr(101)+chr(95)+chr(105)+chr(100), \"<unknown>\")}")
+            errors.append(f"{ARTIFACTS}: incomplete artifact type {artifact_id}")
     for profile in release_profiles:
+        profile_id = profile.get("profile_id", "<unknown>")
         if not profile.get("targets") or not profile.get("layers") or not profile.get("required"):
-            errors.append(f"{RELEASES}: incomplete release profile {profile.get(chr(112)+chr(114)+chr(111)+chr(102)+chr(105)+chr(108)+chr(101)+chr(95)+chr(105)+chr(100), \"<unknown>\")}")
+            errors.append(f"{RELEASES}: incomplete release profile {profile_id}")
 
     for module in modules:
         module_id = module.get("module_id", "<unknown>")
