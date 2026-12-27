@@ -33,3 +33,18 @@
 Blender's manual describes a Video Sequencer with multiple video channels, effects, transitions and audio sync, and documents OpenTimelineIO interchange. Kdenlive documents multitrack editing, effects, transitions, proxy editing, title/subtitle workflows and animation integration. OpenShot documents keyframes, compositing, overlays, audio mixing and image sequences. Krita's animation export uses image sequences before encoding. FFmpeg codec/filter support depends on the local build.
 
 Access date 2026-12-16. Recheck versions, advisories, licenses and model terms before adapter activation.
+
+| MMF-026 | OpenUSD | https://openusd.org/release/intro.html | Composable 3D scene description and interchange; test DCC/engine schemas and version compatibility |
+| MMF-027 | Godot scenes and nodes | https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html | Reusable scene composition and runtime structure |
+| MMF-028 | Godot resources | https://docs.godotengine.org/en/latest/tutorials/scripting/resources.html | Reusable data resources for meshes, textures, scripts, animations and audio |
+| MMF-029 | W3C WebVTT | https://www.w3.org/TR/webvtt1/ | Timed captions, subtitles and descriptions |
+| MMF-030 | OpenTimelineIO documentation | https://opentimeline.io/ | Editorial timeline API/interchange; media referenced externally |
+| MMF-031 | Khronos glTF | https://www.khronos.org/gltf/ | Runtime 3D asset interchange; extension support varies by consumer |
+| MMF-032 | OpenColorIO | https://opencolorio.org/ | Consistent color management across applications |
+| MMF-033 | OpenEXR | https://openexr.com/ | HDR image and render-pass interchange |
+
+## Additional research findings
+
+OpenUSD is designed for assembling, composing and non-destructively exchanging complex 3D scenes across modeling, shading, animation, lighting and effects applications. It is a scene-description layer, not a replacement for project management, editorial timelines or media essence. OpenTimelineIO represents editorial structure and references media externally; it is not a video/audio container. Godot's scene/node and resource model provides a useful reusable-object pattern for interactive products. WebVTT supplies a timed-text interchange layer for captions and descriptions.
+
+Research access date: 2026-12-28. Verify current specification versions, implementation support and licenses before production use.
