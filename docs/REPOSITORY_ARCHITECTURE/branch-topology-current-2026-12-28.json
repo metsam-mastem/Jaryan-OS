@@ -3,11 +3,12 @@
   "graph_id": "jaryan.git-branch-topology",
   "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge",
   "summary": {
-    "branch_count": 485,
+    "observed_branch_count": 485,
+    "branch_count": 484,
     "unique_head_commit_count": 483,
     "protected_branch_count": 0,
     "open_pull_request_count": 7,
-    "exact_duplicate_head_groups": 2
+    "exact_duplicate_head_groups": 1
   },
   "nodes": [
     {
@@ -98,7 +99,7 @@
       "id": "ns:fix",
       "type": "namespace",
       "label": "fix",
-      "count": 23
+      "count": 22
     },
     {
       "id": "ns:integrate",
@@ -3493,14 +3494,6 @@
       "pr_associations": []
     },
     {
-      "id": "branch:fix/refresh-branch-inventory-post-architecture",
-      "type": "branch",
-      "label": "fix/refresh-branch-inventory-post-architecture",
-      "head_sha": "ab9673f1a2f392c6e3cb411771e9f7902ef7e226",
-      "protected": false,
-      "pr_associations": []
-    },
-    {
       "id": "branch:fix/release-publication-governance-2026-12-26",
       "type": "branch",
       "label": "fix/release-publication-governance-2026-12-26",
@@ -6279,11 +6272,6 @@
     },
     {
       "source": "branch:fix/processing-adapter-side-effects-contract-2026-12-11",
-      "target": "ns:fix",
-      "relation": "classified_by_namespace"
-    },
-    {
-      "source": "branch:fix/refresh-branch-inventory-post-architecture",
       "target": "ns:fix",
       "relation": "classified_by_namespace"
     },
