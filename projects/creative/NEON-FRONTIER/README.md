@@ -76,3 +76,26 @@ The prototype uses placeholder geometric art and synthesized browser tones. Repl
 4. Add sound and captions.
 5. Produce one finished 60–90 second film.
 6. Reuse the same world objects for a second game level and an animated character beat.
+
+
+## 10. Run the game prototype
+
+The prototype has no external dependencies.
+
+1. Open `game/index.html` directly in a modern browser, or serve the project folder with any static file server.
+2. On desktop, use WASD or the arrow keys.
+3. On touch devices, use the on-screen directional pad.
+4. Collect all three amber shards, avoid the moving Warden and enter the cyan relay gate.
+5. Use Restart to replay and Sound to mute/unmute generated tones.
+
+No account, network service, API key or external asset is required by this prototype. Browser execution and device compatibility still need to be tested and recorded.
+
+## 11. Verification record
+
+- Source files committed to the feature branch: **verified via GitHub file retrieval**.
+- Browser runtime behavior: **NOT RUN**.
+- Android touch behavior: **NOT RUN**.
+- Keyboard, restart, collision and completion acceptance tests: **NOT RUN**.
+- Film render and animation render: **NOT RUN**.
+
+Use [TEST_PLAN.md](TEST_PLAN.md) to record actual outcomes. Do not change these states until evidence exists.
