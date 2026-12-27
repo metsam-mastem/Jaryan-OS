@@ -1,7 +1,7 @@
-# EKTA Media & Motion Foundry
+# Jaryan OS — Media & Motion Foundry
 **ID:** EKTA-MEDIA-FOUNDRY-0001 · **Version:** 0.1.0  
 **Status:** IMPLEMENTED — bounded local project/intake/validation/render MVP; wider engines staged  
-**Owners:** EKTA Studio + UWIA (workspace/adapters), CAEA (creative knowledge), Plugin Orchestration (governance)  
+**Owners:** Jaryan OS workspace/orchestration + UWIA (workspace/adapters), CAEA (creative knowledge), Plugin Orchestration (governance)  
 **Related:** StickerForge, ImageForge (PR #259), Vision Intelligence Agent, Agent Ecosystem
 
 ## Mission
@@ -102,3 +102,18 @@ These are target architecture and knowledge foundations. Their existence does no
 
 
 - [Production Recipe Standard](PRODUCTION_RECIPE_STANDARD.md): convert knowledge into repeatable, testable recipes with ingredients, roles, skills, prompts, tools, workflow, outputs, QA, recovery and a learning loop.
+
+
+## Universal production extensions
+
+This is the Jaryan OS creative production subsystem. Historical EKTA identifiers in existing artifacts are retained as stable legacy IDs; they do not imply a second product or a parallel factory.
+
+- [Universal Object & Asset Atlas](OBJECT_ATLAS.md) — scenario-neutral object families and reusable object lifecycle.
+- [Scenario Pack Atlas](SCENARIO_PACK_ATLAS.md) — films, documentaries, games, simulations, learning, commercial, experimental and hybrid scenarios.
+- [Core Skills](CORE_SKILLS.md) — reusable skills and role contracts.
+- [Core Prompt Library](CORE_PROMPT_LIBRARY.md) — scenario-neutral prompts and typed overlays.
+- [Core Workflow](CORE_WORKFLOW.md) — shared production DAG and media-specific branches.
+- [Production Recipe Standard](PRODUCTION_RECIPE_STANDARD.md) — versioned, testable recipes.
+- [Creative Object JSON Schema](schemas/creative-object.schema.json) — machine-readable identity and provenance contract.
+- [Recipe example: SIGNAL / NOISE](recipes/SIGNAL-NOISE.recipe.yml) — code-generated motion-film recipe.
+- [Code-to-Film](CODE_TO_FILM.md) — dependency-free procedural frame generation with optional FFmpeg encoding.
