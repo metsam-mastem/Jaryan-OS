@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JARYAN Artifact Type Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "artifact_types"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "registry_id": {
+      "type": "string"
+    },
+    "artifact_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "artifact_type_id",
+          "family",
+          "description",
+          "formats"
+        ],
+        "properties": {
+          "artifact_type_id": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
