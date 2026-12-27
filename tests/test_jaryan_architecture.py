@@ -31,10 +31,10 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
                 "product_id": "JRY-PRD-0001", "canonical_path": "projects/sample"
             }]},
             "registry/jaryan-artifact-types.json": {"artifact_types": [{
-                "artifact_type_id": "SAMPLE-ART"
+                "artifact_type_id": "SAMPLE-ART", "family": "sample", "description": "Sample artifact", "formats": ["json"]
             }]},
             "registry/jaryan-release-profiles.json": {"release_profiles": [{
-                "profile_id": "sample.release"
+                "profile_id": "sample.release", "targets": ["local"], "layers": ["runtime"], "required": ["digest"]
             }]},
             "maps/jaryan-system-graph.json": {
                 "nodes": [{"id": "JRY-MOD-000001"}], "edges": []
