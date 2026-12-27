@@ -1,3 +1,5 @@
+> **Current architecture baseline (2026-12-28):** this legacy repository map is retained for historical navigation and subsystem links. For measured current root ownership, module boundaries, branch governance and knowledge-atlas architecture, use [Repository Architecture](REPOSITORY_ARCHITECTURE/README.md), [Current State](REPOSITORY_ARCHITECTURE/CURRENT_STATE.md) and [Machine-readable Topology](REPOSITORY_ARCHITECTURE/repository-topology.yml). The tree below is descriptive and is not an exhaustive generated inventory.
+
 # EKTA Repository Map
 
 ```text
