@@ -4,7 +4,8 @@ Snapshot date: 2026-12-28
 Branch snapshot: 483 (captured before the architecture branch was created)
 Latest recount: 484
 Protected branches: 0 in both observations
-Open pull requests: 8
+Open pull requests at initial snapshot: 8
+Latest open pull request recount: 9
 
 ## 1. Findings
 
@@ -90,3 +91,14 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 - Duplicate commit/patch equivalence analysis: NOT RUN.
 - Branch deletion or bulk merge: NOT RUN.
 - Main ruleset change: BLOCKED (administrative write interface unavailable).
+
+
+## 8. Exact branch-head equivalence
+
+The latest recount shows 484 branch refs but 483 unique head commit SHAs. One exact duplicate-head pair exists:
+- feat/ucm-context-runtime-v0.3-final
+- feat/ucm-context-runtime-v0.3-review
+
+Both point to commit 1791bd05293cee5123f678a78a988faa00078ae6. This is stronger than a name-based similarity signal but still does not establish that either ref is safe to delete. Preserve both until open/closed PR references, release references, unique commits and owner intent are checked. See branch-head-equivalence-2026-12-28.json.
+
+The current open PR count is 9, including PR #490. The CSV/JSON branch snapshot records the earlier state of 483 refs and 8 open PRs, before this architecture branch and PR were created.
