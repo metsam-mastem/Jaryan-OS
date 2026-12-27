@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_id": "EKTA-AIML-CATALOG-0001",
+  "as_of": "2026-12-27",
+  "status": "RESEARCHED",
+  "models": [
+    {
+      "model_id": "openai:gpt-oss-20b",
+      "provider": "OpenAI",
+      "deployment": "local",
+      "parameters_total_b": 20.9,
+      "parameters_active_b": 3.6,
+      "checkpoint_size": "12.8 GiB",
+      "license": "Apache-2.0 with OpenAI usage policy",
+      "weight_format": ["Safetensors", "GGUF community conversion"],
+      "runtime_candidates": ["llama.cpp", "Ollama", "vLLM", "Transformers"],
+      "source": "https://github.com/openai/gpt-oss",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "openai:gpt-oss-120b",
+      "provider": "OpenAI",
+      "deployment": "local",
+      "parameters_total_b": 116.8,
+      "parameters_active_b": 5.1,
+      "checkpoint_size": "60.8 GiB",
+      "license": "Apache-2.0 with OpenAI usage policy",
+      "weight_format": ["Safetensors", "GGUF community conversion"],
+      "runtime_candidates": ["llama.cpp", "Ollama", "vLLM", "Transformers"],
+      "source": "https://github.com/openai/gpt-oss",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "google:gemma-4-E2B",
+      "provider": "Google",
+      "deployment": "local",
+      "parameters_effective_b": 2,
+      "checkpoint_size": null,
+      "license": "Apache-2.0",
+      "weight_format": ["Safetensors", "runtime-specific conversions"],
+      "runtime_candidates": ["Transformers", "supported GGUF runtimes subject to architecture compatibility"],
+      "source": "https://gemma.ai/models/",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "google:gemma-4-E4B",
+      "provider": "Google",
+      "deployment": "local",
+      "parameters_effective_b": 4,
+      "checkpoint_size": null,
+      "license": "Apache-2.0",
+      "weight_format": ["Safetensors", "runtime-specific conversions"],
+      "runtime_candidates": ["Transformers", "supported GGUF runtimes subject to architecture compatibility"],
+      "source": "https://gemma.ai/models/",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "openai:gpt-6.3-astra",
+      "provider": "OpenAI",
+      "deployment": "cloud_api",
+      "weight_download_available": false,
+      "source": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "anthropic:claude-fable-5-2",
+      "provider": "Anthropic",
+      "deployment": "cloud_api",
+      "weight_download_available": false,
+      "source": "https://platform.claude.com/docs/en/models/overview",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "anthropic:claude-opus-5-5",
+      "provider": "Anthropic",
+      "deployment": "cloud_api",
+      "weight_download_available": false,
+      "source": "https://platform.claude.com/docs/en/models/overview",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "google:gemini-3.8-flash",
+      "provider": "Google",
+      "deployment": "cloud_api",
+      "weight_download_available": false,
+      "source": "https://ai.google.dev/gemini-api/docs/models",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "model_id": "google:gemini-3.1-pro",
+      "provider": "Google",
+      "deployment": "cloud_api_preview",
+      "weight_download_available": false,
+      "source": "https://ai.google.dev/gemini-api/docs/models",
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}
