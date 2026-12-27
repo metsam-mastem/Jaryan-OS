@@ -1,0 +1,112 @@
+{
+  "schema": "jaryan-os.byte-duplicate-graph",
+  "schema_version": "1.0.0",
+  "snapshot_commit": "a0520c78e24aed6a0797c7a2e29fcd1976bde06c",
+  "git_tree_sha": "dcfceed65fedd6f3abc536352a16dbb7dd012d02",
+  "nodes": [
+    {
+      "id": "repo:jaryan-os",
+      "kind": "repository",
+      "label": "Jaryan-OS byte census",
+      "commit": "a0520c78e24aed6a0797c7a2e29fcd1976bde06c"
+    },
+    {
+      "id": "duplicate-group:1",
+      "kind": "exact-content-group",
+      "sha256": "55a9c3dbd2e3925788619684eace456de8fcbdd4e0afb681237cdcff36d6bda9",
+      "size_bytes": 179,
+      "occurrences": 2
+    },
+    {
+      "id": "file:projects/fontlab/tests/fixtures/minimal.ufo/groups.plist",
+      "kind": "file",
+      "path": "projects/fontlab/tests/fixtures/minimal.ufo/groups.plist"
+    },
+    {
+      "id": "file:projects/fontlab/tests/fixtures/minimal.ufo/kerning.plist",
+      "kind": "file",
+      "path": "projects/fontlab/tests/fixtures/minimal.ufo/kerning.plist"
+    },
+    {
+      "id": "duplicate-group:2",
+      "kind": "exact-content-group",
+      "sha256": "d200a87d50db9c06f97348288838eceba16e628ab6877f55be2154694874d6db",
+      "size_bytes": 2526,
+      "occurrences": 2
+    },
+    {
+      "id": "file:templates/project-control/project-record.yml",
+      "kind": "file",
+      "path": "templates/project-control/project-record.yml"
+    },
+    {
+      "id": "file:upds/pmcs/projects/EKTA-PRJ-PMCS-0001.yml",
+      "kind": "file",
+      "path": "upds/pmcs/projects/EKTA-PRJ-PMCS-0001.yml"
+    },
+    {
+      "id": "duplicate-group:3",
+      "kind": "exact-content-group",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "occurrences": 2
+    },
+    {
+      "id": "file:tests/poetic_engineering/__init__.py",
+      "kind": "file",
+      "path": "tests/poetic_engineering/__init__.py"
+    },
+    {
+      "id": "file:tools/poetic_engineering/__init__.py",
+      "kind": "file",
+      "path": "tools/poetic_engineering/__init__.py"
+    }
+  ],
+  "edges": [
+    {
+      "source": "repo:jaryan-os",
+      "target": "duplicate-group:1",
+      "relation": "contains-exact-duplicate-group"
+    },
+    {
+      "source": "duplicate-group:1",
+      "target": "file:projects/fontlab/tests/fixtures/minimal.ufo/groups.plist",
+      "relation": "same-sha256-content"
+    },
+    {
+      "source": "duplicate-group:1",
+      "target": "file:projects/fontlab/tests/fixtures/minimal.ufo/kerning.plist",
+      "relation": "same-sha256-content"
+    },
+    {
+      "source": "repo:jaryan-os",
+      "target": "duplicate-group:2",
+      "relation": "contains-exact-duplicate-group"
+    },
+    {
+      "source": "duplicate-group:2",
+      "target": "file:templates/project-control/project-record.yml",
+      "relation": "same-sha256-content"
+    },
+    {
+      "source": "duplicate-group:2",
+      "target": "file:upds/pmcs/projects/EKTA-PRJ-PMCS-0001.yml",
+      "relation": "same-sha256-content"
+    },
+    {
+      "source": "repo:jaryan-os",
+      "target": "duplicate-group:3",
+      "relation": "contains-exact-duplicate-group"
+    },
+    {
+      "source": "duplicate-group:3",
+      "target": "file:tests/poetic_engineering/__init__.py",
+      "relation": "same-sha256-content"
+    },
+    {
+      "source": "duplicate-group:3",
+      "target": "file:tools/poetic_engineering/__init__.py",
+      "relation": "same-sha256-content"
+    }
+  ]
+}
