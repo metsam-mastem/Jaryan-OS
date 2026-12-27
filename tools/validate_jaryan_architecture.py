@@ -20,6 +20,9 @@ SCHEMAS = (
     "schemas/jaryan-module.schema.json",
     "schemas/jaryan-system-graph.schema.json",
     "schemas/jaryan-product-registry.schema.json",
+    "schemas/jaryan-module-registry.schema.json",
+    "schemas/jaryan-artifact-types.schema.json",
+    "schemas/jaryan-release-profiles.schema.json",
 )
 MODULE_ID = re.compile(r"^JRY-MOD-[0-9]{6}$")
 PRODUCT_ID = re.compile(r"^JRY-PRD-[0-9]{4}$")
@@ -82,6 +85,16 @@ def validate_repository(root: Path = ROOT) -> list[str]:
     unique_values(products, "product_id", PRODUCTS, errors)
     unique_values(artifact_types, "artifact_type_id", ARTIFACTS, errors)
     unique_values(release_profiles, "profile_id", RELEASES, errors)
+    if not modules:
+        errors.append(f"{MODULES}: registry must contain at least one module")
+    if not products:
+        errors.append(f"{PRODUCTS}: registry must contain at least one product")
+    for artifact in artifact_types:
+        if not artifact.get("family") or not artifact.get("formats"):
+            errors.append(f"{ARTIFACTS}: incomplete artifact type {artifact.get(chr(97)+chr(114)+chr(116)+chr(105)+chr(102)+chr(97)+chr(99)+chr(116)+chr(95)+chr(116)+chr(121)+chr(112)+chr(101)+chr(95)+chr(105)+chr(100), \"<unknown>\")}")
+    for profile in release_profiles:
+        if not profile.get("targets") or not profile.get("layers") or not profile.get("required"):
+            errors.append(f"{RELEASES}: incomplete release profile {profile.get(chr(112)+chr(114)+chr(111)+chr(102)+chr(105)+chr(108)+chr(101)+chr(95)+chr(105)+chr(100), \"<unknown>\")}")
 
     for module in modules:
         module_id = module.get("module_id", "<unknown>")
