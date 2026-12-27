@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "jaryan.release-profiles",
+  "release_profiles": [
+    {
+      "profile_id": "jaryan.release.source",
+      "release_class": "source_snapshot",
+      "targets": [
+        "platform-neutral"
+      ],
+      "layers": [
+        "source"
+      ],
+      "required": [
+        "commit",
+        "tag_or_snapshot_id",
+        "license_inventory",
+        "dependency_manifest",
+        "provenance"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.runtime",
+      "release_class": "runtime",
+      "targets": [
+        "linux",
+        "windows",
+        "android"
+      ],
+      "layers": [
+        "runtime",
+        "platform"
+      ],
+      "required": [
+        "build_recipe",
+        "toolchain",
+        "dependency_lock",
+        "tests",
+        "sbom",
+        "sha256",
+        "upgrade_and_rollback"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.application",
+      "release_class": "application",
+      "targets": [
+        "web-pwa",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "layers": [
+        "application",
+        "client"
+      ],
+      "required": [
+        "platform_matrix",
+        "permissions",
+        "install_test",
+        "upgrade_test",
+        "artifact_digest",
+        "release_notes"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.service",
+      "release_class": "service",
+      "targets": [
+        "linux",
+        "windows",
+        "oci"
+      ],
+      "layers": [
+        "service"
+      ],
+      "required": [
+        "api_contract",
+        "health_checks",
+        "config_schema",
+        "security_scan",
+        "sbom",
+        "deployment_and_rollback"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.harness",
+      "release_class": "harness",
+      "targets": [
+        "platform-neutral",
+        "linux",
+        "windows",
+        "oci"
+      ],
+      "layers": [
+        "capability",
+        "workflow",
+        "agent"
+      ],
+      "required": [
+        "harness_manifest",
+        "capability_pins",
+        "policy_profile",
+        "sandbox_profile",
+        "conformance_tests",
+        "evidence"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.knowledge",
+      "release_class": "knowledge_atlas",
+      "targets": [
+        "platform-neutral",
+        "offline-bundle"
+      ],
+      "layers": [
+        "knowledge",
+        "data"
+      ],
+      "required": [
+        "schema_version",
+        "source_lineage",
+        "license",
+        "digest",
+        "import_validation"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.dataset",
+      "release_class": "dataset",
+      "targets": [
+        "platform-neutral",
+        "offline-bundle"
+      ],
+      "layers": [
+        "data"
+      ],
+      "required": [
+        "dataset_manifest",
+        "rights_review",
+        "quality_report",
+        "lineage",
+        "digest",
+        "privacy_class"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.model",
+      "release_class": "model_bundle",
+      "targets": [
+        "linux",
+        "windows",
+        "android",
+        "offline-bundle"
+      ],
+      "layers": [
+        "model",
+        "inference"
+      ],
+      "required": [
+        "upstream_revision",
+        "license_review",
+        "hardware_profile",
+        "weight_hashes",
+        "runtime_compatibility"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.engineering",
+      "release_class": "engineering_package",
+      "targets": [
+        "platform-neutral",
+        "cad-cam"
+      ],
+      "layers": [
+        "engineering",
+        "physical-design"
+      ],
+      "required": [
+        "source_revision",
+        "units_and_coordinates",
+        "bom_or_manifest",
+        "verification_report",
+        "license"
+      ]
+    },
+    {
+      "profile_id": "jaryan.release.media",
+      "release_class": "media_package",
+      "targets": [
+        "platform-neutral",
+        "web",
+        "social",
+        "print"
+      ],
+      "layers": [
+        "media"
+      ],
+      "required": [
+        "source_assets",
+        "tool_versions",
+        "export_profile",
+        "quality_check",
+        "rights"
+      ]
+    }
+  ]
+}
