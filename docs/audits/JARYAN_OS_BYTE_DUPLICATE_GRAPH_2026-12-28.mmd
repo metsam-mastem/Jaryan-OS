@@ -1,0 +1,14 @@
+flowchart TB
+  R["Jaryan-OS · byte census"]
+  G1["Duplicate group 1 · 179 bytes"]
+  G2["Duplicate group 2 · 2,526 bytes"]
+  G3["Duplicate group 3 · 0 bytes"]
+  R --> G1
+  R --> G2
+  R --> G3
+  G1 --> F11["projects/fontlab/tests/fixtures/minimal.ufo/groups.plist"]
+  G1 --> F12["projects/fontlab/tests/fixtures/minimal.ufo/kerning.plist"]
+  G2 --> F21["templates/project-control/project-record.yml"]
+  G2 --> F22["upds/pmcs/projects/EKTA-PRJ-PMCS-0001.yml"]
+  G3 --> F31["tests/poetic_engineering/__init__.py"]
+  G3 --> F32["tools/poetic_engineering/__init__.py"]
