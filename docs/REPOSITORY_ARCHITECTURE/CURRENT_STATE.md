@@ -79,7 +79,7 @@ These paths are not automatically duplicates. They have different, sometimes ove
 
 There are 268 feat branches, 52 docs, 40 integration, 22 fix, 21 feature and 19 audit. Simultaneous use of feat/ and feature/ is a naming inconsistency. This snapshot does not establish that these branches are stale or redundant.
 
-## 5. Open pull requests
+## 5. Open pull requests at initial baseline
 
 - #489 Audit: Jaryan-OS recursive byte inventory and repository graph — audit/jaryan-os-byte-inventory-2026-12-28 → main; DRAFT; updated 2026-12-27T23:25:59Z.
 - #488 AI Business Harness & AI Harnesses Forge — product foundation — feat/ai-business-harness-forge → main; DRAFT; updated 2026-12-27T22:46:56Z.
@@ -99,7 +99,7 @@ The initial machine-readable architecture baseline registers 12 modules, 10 prod
 ## 7. Scope limits
 
 - Branch age and reachability are not assessed; no commit-date or merge-base scan was performed.
-- No branch was deleted, merged, rebased or force-pushed.
+- No branch ref was deleted, rebased or force-pushed; PR #489 and PR #490 were merged through their pull-request workflows.
 - No protection rule was changed; administrative configuration was not available.
 - Full semantic duplicate detection across all branch contents is NOT RUN.
 - Root path ownership is proposed in the topology manifest and requires validation against subsystem contracts.
