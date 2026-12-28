@@ -1,4 +1,4 @@
-# JARYAN OS — System Architecture
+> **System boundary:** This is the product-level architecture for the Jaryan OS operating environment. The broader JARYAN ecosystem, Harness Factory, domain production lines, EKTA knowledge subsystem and end-to-end production model are defined in [JARYAN System Architecture](../../../docs/JARYAN_PLATFORM/SYSTEM_ARCHITECTURE.md) and [System Charter](../../../docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md).\n\n# JARYAN OS — System Architecture
 **Document:** JOS-ARCH-0001 | **Version:** 0.1.0 | **Status:** PROPOSED
 
 ## 1. Architectural stance
