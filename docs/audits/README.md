@@ -40,22 +40,31 @@ The workflow tested the GitHub-generated pull-request merge ref, which contains 
 Update this index only with exact commit and evidence references. Do not mark pending items complete from plans alone.
 
 
-## Jaryan-OS recursive repository inventory — 2026-12-28
+## JARYAN-OS verified repository census — 2026-12-28
 
-1. [Byte and resource audit](JARYAN_OS_BYTE_LEVEL_AUDIT_2026-12-28.md) — recursive tracked-tree census, file-type breakdown, source/resource/gallery findings and verification limits.
-2. [Tracked file inventory](JARYAN_OS_TRACKED_FILE_INVENTORY_2026-12-28.csv) — all 3,997 tracked blobs with path, mode, Git object ID and declared size.
-3. [Full repository structure graph](JARYAN_OS_REPOSITORY_GRAPH_2026-12-28.json) — 4,475 nodes and 4,474 containment edges.
-4. [Repository overview graph](JARYAN_OS_REPOSITORY_GRAPH_2026-12-28.mmd) — Mermaid overview by top-level path.
-5. [Raw-byte census workflow](../../.github/workflows/jaryan-os-byte-audit.yml) — runs the existing SHA-256 census script on the exact checkout and uploads its evidence artifact.
+Current main snapshot:
+- Commit: `f2a1388c13838299dee88e11f3e2626d993a23d0`
+- Git tree SHA: `79d77ca81368d05975622dbfee480aa698273dc5`
+- Recursive tree entries: 4,532 (477 directories + 4,053 blobs + 2 gitlinks).
+- Raw-byte census: PASS — 4,053/4,053 blob reads successful; 0 failures; 18,799,875 tracked bytes.
+- Exact duplicate groups: 3 across 6 paths.
+- Gitlinks: 2; symlinks: 0; LFS pointers: 0.
+- Workflow run: [52193929783](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52193929783).
+- Artifact SHA-256: `06f141f22d5ff682a775941513cf47da291ddbfafcee834a7b8c3decc6bc42e5`.
 
-The 2026-12-28 inventory is a recursive Git tree metadata census. Raw-byte SHA-256 execution is pending; do not treat the metadata census as a completed content-hash census.
+## Current audit artifacts
 
+1. [Verified byte-level audit report](JARYAN_OS_BYTE_LEVEL_AUDIT_2026-12-28.md) — current raw-byte result, extension inventory, top-level distribution and scope limits.
+2. [Tracked file inventory CSV](JARYAN_OS_TRACKED_FILE_INVENTORY_2026-12-28.csv) — all 4,053 tracked blobs with path, mode, Git object ID, size and extension. Git object IDs are not raw-byte SHA-256 values.
+3. [Exact duplicate graph JSON](JARYAN_OS_BYTE_DUPLICATE_GRAPH_2026-12-28.json) and [Mermaid](JARYAN_OS_BYTE_DUPLICATE_GRAPH_2026-12-28.mmd) — current exact byte-identity groups.
+4. [Current Git branch inventory JSON](../REPOSITORY_ARCHITECTURE/branch-inventory-current-2026-12-28.json) and [CSV](../REPOSITORY_ARCHITECTURE/branch-inventory-current-2026-12-28.csv).
+5. [Current Git branch topology graph](../REPOSITORY_ARCHITECTURE/branch-topology-current-2026-12-28.json) and [Mermaid overview](../REPOSITORY_ARCHITECTURE/branch-topology-current-2026-12-28.mmd).
+6. [JARYAN system architecture graph](../../maps/jaryan-system-graph.json) and [Mermaid projection](../../maps/jaryan-system-graph.mmd).
+7. [Artifact lifecycle state machine](../../maps/jaryan-artifact-lifecycle.mmd).
 
-## Jaryan-OS byte census — 2026-12-28
+## Historical graph snapshots
 
-- [Byte-level audit report](JARYAN_OS_BYTE_LEVEL_AUDIT_2026-12-28.md) — raw-byte SHA-256 census result, scope boundaries and exact duplicate review.
-- [Repository structure graph](JARYAN_OS_REPOSITORY_GRAPH_2026-12-28.json) — recursive Git tree metadata graph.
-- [Exact duplicate graph (JSON)](JARYAN_OS_BYTE_DUPLICATE_GRAPH_2026-12-28.json) — file nodes grouped by identical raw-byte SHA-256.
-- [Exact duplicate graph (Mermaid)](JARYAN_OS_BYTE_DUPLICATE_GRAPH_2026-12-28.mmd) — human-readable duplicate groups.
-- [Tracked file inventory](JARYAN_OS_TRACKED_FILE_INVENTORY_2026-12-28.csv) — path, Git object ID and declared blob size.
-- [Workflow run and artifact](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52187918563) — 4,002/4,002 blob reads successful; artifact retained through 2027-03-27.
+- `JARYAN_OS_REPOSITORY_GRAPH_2026-12-28.json` and its Mermaid overview are retained as the earlier 4,475-entry metadata snapshot; they are not the current 4,532-entry tree.
+- The current path-level inventory CSV and branch/system graphs are the current projections.
+- The raw-byte workflow artifact is the authority for per-blob raw SHA-256 manifest data; the repository CSV is a Git metadata inventory, not a substitute for that manifest.
+
