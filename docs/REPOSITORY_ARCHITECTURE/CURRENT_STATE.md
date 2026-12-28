@@ -122,7 +122,7 @@ This PASS applies only to the recorded pre-architecture main tree. The post-arch
 
 ## 9. Branch-head equivalence
 
-The post-merge inventory observes 485 branch refs, excluding the self-generating inventory branch from its 484 rows; those rows contain 483 unique head commits. Exactly one remaining duplicate pair points to 1791bd05293cee5123f678a78a988faa00078ae6: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review. This is not deletion authorization. Eight PRs remain open after PRs #489 and #490 were merged, including PR #491 for the refreshed inventory and byte-audit trigger.
+The earlier post-merge inventory observed 485 branch refs, excluding the self-generating inventory branch from its 484 rows; those rows contained 483 unique head commits. A new live inventory is being captured after the PR #491 merge. Exactly one remaining duplicate pair points to 1791bd05293cee5123f678a78a988faa00078ae6: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review. This is not deletion authorization. Seven PRs remain open after PRs #489, #490 and #491 were merged.
 
 
 ## 10. Post-merge live state — 2026-12-28
@@ -134,3 +134,19 @@ The post-merge inventory observes 485 branch refs, excluding the self-generating
 - Raw-byte census on pre-architecture main commit: PASS — run [52191125977](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191125977). The current post-architecture main commit requires a separate census.
 - GitHub repository description remains the legacy text `Actually Actionable Audit`; the connected GitHub integration does not expose repository-description editing. Root README and in-repository identity documents are corrected.
 - Branch protection/ruleset activation remains BLOCKED because no repository ruleset write operation is exposed. CODEOWNERS is present but does not enforce review without a ruleset.
+
+
+## 11. Final mainline raw-byte census — 2026-12-28
+
+- Main commit: `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a`.
+- Git tree SHA: `4dfe3a1673436ddfb2c404462ed52bb8046c5687`.
+- Recursive tree entries including directories: 4,527.
+- Tracked blobs: 4,048; successful raw-byte reads: 4,048; read failures: 0.
+- Tracked blob bytes: 18,754,654.
+- Gitlinks: 2; symlinks: 0; Git LFS pointers: 0.
+- Exact SHA-256 duplicate groups: 3 across 6 paths.
+- Result: **PASS** for this exact main commit and tracked snapshot.
+- Workflow: [52191608092](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191608092).
+- Artifact: `jaryan-os-byte-census-e8b6209be5549bfeb2b8219bf00ddf73222f5e9a`, 653,286 bytes, SHA-256 `c69385758eea6ab230efa13592580ec03ebb6ddfe08dd8a0c450803163a70865`.
+
+Scope remains explicit: parent-repository tracked blobs only. The two gitlink targets, external LFS payloads (none detected as pointers), unreachable Git history objects and semantic duplicates are outside this census. The raw-byte audit does not prove that the repository contains no secrets or that all source licenses are cleared.
