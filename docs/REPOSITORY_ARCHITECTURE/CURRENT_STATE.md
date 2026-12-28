@@ -117,7 +117,7 @@ A GitHub Actions run completed successfully for the PR 489 synthetic merge snaps
 - Workflow run: https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52187918563
 - Artifact SHA-256: f9b21be321cd72fa0575ee6c28ccc1e8abf63f142d4f0c806bc65807b6c55845.
 
-This PASS applies only to the recorded pre-architecture main tree. The post-architecture main commit ab9673f1a2f392c6e3cb411771e9f7902ef7e226 still requires its own raw-byte SHA-256 census. Do not combine these snapshots into one count.
+This PASS applies only to the recorded pre-architecture tree. A separate raw-byte census of the final post-architecture main commit is recorded in section 11; the two snapshots must not be combined.
 
 
 ## 9. Branch-head equivalence
@@ -131,7 +131,7 @@ The earlier post-merge inventory observed 485 branch refs, excluding the self-ge
 - Repository byte inventory and census workflow merged to `main` in commit `b3266ffd87203381b6afdb3b1df34cf3b92f16c4` (PR #489).
 - Current main tree: 4,048 tracked blobs and 477 directory entries; recursive tree not truncated.
 - Architecture CI on main: PASS — run [52191175804](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191175804).
-- Raw-byte census on pre-architecture main commit: PASS — run [52191125977](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191125977). The current post-architecture main commit requires a separate census.
+- Raw-byte census on pre-architecture main commit: PASS — run [52191125977](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191125977).\n- PR #491 (post-merge branch inventory and byte-census trigger) merged in commit `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a`.\n- Final raw-byte census on current main: PASS — see section 11 and workflow [52191608092](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191608092).
 - GitHub repository description remains the legacy text `Actually Actionable Audit`; the connected GitHub integration does not expose repository-description editing. Root README and in-repository identity documents are corrected.
 - Branch protection/ruleset activation remains BLOCKED because no repository ruleset write operation is exposed. CODEOWNERS is present but does not enforce review without a ruleset.
 
