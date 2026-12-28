@@ -20,6 +20,7 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
             "schemas/jaryan-release-profiles.schema.json",
             "schemas/jaryan-branch-inventory.schema.json",
             "schemas/jaryan-branch-graph.schema.json",
+            "schemas/jaryan-artifact-manifest.schema.json",
         ):
             (root / schema).write_text(json.dumps({"type": "object"}), encoding="utf-8")
         module = {
