@@ -19,7 +19,7 @@ This package defines repository ownership, the owner-approved JARYAN product bou
 9. [Current 487-row branch inventory](branch-inventory-current-2026-12-28.json) and [CSV](branch-inventory-current-2026-12-28.csv).
 10. [Current branch topology graph](branch-topology-current-2026-12-28.json) and [namespace overview](branch-topology-current-2026-12-28.mmd).
 11. Historical branch-inventory-2026-12-28.csv and branch-graph-2026-12-28.mmd.
-10. [JARYAN system graph](../../maps/jaryan-system-graph.json) and [architecture validator](../../tools/validate_jaryan_architecture.py).
+12. [JARYAN system graph](../../maps/jaryan-system-graph.json), [artifact manifest schema](../../schemas/jaryan-artifact-manifest.schema.json) and [architecture validator](../../tools/validate_jaryan_architecture.py).
 
 ## Architectural invariants
 - One canonical owner per concept, module, schema, registry and runtime capability.
