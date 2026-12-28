@@ -1,5 +1,5 @@
 name,namespace,head_sha,protected,pr_numbers,pr_states,association_scope
-"main","(root)","6550c36dbe3ab7a349cd05b7706c19bbac3d2d58","false","","","all_open_prs_plus_latest_100_all_state_prs"
+"main","(root)","599e7316c5dff94a58114e6d1296cc692721410a","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "architecture/darbast-context-meta-context-v0.1","architecture","3b601afa38a07a2f41371ce83a14b3926a2fab0f","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "architecture/identity-homepage-rebuild","architecture","e376a716b3808a261b713e9a1ed83704b93e37bf","false","474","closed","all_open_prs_plus_latest_100_all_state_prs"
 "architecture/repository-structure-governance-2026-12-28","architecture","acb4f7b81c97a8940884b88e0e79067c9b958548","false","490","closed","all_open_prs_plus_latest_100_all_state_prs"
@@ -20,6 +20,7 @@ name,namespace,head_sha,protected,pr_numbers,pr_states,association_scope
 "audit/live-state-reconciliation-v2-2026-12-09","audit","28616f89786ce76167ca0e4990e7c8d42298a2ec","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "audit/live-state-reconciliation-v3-2026-12-09","audit","c9e48506f5dd1f3d8559497a6a3166ef054ceb29","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "audit/live-state-reconciliation-v4-2026-12-09","audit","8802203ade6fe93738ea7814bfbdd3ab3587b3e8","false","","","all_open_prs_plus_latest_100_all_state_prs"
+"audit/postmerge-492-branch-refresh-2026-12-28","audit","3642735bf3969415d94c2125feb69bc04e82883f","false","493","closed","all_open_prs_plus_latest_100_all_state_prs"
 "audit/reconcile-collaboration-pr9-artifacts","audit","7a742e0610eac250b462b60a1da757bdf8b300f9","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "audit/reconcile-github-docs-mainline-state","audit","34122d9946c3851968cdcfad65bb21122f90daee","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "audit/refresh-complete-tree-census-2026-12-09","audit","80663d6a9586d5cc9226711bf5e3e82971c5a712","false","","","all_open_prs_plus_latest_100_all_state_prs"
@@ -397,7 +398,7 @@ name,namespace,head_sha,protected,pr_numbers,pr_states,association_scope
 "fix/repository-assessment-transient-retries","fix","8aa098f7a3716ccbcdbd9853575bb9d6096ed4b0","false","406","closed","all_open_prs_plus_latest_100_all_state_prs"
 "fix/repository-consolidation-identifier-integrity-v0.1.1","fix","f7fc5a9ada59e440aa95b11dcc5ef8781b08768c","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "fix/repository-platform-pages-enablement","fix","fadb8e45d7b663e63235c19641c79e39baaad6e9","false","","","all_open_prs_plus_latest_100_all_state_prs"
-"fix/repository-platform-pages-gate","fix","e3a198c8da8ed287c2608a1df9b266e998f73c2a","false","392","closed","all_open_prs_plus_latest_100_all_state_prs"
+"fix/repository-platform-pages-gate","fix","e3a198c8da8ed287c2608a1df9b266e998f73c2a","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "fix/runtime-search-test-result-window","fix","39e12dddb819d4973402f87fb9866838b4ce6028","false","404","closed","all_open_prs_plus_latest_100_all_state_prs"
 "fix/semantic-relationship-graph-2026-12-15","fix","c3a8136eb5bd51d2e80346f0262cd31a5bd2daf9","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "fix/source-acquisition-batch-offset","fix","d247b6fd585ea7115f596e6a30e4dc758f85700c","false","","","all_open_prs_plus_latest_100_all_state_prs"
