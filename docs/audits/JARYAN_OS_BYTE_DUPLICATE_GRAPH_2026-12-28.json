@@ -1,8 +1,8 @@
 {
   "schema": "jaryan-os.byte-duplicate-graph",
   "schema_version": "1.0.0",
-  "snapshot_commit": "a0520c78e24aed6a0797c7a2e29fcd1976bde06c",
-  "git_tree_sha": "dcfceed65fedd6f3abc536352a16dbb7dd012d02",
+  "snapshot_commit": "f2a1388c13838299dee88e11f3e2626d993a23d0",
+  "git_tree_sha": "79d77ca81368d05975622dbfee480aa698273dc5",
   "nodes": [
     {
       "id": "repo:jaryan-os",
@@ -108,5 +108,17 @@
       "target": "file:tools/poetic_engineering/__init__.py",
       "relation": "same-sha256-content"
     }
-  ]
+  ],
+  "census": {
+    "tracked_blobs": 4053,
+    "successful_reads": 4053,
+    "read_failures": 0,
+    "tracked_blob_bytes": 18799875,
+    "exact_duplicate_groups": 3,
+    "exact_duplicate_paths": 6,
+    "gitlinks": 2,
+    "symlinks": 0,
+    "lfs_pointers": 0,
+    "workflow_run": 52193929783
+  }
 }
