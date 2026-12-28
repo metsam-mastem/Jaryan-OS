@@ -48,7 +48,7 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
                     "open_pull_request_count": 0, "exact_duplicate_head_groups": 0
                 },
                 "branches": [{
-                    "name": "sample/sample-branch", "namespace": "sample", "head_sha": "abc",
+                    "name": "sample/sample-branch", "namespace": "sample", "head_sha": "a".repeat(40),
                     "protected": False, "pr_associations": [], "association_scope": "test"
                 }],
                 "prefix_counts": {"sample": 1}, "duplicate_heads": [],
@@ -77,6 +77,34 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
             root = Path(temp_dir)
             self.make_fixture(root)
             self.assertEqual(validate_repository(root), [])
+
+
+    def test_detects_inventory_count_and_graph_edge_drift(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.make_fixture(root)
+            inventory_path = root / "docs/REPOSITORY_ARCHITECTURE/branch-inventory-current-2026-12-28.json"
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+            inventory["summary"]["protected_branch_count"] = 1
+            inventory_path.write_text(json.dumps(inventory), encoding="utf-8")
+            graph_path = root / "docs/REPOSITORY_ARCHITECTURE/branch-topology-current-2026-12-28.json"
+            graph = json.loads(graph_path.read_text(encoding="utf-8"))
+            graph["edges"] = []
+            graph_path.write_text(json.dumps(graph), encoding="utf-8")
+            errors = validate_repository(root)
+            self.assertTrue(any("protected_branch_count" in error for error in errors))
+            self.assertTrue(any("branch-to-namespace edges" in error for error in errors))
+
+    def test_detects_missing_snapshot_branch_node(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.make_fixture(root)
+            graph_path = root / "docs/REPOSITORY_ARCHITECTURE/branch-topology-current-2026-12-28.json"
+            graph = json.loads(graph_path.read_text(encoding="utf-8"))
+            graph["nodes"] = [node for node in graph["nodes"] if node["type"] != "snapshot_generator_branch"]
+            graph_path.write_text(json.dumps(graph), encoding="utf-8")
+            errors = validate_repository(root)
+            self.assertTrue(any("snapshot generator branch node is missing" in error for error in errors))
 
     def test_detects_unknown_dependency_and_missing_graph_node(self):
         with tempfile.TemporaryDirectory() as temp_dir:
