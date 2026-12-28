@@ -126,6 +126,10 @@ These profiles share contracts; they are not separate products.
 
 Jaryan OS v0.x is a user-space operating environment over existing Linux/Windows/Android hosts. The host kernel, drivers, filesystem and process isolation remain external dependencies. A dedicated distribution or kernel track requires a separate feasibility decision, hardware matrix, security model, upgrade/recovery design and release gates.
 
-## 8. Quality attributes
+## 8. Artifact lifecycle and typed outputs
+
+All durable outputs use the shared [Artifact Lifecycle Contract](ARTIFACT_LIFECYCLE.md) and [Artifact Manifest Schema](../../schemas/jaryan-artifact-manifest.schema.json). The artifact-type registry distinguishes knowledge, source, dataset, graph, model, software, harness, engineering, media, evidence and release outputs. Domain payload schemas remain owned by their respective bounded contexts.
+
+## 9. Quality attributes
 
 Modularity, low-resource operation, offline resilience, interoperability, portability, isolation, recoverability, accessibility, Persian RTL/English LTR, deterministic validation, observability, backward-compatible contracts and low operating cost.
