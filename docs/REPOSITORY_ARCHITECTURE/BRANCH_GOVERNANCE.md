@@ -3,7 +3,7 @@
 Snapshot date: 2026-12-28
 Live snapshot at capture: 488 observed refs; 487 inventory rows (snapshot branch excluded) / 486 unique head commits
 Protected branches: 0 reported by GitHub API
-Open pull requests at capture: 7 (after PR #492 merge)
+Open pull requests at capture: 7 (after PR #493 merge; before PR #494 opened)
 Current inventory: [JSON](branch-inventory-current-2026-12-28.json) · [CSV](branch-inventory-current-2026-12-28.csv) · [Topology graph JSON](branch-topology-current-2026-12-28.json) · [Namespace graph Mermaid](branch-topology-current-2026-12-28.mmd)
 
 ## 1. Findings
