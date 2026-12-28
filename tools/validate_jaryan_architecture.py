@@ -184,8 +184,8 @@ def validate_root_topology(root: Path, errors: list[str]) -> None:
         errors.append(f"{ROOT_TOPOLOGY}: duplicate root path declarations")
     declared_paths = set(declared)
     actual_paths = {
-        f"{item.name}/" for item in root.iterdir()
-        if item.is_dir() and item.name != ".git"
+        f"{item.name}/" if item.is_dir() else item.name
+        for item in root.iterdir() if item.name != ".git"
     }
     missing = sorted(actual_paths - declared_paths)
     stale = sorted(declared_paths - actual_paths)
