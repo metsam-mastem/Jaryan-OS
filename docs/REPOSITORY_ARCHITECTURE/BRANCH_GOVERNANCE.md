@@ -113,6 +113,6 @@ Both point to `1791bd05293cee5123f678a78a988faa00078ae6`. This is an exact commi
 - Protected branches: 0 reported.
 - Open pull requests at capture: 8 (7 after PR #492 merges).
 - Exact duplicate head groups in inventory: 1.
-- Prefix inconsistency: `feat/` has 268 branches while legacy `feature/` has 21. New work uses `feat/`; existing refs are preserved pending PR/ancestry analysis.
+- Prefix inconsistencies: `feat/` has 268 vs legacy `feature/` 21; `integration/` has 40 vs legacy `integrate/` 3. New work uses `feat/` and `integration/`; existing refs are preserved pending PR/ancestry analysis.
 - PR association coverage: all open PRs plus the latest 100 all-state PR records were checked. No match in this sample is not proof that a branch has no PR history.
 - No branches were deleted, rebased or force-pushed.
