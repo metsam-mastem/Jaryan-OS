@@ -1,14 +1,14 @@
 # Git Branch Architecture and Lifecycle
 
 Snapshot date: 2026-12-28
-Live snapshot at capture: 487 observed refs; 486 inventory rows (snapshot branch excluded) / 485 unique head commits
+Live snapshot at capture: 488 observed refs; 487 inventory rows (snapshot branch excluded) / 486 unique head commits
 Protected branches: 0 reported by GitHub API
 Open pull requests at capture: 7 (after PR #492 merge)
 Current inventory: [JSON](branch-inventory-current-2026-12-28.json) · [CSV](branch-inventory-current-2026-12-28.csv) · [Topology graph JSON](branch-topology-current-2026-12-28.json) · [Namespace graph Mermaid](branch-topology-current-2026-12-28.mmd)
 
 ## 1. Findings
 
-The refreshed five-page live snapshot observed 487 refs. The committed inventory contains 486 rows because the branch generating this inventory is excluded to avoid a self-referential moving head. Those 486 rows contain 485 unique head SHAs. GitHub reports protected=false for all 487 observed refs, including main. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
+The refreshed five-page live snapshot observed 488 refs. The committed inventory contains 487 rows because the branch generating this inventory is excluded to avoid a self-referential moving head. Those 487 rows contain 486 unique head SHAs. GitHub reports protected=false for all 487 observed refs, including main. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
 
 Namespace distribution is included in branch-inventory-current-2026-12-28.json and CSV. Prefix duplication exists: feat/ (268) and feature/ (21) are both used. A branch name alone does not establish whether the branch is active, merged, stale or safe to remove.
 
@@ -79,13 +79,13 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 - #483: `feat/universal-creative-production-atlas` → `main` — DRAFT.
 - #482: `feat/ai-model-lab-foundation` → `main` — READY.
 
-PRs #489 (byte inventory), #490 (JARYAN architecture), #491 (branch topology / census trigger) and #492 (artifact lifecycle and branch reconciliation) are MERGED. The current snapshot is captured after PR #492; seven open PRs remain.
+PRs #489 (byte inventory), #490 (JARYAN architecture), #491 (branch topology / census trigger), #492 (artifact lifecycle and branch reconciliation) and #493 (post-merge branch refresh) are MERGED. The current snapshot is captured after PR #493; seven open PRs remain.
 
 ## 7. Current execution status
 
-- Five-page branch listing: PASS (487 observed refs).
-- Branch inventory export: PASS (486 rows; self-generating branch excluded).
-- Unique head-SHA grouping: PASS (485 unique heads; one remaining duplicate pair).
+- Five-page branch listing: PASS (488 observed refs).
+- Branch inventory export: PASS (487 rows; self-generating branch excluded).
+- Unique head-SHA grouping: PASS (486 unique heads; one remaining duplicate pair).
 - Protected branch count observation: PASS (0 protected refs reported).
 - Open PR listing at capture: PASS (7).
 - Architecture registry/path/dependency/graph validation: PASS (main CI run 52192605445).
@@ -106,9 +106,9 @@ Both point to `1791bd05293cee5123f678a78a988faa00078ae6`. This is an exact commi
 
 ## 9. Live branch snapshot at capture — 2026-12-28
 
-- Observed branch refs: 487.
-- Inventory branch rows: 486 (the branch generating the inventory is excluded).
-- Unique head commit SHAs in inventory: 485.
+- Observed branch refs: 488.
+- Inventory branch rows: 487 (the branch generating the inventory is excluded).
+- Unique head commit SHAs in inventory: 486.
 - Protected branches: 0 reported.
 - Open pull requests at capture: 7.
 - Exact duplicate head groups in inventory: 1.
