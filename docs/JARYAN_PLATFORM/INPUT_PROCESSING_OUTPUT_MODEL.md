@@ -54,6 +54,8 @@ Every output record must include:
 - created time, status and lifecycle;
 - reproducibility metadata and dependency lock.
 
-The common output envelope is implemented by [JARYAN Artifact Manifest Schema](../../schemas/jaryan-artifact-manifest.schema.json); lifecycle transitions and promotion gates are defined in [Artifact Lifecycle](ARTIFACT_LIFECYCLE.md).\n\n## 6. Failure semantics
+The common output envelope is implemented by [JARYAN Artifact Manifest Schema](../../schemas/jaryan-artifact-manifest.schema.json); lifecycle transitions and promotion gates are defined in [Artifact Lifecycle](ARTIFACT_LIFECYCLE.md).
+
+## 6. Failure semantics
 
 Errors are typed: `INPUT_INVALID`, `SCHEMA_INVALID`, `RIGHTS_UNCLEAR`, `POLICY_DENIED`, `RESOURCE_LIMIT`, `DEPENDENCY_UNAVAILABLE`, `EXECUTION_FAILED`, `OUTPUT_INVALID`, `EVIDENCE_MISSING`, `INTEGRITY_MISMATCH`. Retry only when the error is classified as retryable. Preserve partial outputs and failure evidence; never report success on timeout or missing verification.
