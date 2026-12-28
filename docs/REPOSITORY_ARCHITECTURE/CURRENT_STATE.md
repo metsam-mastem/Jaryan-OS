@@ -1,8 +1,8 @@
 # Current-State Repository Assessment
 **Snapshot:** 2026-12-28  
 **Repository:** metsam-mastem/Jaryan-OS  
-**Main commit:** 6550c36dbe3ab7a349cd05b7706c19bbac3d2d58  
-**Git tree:** 5d947222eee05e86070468a812e1e49c10b59f0a
+**Main commit:** 599e7316c5dff94a58114e6d1296cc692721410a  
+**Git tree:** 4d1283fbc63e397cc4b2fbc90e1eed9cfe453f8c
 
 ## 1. Repository byte and tree census
 
@@ -11,7 +11,7 @@
 | Recursive tree entries (including directories) | 4,532 |
 | Tracked blobs | 4,053 |
 | Directory/tree entries | 477 |
-| Raw tracked blob bytes | 18,796,298 |
+| Raw tracked blob bytes | 18,793,996 |
 | Successful blob reads | 4,053 / 4,053 |
 | Blob read failures | 0 |
 | Gitlinks | 2 |
@@ -23,25 +23,24 @@
 
 **Raw-byte result: PASS** for the exact main commit and tree listed above. The census reads each tracked blob by Git object identity; it is not a semantic duplicate scan, secret scan, license clearance or recursive submodule payload audit.
 
-- Workflow: [52192605508](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52192605508)
-- Architecture validation workflow: [52192605445](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52192605445)
-- Artifact: `jaryan-os-byte-census-6550c36dbe3ab7a349cd05b7706c19bbac3d2d58`
-- Artifact size: 654,057 bytes
-- Artifact SHA-256: `83e21f99f623d8b9dd1a91b5d74655f90d5df24d553ed82b0faa3f4aeee2e2b4`
+- Workflow: [52192866686](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52192866686)
+- Artifact: `jaryan-os-byte-census-599e7316c5dff94a58114e6d1296cc692721410a`
+- Artifact size: 654,052 bytes
+- Artifact SHA-256: `9c915f7e5e72068fffbf3436cf46e9fe26165f293d63492026ba96796854031b`
 
 ## 2. Live Git branch snapshot
 
-The post-PR-492 inventory is a point-in-time snapshot captured after PR #492 merged and before the inventory-refresh PR was opened.
+The post-PR-493 inventory is a point-in-time snapshot captured after PR #493 merged and before the inventory-refresh PR was opened.
 
 | Metric | Verified value |
 |---|---:|
-| Observed branch refs | 487 |
-| Exported branch rows | 486 |
-| Unique branch-head SHAs | 485 |
+| Observed branch refs | 488 |
+| Exported branch rows | 487 |
+| Unique branch-head SHAs | 486 |
 | Protected refs reported by GitHub | 0 |
 | Open PRs at capture | 7 |
 | Exact duplicate-head groups | 1 |
-| Snapshot generator branch excluded | audit/postmerge-492-branch-refresh-2026-12-28 |
+| Snapshot generator branch excluded | audit/postmerge-493-branch-refresh-2026-12-28 |
 
 The excluded branch is omitted only to prevent self-referential moving-head data. All other observed refs are represented in the inventory. The one exact duplicate pair is:
 - `feat/ucm-context-runtime-v0.3-final`
@@ -96,11 +95,11 @@ The shared manifest binds artifact identity/type/version, lifecycle, producer, s
 
 | Validation | Status | Evidence |
 |---|---|---|
-| JARYAN module/product/artifact/release registry consistency | PASS | Architecture CI run 52192605445 |
-| System graph endpoint and dependency checks | PASS | Architecture CI run 52192605445 |
+| JARYAN module/product/artifact/release registry consistency | PASS | Architecture CI run 52192781332 |
+| System graph endpoint and dependency checks | PASS | Architecture CI run 52192781332 |
 | Branch inventory and topology consistency | PASS | Architecture validator in same CI run |
-| Validator unit tests, including negative cases | PASS | Architecture CI run 52192605445 |
-| Exact tracked-blob raw-byte census | PASS | Run 52192605508 |
+| Validator unit tests, including negative cases | PASS | Architecture CI run 52192781332 |
+| Exact tracked-blob raw-byte census on main | PASS | Main push run 52192866686 |
 | Full repository test suite | NOT RUN | Not part of this focused validation |
 | Branch age / last-commit analysis | NOT RUN | Requires full ref commit-date scan |
 | Merge-base / ahead-behind / patch-equivalence analysis | NOT RUN | No destructive disposition made |
@@ -123,9 +122,10 @@ These snapshots are separate and must not be combined:
 | Snapshot | Commit | Tracked blobs | Bytes | Result |
 |---|---|---:|---:|---|
 | PR #491 post-architecture main | `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a` | 4,048 | 18,754,654 | PASS |
-| PR #492 merge tree / current main | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
+| PR #492 merge tree | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
+| PR #493 merge tree / current main | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |
 
-PR #492 merged the product-boundary documentation, refreshed Git topology exports, artifact manifest schema, artifact lifecycle contract, architecture graph projections, and validator/test enhancements. The exact current-main census is the second row.
+PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the third row.
 
 ## 8. Scope and interpretation
 
