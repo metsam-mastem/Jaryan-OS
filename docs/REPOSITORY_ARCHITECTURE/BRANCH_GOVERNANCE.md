@@ -1,14 +1,14 @@
 # Git Branch Architecture and Lifecycle
 
 Snapshot date: 2026-12-28
-Live snapshot at capture: 486 observed refs; 485 inventory rows (snapshot branch excluded) / 484 unique head commits
+Live snapshot at capture: 487 observed refs; 486 inventory rows (snapshot branch excluded) / 485 unique head commits
 Protected branches: 0 reported by GitHub API
-Open pull requests at capture: 8 (7 after PR #492 merges)
+Open pull requests at capture: 7 (after PR #492 merge)
 Current inventory: [JSON](branch-inventory-current-2026-12-28.json) · [CSV](branch-inventory-current-2026-12-28.csv) · [Topology graph JSON](branch-topology-current-2026-12-28.json) · [Namespace graph Mermaid](branch-topology-current-2026-12-28.mmd)
 
 ## 1. Findings
 
-The refreshed five-page live snapshot observed 485 refs. The committed inventory contains 484 rows because the branch generating this inventory is excluded to avoid a self-referential moving head. Those 484 rows contain 483 unique head SHAs. GitHub reports protected=false for all 485 observed refs, including main. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
+The refreshed five-page live snapshot observed 487 refs. The committed inventory contains 486 rows because the branch generating this inventory is excluded to avoid a self-referential moving head. Those 486 rows contain 485 unique head SHAs. GitHub reports protected=false for all 487 observed refs, including main. This is a high-priority repository governance deviation. Administrative ruleset configuration was not changed.
 
 Namespace distribution is included in branch-inventory-current-2026-12-28.json and CSV. Prefix duplication exists: feat/ (268) and feature/ (21) are both used. A branch name alone does not establish whether the branch is active, merged, stale or safe to remove.
 
@@ -71,7 +71,6 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 
 ## 6. Open PR snapshot at inventory capture — 2026-12-28
 
-- #492: `docs/postmerge-jaryan-state-2026-12-28` → `main` — DRAFT — JARYAN product boundaries and final audit evidence.
 - #488: `feat/ai-business-harness-forge` → `main` — DRAFT — AI Business Harness & AI Harnesses Forge.
 - #487: `feat/nemati-pulse-production-twin` → `main` — DRAFT — NEMATI PULSE production twin.
 - #486: `feat/orbit-to-karaj-cinematic-web` → `feat/universal-creative-production-atlas` — DRAFT.
@@ -80,18 +79,18 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 - #483: `feat/universal-creative-production-atlas` → `main` — DRAFT.
 - #482: `feat/ai-model-lab-foundation` → `main` — READY.
 
-PRs #489 (byte inventory), #490 (JARYAN architecture) and #491 (branch topology / census trigger) are MERGED. The inventory JSON records the eight-PR state at capture; after PR #492 merges, seven PRs remain open.
+PRs #489 (byte inventory), #490 (JARYAN architecture), #491 (branch topology / census trigger) and #492 (artifact lifecycle and branch reconciliation) are MERGED. The current snapshot is captured after PR #492; seven open PRs remain.
 
 ## 7. Current execution status
 
-- Five-page branch listing: PASS (486 observed refs).
-- Branch inventory export: PASS (485 rows; self-generating branch excluded).
-- Unique head-SHA grouping: PASS (484 unique heads; one remaining duplicate pair).
+- Five-page branch listing: PASS (487 observed refs).
+- Branch inventory export: PASS (486 rows; self-generating branch excluded).
+- Unique head-SHA grouping: PASS (485 unique heads; one remaining duplicate pair).
 - Protected branch count observation: PASS (0 protected refs reported).
-- Open PR listing at capture: PASS (8).
-- Architecture registry/path/dependency/graph validation: PASS (main CI).
-- Architecture validator unit tests: PASS (main CI).
-- Mainline raw-byte census: PASS (exact current main commit recorded in CURRENT_STATE.md).
+- Open PR listing at capture: PASS (7).
+- Architecture registry/path/dependency/graph validation: PASS (main CI run 52192605445).
+- Architecture validator unit tests: PASS (main CI run 52192605445).
+- Mainline raw-byte census: PASS (main commit 6550c36dbe3ab7a349cd05b7706c19bbac3d2d58; run 52192605508).
 - Last commit age for all branches: NOT RUN.
 - Merge-base/ahead-behind and patch-equivalence analysis: NOT RUN.
 - Branch deletion or bulk merge: NOT RUN.
@@ -103,15 +102,15 @@ One exact duplicate-head pair remains in the inventory:
 - `feat/ucm-context-runtime-v0.3-final`
 - `feat/ucm-context-runtime-v0.3-review`
 
-Both point to `1791bd05293cee5123f678a78a988faa00078ae6`. This is an exact commit-equivalence signal, not deletion authorization. Preserve both until open/closed PR references, release references, unique commits and owner intent are checked. The inventory excludes only the self-generating snapshot branch; no other branch is omitted from its 485 records.
+Both point to `1791bd05293cee5123f678a78a988faa00078ae6`. This is an exact commit-equivalence signal, not deletion authorization. Preserve both until open/closed PR references, release references, unique commits and owner intent are checked. The inventory excludes only the self-generating snapshot branch; no other observed ref is omitted.
 
 ## 9. Live branch snapshot at capture — 2026-12-28
 
-- Observed branch refs: 486.
-- Inventory branch rows: 485 (the branch generating the inventory is excluded).
-- Unique head commit SHAs in inventory: 484.
+- Observed branch refs: 487.
+- Inventory branch rows: 486 (the branch generating the inventory is excluded).
+- Unique head commit SHAs in inventory: 485.
 - Protected branches: 0 reported.
-- Open pull requests at capture: 8 (7 after PR #492 merges).
+- Open pull requests at capture: 7.
 - Exact duplicate head groups in inventory: 1.
 - Prefix inconsistencies: `feat/` has 268 vs legacy `feature/` 21; `integration/` has 40 vs legacy `integrate/` 3. New work uses `feat/` and `integration/`; existing refs are preserved pending PR/ancestry analysis.
 - PR association coverage: all open PRs plus the latest 100 all-state PR records were checked. No match in this sample is not proof that a branch has no PR history.
