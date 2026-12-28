@@ -3,7 +3,7 @@
 Snapshot date: 2026-12-28
 Live snapshot at capture: 488 observed refs; 487 inventory rows (snapshot branch excluded) / 486 unique head commits
 Protected branches: 0 reported by GitHub API
-Open pull requests at capture: 7 (after PR #492 merge)
+Open pull requests at capture: 7 (after PR #493 merge; before PR #494 opened)
 Current inventory: [JSON](branch-inventory-current-2026-12-28.json) · [CSV](branch-inventory-current-2026-12-28.csv) · [Topology graph JSON](branch-topology-current-2026-12-28.json) · [Namespace graph Mermaid](branch-topology-current-2026-12-28.mmd)
 
 ## 1. Findings
@@ -79,7 +79,7 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 - #483: `feat/universal-creative-production-atlas` → `main` — DRAFT.
 - #482: `feat/ai-model-lab-foundation` → `main` — READY.
 
-PRs #489 (byte inventory), #490 (JARYAN architecture), #491 (branch topology / census trigger), #492 (artifact lifecycle and branch reconciliation) and #493 (post-merge branch refresh) are MERGED. The current snapshot is captured after PR #493; seven open PRs remain.
+PRs #489 (byte inventory), #490 (JARYAN architecture), #491 (branch topology / census trigger), #492 (artifact lifecycle), #493 (post-merge branch refresh) and #494 (current-state reconciliation) are MERGED. The current snapshot is captured after PR #493 and before PR #494 was opened; PR #494 merged afterward. Seven open PRs remain.
 
 ## 7. Current execution status
 
@@ -88,7 +88,7 @@ PRs #489 (byte inventory), #490 (JARYAN architecture), #491 (branch topology / c
 - Unique head-SHA grouping: PASS (486 unique heads; one remaining duplicate pair).
 - Protected branch count observation: PASS (0 protected refs reported).
 - Open PR listing at capture: PASS (7).
-- Architecture registry/path/dependency/graph validation: PASS (main CI run 52192605445).
+- Architecture registry/path/dependency/graph validation: PASS (PR CI run 52193028229; root topology coverage validation is being added in PR #495).
 - Architecture validator unit tests: PASS (main CI run 52192605445).
 - Mainline raw-byte census: PASS (main commit 6550c36dbe3ab7a349cd05b7706c19bbac3d2d58; run 52192605508).
 - Last commit age for all branches: NOT RUN.

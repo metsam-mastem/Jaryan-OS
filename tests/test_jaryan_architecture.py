@@ -11,6 +11,11 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
         for directory in ("registry", "maps", "schemas", "docs", "docs/REPOSITORY_ARCHITECTURE", "projects"):
             (root / directory).mkdir(parents=True, exist_ok=True)
         (root / "projects" / "sample").mkdir()
+        topology = "areas:\n" + "".join(
+            f'  - {{path: "{name}/", layer: "test", owner: "fixture", responsibility: "fixture", canonical: true}}\n'
+            for name in ("docs", "maps", "projects", "registry", "schemas")
+        )
+        (root / "docs/REPOSITORY_ARCHITECTURE/repository-topology.yml").write_text(topology, encoding="utf-8")
         for schema in (
             "schemas/jaryan-module.schema.json",
             "schemas/jaryan-system-graph.schema.json",
@@ -80,6 +85,16 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
             self.make_fixture(root)
             self.assertEqual(validate_repository(root), [])
 
+
+
+    def test_detects_unmapped_root_directory(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.make_fixture(root)
+            (root / "unmapped").mkdir()
+            (root / "unmapped.txt").write_text("unmapped", encoding="utf-8")
+            errors = validate_repository(root)
+            self.assertTrue(any("unmapped root paths" in error for error in errors))
 
     def test_detects_inventory_count_and_graph_edge_drift(self):
         with tempfile.TemporaryDirectory() as temp_dir:

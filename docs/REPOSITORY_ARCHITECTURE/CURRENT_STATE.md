@@ -1,8 +1,8 @@
 # Current-State Repository Assessment
 **Snapshot:** 2026-12-28  
 **Repository:** metsam-mastem/Jaryan-OS  
-**Main commit:** 599e7316c5dff94a58114e6d1296cc692721410a  
-**Git tree:** 4d1283fbc63e397cc4b2fbc90e1eed9cfe453f8c
+**Main commit:** 6f98ece54bc4ad83cb53a656dc805d62189658fb  
+**Git tree:** 54068dc4516035f0ae65615de571e1e2ef95dd44
 
 ## 1. Repository byte and tree census
 
@@ -23,14 +23,14 @@
 
 **Raw-byte result: PASS** for the exact main commit and tree listed above. The census reads each tracked blob by Git object identity; it is not a semantic duplicate scan, secret scan, license clearance or recursive submodule payload audit.
 
-- Workflow: [52192866686](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52192866686)
-- Artifact: `jaryan-os-byte-census-599e7316c5dff94a58114e6d1296cc692721410a`
-- Artifact size: 654,052 bytes
-- Artifact SHA-256: `9c915f7e5e72068fffbf3436cf46e9fe26165f293d63492026ba96796854031b`
+- Workflow: [52193115732](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52193115732)
+- Artifact: `jaryan-os-byte-census-6f98ece54bc4ad83cb53a656dc805d62189658fb`
+- Artifact size: 654,055 bytes
+- Artifact SHA-256: `ade22547f8d962570d52156ff722dbf6032646f4b57cb2f5737661d5d6cd09fb`
 
 ## 2. Live Git branch snapshot
 
-The post-PR-493 inventory is a point-in-time snapshot captured after PR #493 merged and before the inventory-refresh PR was opened.
+The branch inventory is a point-in-time snapshot captured on main commit 599e7316c5dff94a58114e6d1296cc692721410a after PR #493 merged and before PR #494 was opened. PR #494 subsequently merged to current main commit 6f98ece54bc4ad83cb53a656dc805d62189658fb without changing the observed branch count or the seven-open-PR count.
 
 | Metric | Verified value |
 |---|---:|
@@ -57,7 +57,16 @@ The seven open PRs at capture were #488, #487, #486, #485, #484, #483 and #482. 
 - [Branch topology Mermaid projection](branch-topology-current-2026-12-28.mmd)
 - [Branch governance](BRANCH_GOVERNANCE.md)
 
-## 3. JARYAN identity and system architecture
+## 3. Root path ownership coverage
+
+- Root-level paths in the recursive Git tree: 56 (40 directories + 16 files).
+- Root-level path declarations in repository-topology.yml: 56.
+- Unmapped root paths: 0.
+- Stale declared root paths: 0.
+- Result: **PASS**, all 56 root-level paths have a declared layer, owner and responsibility (manual tree-to-YAML comparison).
+- Automated coverage validation and negative unit test are introduced in PR #495; CI result is pending.
+
+## 4. JARYAN identity and system architecture
 
 The accepted system identity is **JARYAN — Engineering & Production Superfactory**.
 
@@ -78,7 +87,7 @@ Canonical references:
 - [Artifact Lifecycle](../JARYAN_PLATFORM/ARTIFACT_LIFECYCLE.md)
 - [Release Engineering](../JARYAN_PLATFORM/RELEASE_ENGINEERING.md)
 
-## 4. Typed artifact and release contracts
+## 5. Typed artifact and release contracts
 
 The artifact registry distinguishes knowledge, source/provenance, dataset, graph, model, software, harness/workflow, engineering, media, evidence and release outputs.
 
@@ -91,7 +100,7 @@ The artifact registry distinguishes knowledge, source/provenance, dataset, graph
 
 The shared manifest binds artifact identity/type/version, lifecycle, producer, source lineage, storage, integrity digest, rights, assurance evidence and optional release metadata. Domain payload schemas remain owned by their bounded contexts.
 
-## 5. Validation status
+## 6. Validation status
 
 | Validation | Status | Evidence |
 |---|---|---|
@@ -106,7 +115,7 @@ The shared manifest binds artifact identity/type/version, lifecycle, producer, s
 | Recursive audit of two gitlink targets | NOT RUN | External repositories are outside parent tree |
 | Main branch protection / ruleset configuration | BLOCKED | Connected repository interface does not expose ruleset write operation |
 
-## 6. Repository governance findings
+## 7. Repository governance findings
 
 - GitHub reports zero protected refs, including `main`. This is a high-priority administrative governance gap.
 - Branch namespace inconsistency remains: `feat/` and legacy `feature/`; `integration/` and legacy `integrate/`. New work uses `feat/` and `integration/`; existing refs are preserved.
@@ -115,7 +124,7 @@ The shared manifest binds artifact identity/type/version, lifecycle, producer, s
 - No existing source/product directories were bulk-moved or deleted.
 - Branch protection must be configured by a repository administrator; CODEOWNERS alone does not enforce required review without an active ruleset.
 
-## 7. Historical census snapshots
+## 8. Historical census snapshots
 
 These snapshots are separate and must not be combined:
 
@@ -123,10 +132,11 @@ These snapshots are separate and must not be combined:
 |---|---|---:|---:|---|
 | PR #491 post-architecture main | `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a` | 4,048 | 18,754,654 | PASS |
 | PR #492 merge tree | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
-| PR #493 merge tree / current main | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |
+| PR #493 merge tree | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |
+| PR #494 merge tree / current main | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |
 
-PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the third row.
+PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the fourth row. Main was advanced to 6f98ece54bc4ad83cb53a656dc805d62189658fb by PR #494; its tree and census metrics match the recorded 4,053-blob / 18,794,861-byte result.
 
-## 8. Scope and interpretation
+## 9. Scope and interpretation
 
 The byte census covers the parent repository's tracked Git blobs only. Two gitlinks are present; their target repositories and payload bytes require separate recursive audits. No LFS pointer files were detected. Exact duplicate groups are byte-identical by SHA-256; semantic duplicates are outside this check. A successful census does not establish that the repository is free of secrets, license conflicts, vulnerabilities or stale branches.

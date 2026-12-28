@@ -17,6 +17,7 @@ RELEASES = "registry/jaryan-release-profiles.json"
 GRAPH = "maps/jaryan-system-graph.json"
 BRANCH_INVENTORY = "docs/REPOSITORY_ARCHITECTURE/branch-inventory-current-2026-12-28.json"
 BRANCH_GRAPH = "docs/REPOSITORY_ARCHITECTURE/branch-topology-current-2026-12-28.json"
+ROOT_TOPOLOGY = "docs/REPOSITORY_ARCHITECTURE/repository-topology.yml"
 SCHEMAS = (
     "schemas/jaryan-module.schema.json",
     "schemas/jaryan-system-graph.schema.json",
@@ -170,8 +171,33 @@ def validate_branch_snapshot(inventory: Any, graph: Any,
         errors.append(f"{BRANCH_GRAPH}: summary does not match branch inventory")
 
 
+
+def validate_root_topology(root: Path, errors: list[str]) -> None:
+    topology_path = root / ROOT_TOPOLOGY
+    try:
+        topology_text = topology_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        errors.append(f"{ROOT_TOPOLOGY}: cannot read topology: {exc}")
+        return
+    declared = re.findall(r'^\s*-\s*\{path:\s*"([^"]+)"', topology_text, re.MULTILINE)
+    if len(declared) != len(set(declared)):
+        errors.append(f"{ROOT_TOPOLOGY}: duplicate root path declarations")
+    declared_paths = set(declared)
+    actual_paths = {
+        f"{item.name}/" if item.is_dir() else item.name
+        for item in root.iterdir() if item.name != ".git"
+    }
+    missing = sorted(actual_paths - declared_paths)
+    stale = sorted(declared_paths - actual_paths)
+    if missing:
+        errors.append(f"{ROOT_TOPOLOGY}: unmapped root paths: {', '.join(missing)}")
+    if stale:
+        errors.append(f"{ROOT_TOPOLOGY}: declared root paths not present: {', '.join(stale)}")
+
+
 def validate_repository(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
+    validate_root_topology(root, errors)
     for relative in SCHEMAS:
         load_json(root, relative, errors)
 
