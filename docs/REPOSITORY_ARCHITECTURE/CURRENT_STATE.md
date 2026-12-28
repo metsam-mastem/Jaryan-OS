@@ -133,7 +133,8 @@ These snapshots are separate and must not be combined:
 | PR #491 post-architecture main | `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a` | 4,048 | 18,754,654 | PASS |
 | PR #492 merge tree | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
 | PR #493 merge tree | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |
-| PR #494 merge tree | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |\n| PR #495 merge tree / current main | `32c2bc75f30cdc409df45cb8504149fcb90035b5` | 4,053 | 18,798,029 | PASS |
+| PR #494 merge tree | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |
+| PR #495 merge tree / current main | `32c2bc75f30cdc409df45cb8504149fcb90035b5` | 4,053 | 18,798,029 | PASS |
 
 PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the fifth row. Main was advanced to 32c2bc75f30cdc409df45cb8504149fcb90035b5 by PR #495; its tree and census metrics match the recorded 4,053-blob / 18,798,029-byte result.
 
