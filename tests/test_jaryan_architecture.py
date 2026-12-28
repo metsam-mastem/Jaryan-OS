@@ -91,7 +91,8 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             self.make_fixture(root)
-            (root / "unmapped").mkdir()\n            (root / "unmapped.txt").write_text("unmapped", encoding="utf-8")
+            (root / "unmapped").mkdir()
+            (root / "unmapped.txt").write_text("unmapped", encoding="utf-8")
             errors = validate_repository(root)
             self.assertTrue(any("unmapped root paths" in error for error in errors))
 
