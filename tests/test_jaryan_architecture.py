@@ -42,13 +42,14 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
                 "nodes": [{"id": "JRY-MOD-000001"}], "edges": []
             },
             "docs/REPOSITORY_ARCHITECTURE/branch-inventory-current-2026-12-28.json": {
+                "pagination": {"observed_branch_count": 2},
                 "summary": {
                     "observed_branch_count": 2, "branch_count": 1,
                     "unique_head_commit_count": 1, "protected_branch_count": 0,
                     "open_pull_request_count": 0, "exact_duplicate_head_groups": 0
                 },
                 "branches": [{
-                    "name": "sample/sample-branch", "namespace": "sample", "head_sha": "a".repeat(40),
+                    "name": "sample/sample-branch", "namespace": "sample", "head_sha": "a" * 40,
                     "protected": False, "pr_associations": [], "association_scope": "test"
                 }],
                 "prefix_counts": {"sample": 1}, "duplicate_heads": [],
