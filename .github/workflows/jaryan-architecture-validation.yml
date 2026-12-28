@@ -8,7 +8,8 @@ on:
       - "maps/jaryan-system-graph.*"
       - "docs/REPOSITORY_ARCHITECTURE/branch-inventory-current-2026-12-28.*"
       - "docs/REPOSITORY_ARCHITECTURE/branch-topology-current-2026-12-28.*"
-      - "docs/REPOSITORY_ARCHITECTURE/BRANCH_GOVERNANCE.md"\n      - "docs/REPOSITORY_ARCHITECTURE/repository-topology.yml"
+      - "docs/REPOSITORY_ARCHITECTURE/BRANCH_GOVERNANCE.md"
+      - "docs/REPOSITORY_ARCHITECTURE/repository-topology.yml"
       - "tools/validate_jaryan_architecture.py"
       - "tests/test_jaryan_architecture.py"
       - ".github/workflows/jaryan-architecture-validation.yml"
@@ -19,6 +20,7 @@ on:
       - "registry/jaryan-*.json"
       - "schemas/jaryan-*.json"
       - "maps/jaryan-system-graph.*"
+      - "docs/REPOSITORY_ARCHITECTURE/repository-topology.yml"
       - "tools/validate_jaryan_architecture.py"
       - "tests/test_jaryan_architecture.py"
 
