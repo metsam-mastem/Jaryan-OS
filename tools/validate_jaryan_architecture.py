@@ -180,7 +180,7 @@ def validate_repository(root: Path = ROOT) -> list[str]:
         module_id = module.get("module_id", "<unknown>")
         if not MODULE_ID.fullmatch(str(module_id)):
             errors.append(f"{MODULES}: invalid module_id {module_id}")
-        if not re.fullmatch(r"[0-9]+\\.[0-9]+\\.[0-9]+", str(module.get("version", ""))):
+        if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", str(module.get("version", ""))):
             errors.append(f"{MODULES}: {module_id} has invalid semantic version")
         if module.get("status") not in {
             "PROPOSED", "DOCUMENTED", "IMPLEMENTED", "TESTED",
