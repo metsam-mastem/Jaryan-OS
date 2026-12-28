@@ -11,8 +11,8 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
         for directory in ("registry", "maps", "schemas", "docs", "docs/REPOSITORY_ARCHITECTURE", "projects"):
             (root / directory).mkdir(parents=True, exist_ok=True)
         (root / "projects" / "sample").mkdir()
-        topology = "areas:\\n" + "".join(
-            f'  - {{path: "{name}/", layer: "test", owner: "fixture", responsibility: "fixture", canonical: true}}\\n'
+        topology = "areas:\n" + "".join(
+            f'  - {{path: "{name}/", layer: "test", owner: "fixture", responsibility: "fixture", canonical: true}}\n'
             for name in ("docs", "maps", "projects", "registry", "schemas")
         )
         (root / "docs/REPOSITORY_ARCHITECTURE/repository-topology.yml").write_text(topology, encoding="utf-8")
