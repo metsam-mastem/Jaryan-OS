@@ -59,11 +59,11 @@ The seven open PRs at capture were #488, #487, #486, #485, #484, #483 and #482. 
 
 ## 3. Root path ownership coverage
 
-- Root directories in the recursive Git tree: 40.
-- Root directory declarations in repository-topology.yml: 40.
-- Unmapped root directories: 0.
-- Stale declared root directories: 0.
-- Result: **PASS**, all 40 current root directories have a declared layer, owner and responsibility (manual tree-to-YAML comparison).
+- Root-level paths in the recursive Git tree: 56 (40 directories + 16 files).
+- Root-level path declarations in repository-topology.yml: 56.
+- Unmapped root paths: 0.
+- Stale declared root paths: 0.
+- Result: **PASS**, all 56 root-level paths have a declared layer, owner and responsibility (manual tree-to-YAML comparison).
 - Automated coverage validation and negative unit test are introduced in PR #495; CI result is pending.
 
 ## 4. JARYAN identity and system architecture
