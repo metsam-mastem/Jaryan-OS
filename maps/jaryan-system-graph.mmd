@@ -1,18 +1,47 @@
-flowchart TB
-  IN["Input and Intake"] --> SRC["Research / Source Acquisition"]
-  IN --> DATA["Data / Graph Engineering"]
-  SRC --> KNOW["EKTA Knowledge Engineering"]
-  DATA --> KNOW
-  KNOW --> CAP["Capability and Workflow Orchestration"]
-  AG["Agent Runtime"] --> CAP
-  HF["Harness Factory"] --> CAP
-  HF --> AG
-  CAP --> RUN["Runtime and Execution Fabric"]
-  AI["AI Model Platform"] --> RUN
-  DOMAIN["Domain Product Factories"] --> HF
-  DOMAIN --> RUN
-  RUN --> REL["Release Engineering"]
-  QA["Evidence and Assurance"] -.governs and verifies.-> CAP
-  QA -.governs and verifies.-> RUN
-  QA -.verifies.-> REL
-  REL --> OUT["Outputs: Software · Services · Harnesses · Knowledge · Data · Models · Engineering · Media"]
+flowchart LR
+  %% Generated projection of maps/jaryan-system-graph.json
+  N0["Workspace and Experience"]
+  N1["Knowledge and Atlas Engineering"]
+  N2["Research and Source Acquisition"]
+  N3["Capability Registry and Workflow Orchestration"]
+  N4["Agent Profiles and Runtime"]
+  N5["Runtime and Execution Fabric"]
+  N6["AI Model Platform and Foundry"]
+  N7["Intelligent Harness Factory"]
+  N8["Domain and Product Factories"]
+  N9["Data, Dataset and Graph Engineering"]
+  N10["Build, Package and Release Engineering"]
+  N11["Evidence, Quality and Assurance"]
+  N12["Input and Intake"]
+  N13["Processing and Production"]
+  N14["Output and Release"]
+  N15["Control and Assurance"]
+  N16["EKTA Knowledge and Evidence"]
+  N17["Harness Factory"]
+  N18["Domain Product Factories"]
+  N19["Artifact Lifecycle and Manifest Contract"]
+  N12 -->|routes_to| N2
+  N12 -->|routes_to| N9
+  N2 -->|feeds| N1
+  N1 -->|projects_into| N9
+  N3 -->|plans_execution| N5
+  N4 -->|uses| N3
+  N7 -->|composes| N3
+  N7 -->|composes| N4
+  N7 -->|targets| N5
+  N6 -->|adapts| N5
+  N8 -->|uses| N7
+  N8 -->|uses| N5
+  N5 -->|produces_for_release| N10
+  N10 -->|publishes| N14
+  N11 -->|governs| N15
+  N11 -->|verifies| N5
+  N11 -->|verifies| N10
+  N16 -->|implements_knowledge_authority| N1
+  N17 -->|is_realized_by| N7
+  N18 -->|is_realized_by| N8
+  N15 -->|governs| N3
+  N15 -->|governs| N4
+  N9 -->|defines_artifact_lineage| N19
+  N10 -->|enforces_release_binding| N19
+  N11 -->|verifies_artifact_assurance| N19
