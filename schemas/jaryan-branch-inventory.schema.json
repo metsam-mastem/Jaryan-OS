@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JARYAN Git Branch Inventory",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "repository",
+    "default_branch",
+    "captured_at",
+    "pagination",
+    "summary",
+    "prefix_counts",
+    "duplicate_heads",
+    "pr_association_scope",
+    "excluded_branch",
+    "open_prs",
+    "branches"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "snapshot_id": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "default_branch": {
+      "type": "string"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "captured_at_utc": {
+      "type": "string"
+    },
+    "capture_event": {
+      "type": "string"
+    },
+    "pagination": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "observed_branch_count",
+        "branch_count",
+        "unique_head_commit_count",
+        "protected_branch_count",
+        "open_pull_request_count",
+        "exact_duplicate_head_groups"
+      ],
+      "properties": {
+        "observed_branch_count": {
+          "type": "integer"
+        },
+        "branch_count": {
+          "type": "integer"
+        },
+        "unique_head_commit_count": {
+          "type": "integer"
+        },
+        "protected_branch_count": {
+          "type": "integer"
+        },
+        "open_pull_request_count": {
+          "type": "integer"
+        },
+        "exact_duplicate_head_groups": {
+          "type": "integer"
+        }
+      }
+    },
+    "prefix_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "duplicate_heads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "head_sha",
+          "branches"
+        ],
+        "properties": {
+          "head_sha": {
+            "type": "string"
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "pr_association_scope": {
+      "type": "string"
+    },
+    "excluded_branch": {
+      "type": "object",
+      "required": [
+        "name",
+        "reason"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "associated_pull_request": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "open_prs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "title",
+          "head",
+          "base",
+          "draft"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "base": {
+            "type": "string"
+          },
+          "draft": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "namespace",
+          "head_sha",
+          "protected",
+          "pr_associations",
+          "association_scope"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "head_sha": {
+            "type": "string"
+          },
+          "protected": {
+            "type": "boolean"
+          },
+          "pr_associations": {
+            "type": "array"
+          },
+          "association_scope": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
