@@ -91,9 +91,9 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             self.make_fixture(root)
-            (root / "unmapped").mkdir()
+            (root / "unmapped").mkdir()\n            (root / "unmapped.txt").write_text("unmapped", encoding="utf-8")
             errors = validate_repository(root)
-            self.assertTrue(any("unmapped root directories" in error for error in errors))
+            self.assertTrue(any("unmapped root paths" in error for error in errors))
 
     def test_detects_inventory_count_and_graph_edge_drift(self):
         with tempfile.TemporaryDirectory() as temp_dir:
