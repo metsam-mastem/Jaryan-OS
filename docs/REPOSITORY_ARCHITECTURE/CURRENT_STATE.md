@@ -57,7 +57,16 @@ The seven open PRs at capture were #488, #487, #486, #485, #484, #483 and #482. 
 - [Branch topology Mermaid projection](branch-topology-current-2026-12-28.mmd)
 - [Branch governance](BRANCH_GOVERNANCE.md)
 
-## 3. Root path ownership coverage\n\n- Root directories in the recursive Git tree: 40.\n- Root directory declarations in repository-topology.yml: 40.\n- Unmapped root directories: 0.\n- Stale declared root directories: 0.\n- Result: **PASS**, all 40 current root directories have a declared layer, owner and responsibility (manual tree-to-YAML comparison).\n- Automated coverage validation and negative unit test are introduced in PR #495; CI result is pending.\n\n## 4. JARYAN identity and system architecture
+## 3. Root path ownership coverage
+
+- Root directories in the recursive Git tree: 40.
+- Root directory declarations in repository-topology.yml: 40.
+- Unmapped root directories: 0.
+- Stale declared root directories: 0.
+- Result: **PASS**, all 40 current root directories have a declared layer, owner and responsibility (manual tree-to-YAML comparison).
+- Automated coverage validation and negative unit test are introduced in PR #495; CI result is pending.
+
+## 4. JARYAN identity and system architecture
 
 The accepted system identity is **JARYAN — Engineering & Production Superfactory**.
 
@@ -123,7 +132,8 @@ These snapshots are separate and must not be combined:
 |---|---|---:|---:|---|
 | PR #491 post-architecture main | `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a` | 4,048 | 18,754,654 | PASS |
 | PR #492 merge tree | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
-| PR #493 merge tree | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |\n| PR #494 merge tree / current main | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |
+| PR #493 merge tree | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |
+| PR #494 merge tree / current main | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |
 
 PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the fourth row. Main was advanced to 6f98ece54bc4ad83cb53a656dc805d62189658fb by PR #494; its tree and census metrics match the recorded 4,053-blob / 18,794,861-byte result.
 
