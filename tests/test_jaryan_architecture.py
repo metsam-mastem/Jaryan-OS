@@ -48,7 +48,7 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
                     "open_pull_request_count": 0, "exact_duplicate_head_groups": 0
                 },
                 "branches": [{
-                    "name": "sample-branch", "namespace": "sample", "head_sha": "abc",
+                    "name": "sample/sample-branch", "namespace": "sample", "head_sha": "abc",
                     "protected": False, "pr_associations": [], "association_scope": "test"
                 }],
                 "prefix_counts": {"sample": 1}, "duplicate_heads": [],
@@ -62,11 +62,11 @@ class JaryanArchitectureValidationTests(unittest.TestCase):
                     "open_pull_request_count": 0, "exact_duplicate_head_groups": 0
                 },
                 "nodes": [
-                    {"id": "branch:sample-branch", "type": "branch", "label": "sample-branch"},
+                    {"id": "branch:sample/sample-branch", "type": "branch", "label": "sample/sample-branch"},
                     {"id": "ns:sample", "type": "namespace", "label": "sample"},
                     {"id": "branch:snapshot-branch", "type": "snapshot_generator_branch", "label": "snapshot-branch"}
                 ],
-                "edges": [{"source": "branch:sample-branch", "target": "ns:sample", "relation": "classified_by_namespace"}]
+                "edges": [{"source": "branch:sample/sample-branch", "target": "ns:sample", "relation": "classified_by_namespace"}]
             },
         }
         for relative, value in docs.items():
