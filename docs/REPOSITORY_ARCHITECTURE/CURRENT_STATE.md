@@ -1,8 +1,8 @@
 # Current-State Repository Assessment
 **Snapshot:** 2026-12-28  
 **Repository:** metsam-mastem/Jaryan-OS  
-**Main commit:** 6f98ece54bc4ad83cb53a656dc805d62189658fb  
-**Git tree:** 54068dc4516035f0ae65615de571e1e2ef95dd44
+**Main commit:** 32c2bc75f30cdc409df45cb8504149fcb90035b5  
+**Git tree:** 4e9a655a4384b5b97dab277c41838bb0345bd208
 
 ## 1. Repository byte and tree census
 
@@ -11,7 +11,7 @@
 | Recursive tree entries (including directories) | 4,532 |
 | Tracked blobs | 4,053 |
 | Directory/tree entries | 477 |
-| Raw tracked blob bytes | 18,793,996 |
+| Raw tracked blob bytes | 18,798,029 |
 | Successful blob reads | 4,053 / 4,053 |
 | Blob read failures | 0 |
 | Gitlinks | 2 |
@@ -23,24 +23,24 @@
 
 **Raw-byte result: PASS** for the exact main commit and tree listed above. The census reads each tracked blob by Git object identity; it is not a semantic duplicate scan, secret scan, license clearance or recursive submodule payload audit.
 
-- Workflow: [52193115732](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52193115732)
-- Artifact: `jaryan-os-byte-census-6f98ece54bc4ad83cb53a656dc805d62189658fb`
-- Artifact size: 654,055 bytes
-- Artifact SHA-256: `ade22547f8d962570d52156ff722dbf6032646f4b57cb2f5737661d5d6cd09fb`
+- Workflow: [52193647879](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52193647879)
+- Artifact: `jaryan-os-byte-census-32c2bc75f30cdc409df45cb8504149fcb90035b`
+- Artifact size: 654,036 bytes
+- Artifact SHA-256: `022c819847bd9f25986e1877af65f2214581a48e35aa65fc4c62cdc3886bc38a`
 
 ## 2. Live Git branch snapshot
 
-The branch inventory is a point-in-time snapshot captured on main commit 599e7316c5dff94a58114e6d1296cc692721410a after PR #493 merged and before PR #494 was opened. PR #494 subsequently merged to current main commit 6f98ece54bc4ad83cb53a656dc805d62189658fb without changing the observed branch count or the seven-open-PR count.
+The branch inventory is a point-in-time snapshot captured on main commit 32c2bc75f30cdc409df45cb8504149fcb90035b after PR #495 merged and before this final inventory-refresh PR was opened. Seven open PRs were observed at capture.
 
 | Metric | Verified value |
 |---|---:|
-| Observed branch refs | 488 |
-| Exported branch rows | 487 |
-| Unique branch-head SHAs | 486 |
+| Observed branch refs | 490 |
+| Exported branch rows | 489 |
+| Unique branch-head SHAs | 488 |
 | Protected refs reported by GitHub | 0 |
 | Open PRs at capture | 7 |
 | Exact duplicate-head groups | 1 |
-| Snapshot generator branch excluded | audit/postmerge-493-branch-refresh-2026-12-28 |
+| Snapshot generator branch excluded | audit/final-mainline-snapshot-2026-12-28 |
 
 The excluded branch is omitted only to prevent self-referential moving-head data. All other observed refs are represented in the inventory. The one exact duplicate pair is:
 - `feat/ucm-context-runtime-v0.3-final`
@@ -64,7 +64,7 @@ The seven open PRs at capture were #488, #487, #486, #485, #484, #483 and #482. 
 - Unmapped root paths: 0.
 - Stale declared root paths: 0.
 - Result: **PASS**, all 56 root-level paths have a declared layer, owner and responsibility (manual tree-to-YAML comparison).
-- Automated coverage validation and negative unit test are introduced in PR #495; CI result is pending.
+- Automated coverage validation and negative unit test: PASS — architecture CI run 52193648050 (5 tests).
 
 ## 4. JARYAN identity and system architecture
 
@@ -133,9 +133,9 @@ These snapshots are separate and must not be combined:
 | PR #491 post-architecture main | `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a` | 4,048 | 18,754,654 | PASS |
 | PR #492 merge tree | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
 | PR #493 merge tree | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |
-| PR #494 merge tree / current main | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |
+| PR #494 merge tree | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |\n| PR #495 merge tree / current main | `32c2bc75f30cdc409df45cb8504149fcb90035b5` | 4,053 | 18,798,029 | PASS |
 
-PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the fourth row. Main was advanced to 6f98ece54bc4ad83cb53a656dc805d62189658fb by PR #494; its tree and census metrics match the recorded 4,053-blob / 18,794,861-byte result.
+PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the fifth row. Main was advanced to 32c2bc75f30cdc409df45cb8504149fcb90035b5 by PR #495; its tree and census metrics match the recorded 4,053-blob / 18,798,029-byte result.
 
 ## 9. Scope and interpretation
 
