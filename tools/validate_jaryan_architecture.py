@@ -73,6 +73,14 @@ def validate_branch_snapshot(inventory: Any, graph: Any,
         errors.append(f"{BRANCH_INVENTORY}: unique_head_commit_count does not match rows")
     if len(open_prs) != summary.get("open_pull_request_count"):
         errors.append(f"{BRANCH_INVENTORY}: open_pull_request_count does not match open_prs")
+    if summary.get("observed_branch_count") != inventory.get("pagination", {}).get("observed_branch_count"):
+        errors.append(f"{BRANCH_INVENTORY}: observed_branch_count does not match pagination")
+    if summary.get("branch_count") != len(branches):
+        errors.append(f"{BRANCH_INVENTORY}: branch_count is inconsistent")
+    if summary.get("protected_branch_count") != sum(bool(item.get("protected")) for item in branches):
+        errors.append(f"{BRANCH_INVENTORY}: protected_branch_count does not match branch rows")
+    if summary.get("exact_duplicate_head_groups") != len(inventory.get("duplicate_heads", [])):
+        errors.append(f"{BRANCH_INVENTORY}: exact_duplicate_head_groups does not match duplicate_heads")
     excluded_name = excluded.get("name")
     if not excluded_name or excluded_name in names:
         errors.append(f"{BRANCH_INVENTORY}: excluded snapshot branch missing or included in rows")
@@ -85,6 +93,10 @@ def validate_branch_snapshot(inventory: Any, graph: Any,
         expected_namespace = name.split("/", 1)[0] if "/" in name else "(root)"
         if namespace != expected_namespace:
             errors.append(f"{BRANCH_INVENTORY}: incorrect namespace for {name}")
+        if not re.fullmatch(r"[0-9a-f]{40}", str(item.get("head_sha", ""))):
+            errors.append(f"{BRANCH_INVENTORY}: invalid commit SHA for {name}")
+        if not isinstance(item.get("protected"), bool):
+            errors.append(f"{BRANCH_INVENTORY}: protected must be boolean for {name}")
         calculated_prefixes[namespace] = calculated_prefixes.get(namespace, 0) + 1
         head_groups.setdefault(item.get("head_sha", ""), []).append(name)
     if calculated_prefixes != inventory.get("prefix_counts", {}):
@@ -122,6 +134,32 @@ def validate_branch_snapshot(inventory: Any, graph: Any,
     }
     if expected_pr_nodes != actual_pr_nodes:
         errors.append(f"{BRANCH_GRAPH}: pull request nodes do not match inventory")
+    expected_namespace_nodes = {f"ns:{name}" for name in calculated_prefixes}
+    actual_namespace_nodes = {
+        node.get("id") for node in nodes if node.get("type") == "namespace"
+    }
+    if expected_namespace_nodes != actual_namespace_nodes:
+        errors.append(f"{BRANCH_GRAPH}: namespace nodes do not match inventory")
+    expected_branch_edges = {
+        (f"branch:{item.get('name')}", f"ns:{item.get('namespace')}", "classified_by_namespace")
+        for item in branches
+    }
+    actual_branch_edges = {
+        (edge.get("source"), edge.get("target"), edge.get("relation"))
+        for edge in edges if edge.get("relation") == "classified_by_namespace"
+    }
+    if expected_branch_edges != actual_branch_edges:
+        errors.append(f"{BRANCH_GRAPH}: branch-to-namespace edges do not match inventory")
+    expected_pr_edges = {
+        (f"branch:{item.get('head')}", f"pr:{item.get('number')}", "tracked_by_open_pull_request")
+        for item in open_prs
+    }
+    actual_pr_edges = {
+        (edge.get("source"), edge.get("target"), edge.get("relation"))
+        for edge in edges if edge.get("relation") == "tracked_by_open_pull_request"
+    }
+    if expected_pr_edges != actual_pr_edges:
+        errors.append(f"{BRANCH_GRAPH}: branch-to-PR edges do not match inventory")
     for edge in edges:
         if edge.get("source") not in node_ids:
             errors.append(f"{BRANCH_GRAPH}: unresolved edge source {edge.get('source')}")
