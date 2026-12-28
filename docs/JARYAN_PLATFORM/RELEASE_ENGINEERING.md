@@ -1,7 +1,9 @@
 # Release Engineering and Distribution Model
 **Document ID:** JRY-REL-0001 · **Version:** 1.0.0
 
-## 1. Release unit\n\nEvery release payload is bound to the shared [Artifact Manifest Schema](../../schemas/jaryan-artifact-manifest.schema.json). Release class requirements are defined by [Release Profiles](../../registry/jaryan-release-profiles.json), and lifecycle/promotion semantics by [Artifact Lifecycle](ARTIFACT_LIFECYCLE.md).
+## 1. Release unit
+
+Every release payload is bound to the shared [Artifact Manifest Schema](../../schemas/jaryan-artifact-manifest.schema.json). Release class requirements are defined by [Release Profiles](../../registry/jaryan-release-profiles.json), and lifecycle/promotion semantics by [Artifact Lifecycle](ARTIFACT_LIFECYCLE.md).
 
 A release is an immutable, versioned set of artifacts for a declared product/module, target platform, execution layer and distribution channel. A Git tag alone is not a complete release record.
 
