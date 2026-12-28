@@ -190,9 +190,9 @@ def validate_root_topology(root: Path, errors: list[str]) -> None:
     missing = sorted(actual_paths - declared_paths)
     stale = sorted(declared_paths - actual_paths)
     if missing:
-        errors.append(f"{ROOT_TOPOLOGY}: unmapped root directories: {', '.join(missing)}")
+        errors.append(f"{ROOT_TOPOLOGY}: unmapped root paths: {', '.join(missing)}")
     if stale:
-        errors.append(f"{ROOT_TOPOLOGY}: declared root directories not present: {', '.join(stale)}")
+        errors.append(f"{ROOT_TOPOLOGY}: declared root paths not present: {', '.join(stale)}")
 
 
 def validate_repository(root: Path = ROOT) -> list[str]:
