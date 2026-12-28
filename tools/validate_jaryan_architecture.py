@@ -26,6 +26,7 @@ SCHEMAS = (
     "schemas/jaryan-release-profiles.schema.json",
     "schemas/jaryan-branch-inventory.schema.json",
     "schemas/jaryan-branch-graph.schema.json",
+    "schemas/jaryan-artifact-manifest.schema.json",
 )
 MODULE_ID = re.compile(r"^JRY-MOD-[0-9]{6}$")
 PRODUCT_ID = re.compile(r"^JRY-PRD-[0-9]{4}$")
