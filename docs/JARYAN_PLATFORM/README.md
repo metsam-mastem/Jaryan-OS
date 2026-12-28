@@ -24,7 +24,7 @@ JARYAN is the ecosystem and product identity. Jaryan OS is the operating environ
 | Release engineering | Release types, targets, evidence and channels | [Release Model](RELEASE_ENGINEERING.md) |
 | Repository evolution | Safe structural migration and clean code | [Migration Plan](REPOSITORY_MIGRATION_PLAN.md) |
 | Delivery sequencing | Phases and acceptance gates | [Roadmap](ROADMAP.md) |
-| Machine-readable model | Module and artifact registries | [Module Registry](../../registry/jaryan-modules.json), [Product Registry](../../registry/jaryan-products.json), [Artifact Taxonomy](../../registry/jaryan-artifact-types.json), [Release Profiles](../../registry/jaryan-release-profiles.json), [Graph](../../maps/jaryan-system-graph.json), [Validator](../../tools/validate_jaryan_architecture.py) |
+| Artifact lifecycle | Typed manifest, lineage, promotion and immutable output rules | [Artifact Lifecycle](ARTIFACT_LIFECYCLE.md), [Manifest Schema](../../schemas/jaryan-artifact-manifest.schema.json) |\n| Machine-readable model | Module and artifact registries | [Module Registry](../../registry/jaryan-modules.json), [Product Registry](../../registry/jaryan-products.json), [Artifact Taxonomy](../../registry/jaryan-artifact-types.json), [Release Profiles](../../registry/jaryan-release-profiles.json), [Graph](../../maps/jaryan-system-graph.json), [Validator](../../tools/validate_jaryan_architecture.py) |
 
 ## End-to-end flow
 
