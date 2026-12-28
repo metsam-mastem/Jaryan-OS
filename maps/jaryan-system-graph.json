@@ -123,6 +123,13 @@
       "id": "JRY-FACTORY-DOMAIN",
       "type": "factory_federation",
       "label": "Domain Product Factories"
+    },
+    {
+      "id": "JRY-CONTRACT-ARTIFACT-MANIFEST",
+      "type": "architecture_contract",
+      "label": "Artifact Lifecycle and Manifest Contract",
+      "path": "schemas/jaryan-artifact-manifest.schema.json",
+      "documentation": "docs/JARYAN_PLATFORM/ARTIFACT_LIFECYCLE.md"
     }
   ],
   "edges": [
@@ -256,6 +263,24 @@
       "source": "JRY-PLANE-CONTROL",
       "target": "JRY-MOD-000005",
       "predicate": "governs",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000010",
+      "target": "JRY-CONTRACT-ARTIFACT-MANIFEST",
+      "predicate": "defines_artifact_lineage",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000011",
+      "target": "JRY-CONTRACT-ARTIFACT-MANIFEST",
+      "predicate": "enforces_release_binding",
+      "relation_schema": "jaryan-system-graph/1.0.0"
+    },
+    {
+      "source": "JRY-MOD-000012",
+      "target": "JRY-CONTRACT-ARTIFACT-MANIFEST",
+      "predicate": "verifies_artifact_assurance",
       "relation_schema": "jaryan-system-graph/1.0.0"
     }
   ]
