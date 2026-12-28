@@ -1,5 +1,5 @@
 name,namespace,head_sha,protected,pr_numbers,pr_states,association_scope
-"main","(root)","e8b6209be5549bfeb2b8219bf00ddf73222f5e9a","false","","","all_open_prs_plus_latest_100_all_state_prs"
+"main","(root)","6550c36dbe3ab7a349cd05b7706c19bbac3d2d58","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "architecture/darbast-context-meta-context-v0.1","architecture","3b601afa38a07a2f41371ce83a14b3926a2fab0f","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "architecture/identity-homepage-rebuild","architecture","e376a716b3808a261b713e9a1ed83704b93e37bf","false","474","closed","all_open_prs_plus_latest_100_all_state_prs"
 "architecture/repository-structure-governance-2026-12-28","architecture","acb4f7b81c97a8940884b88e0e79067c9b958548","false","490","closed","all_open_prs_plus_latest_100_all_state_prs"
@@ -79,6 +79,7 @@ name,namespace,head_sha,protected,pr_numbers,pr_states,association_scope
 "docs/parseh-culture-philosophy-domain-0.1.0","docs","3abb8b77744f6b4a461ffce8439ba7cd16ae6595","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "docs/plugin-ecosystem-android-adaptive-2026-12-23","docs","0d5fb0d3c01098ef3bcb7b966ed43d78411003c3","false","473","closed","all_open_prs_plus_latest_100_all_state_prs"
 "docs/post-audit-live-state-2026-12-09","docs","70c6fd7e1016c4452a206b2dc12e86c4f8569f22","false","","","all_open_prs_plus_latest_100_all_state_prs"
+"docs/postmerge-jaryan-state-2026-12-28","docs","02cbd759c38d09569a57b6509cdb8721f1cef871","false","492","closed","all_open_prs_plus_latest_100_all_state_prs"
 "docs/prometheus-postmerge-ledger-2026-12-15","docs","24a8a1e2296039993968899c6fc9657631fee7ea","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "docs/refresh-continuity-after-ai-atlas-2026-12-16","docs","ea9a7b344172159a48a45fd96bd62a17aae692a6","false","","","all_open_prs_plus_latest_100_all_state_prs"
 "docs/refresh-continuity-after-ai-foundry-2026-12-16","docs","827d933bf2e4836cd6eefb6293a8160a9ee64e96","false","","","all_open_prs_plus_latest_100_all_state_prs"
