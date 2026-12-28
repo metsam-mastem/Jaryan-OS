@@ -14,7 +14,7 @@ JARYAN is the ecosystem and product identity. Jaryan OS is its operating environ
 
 ## 2. Purpose
 
-Convert fragmented ideas, problems, sources, data and engineering resources into validated, reusable and distributable outputs while preserving traceability, user control, cost awareness and the ability to operate locally.
+Convert fragmented ideas, problems, sources, data and engineering resources into validated, reusable and distributable outputs while preserving traceability, user control, cost awareness and the ability to operate locally.\n\n**Compounding-growth model:** each verified output should be eligible for controlled reuse as a module, template, dataset, graph node, test, harness or production recipe. Reuse reduces the cost of subsequent work and compounds the ecosystem's capability base. This is an engineering leverage objective, not a claim of a mathematically guaranteed logarithmic or exponential growth rate.
 
 The system shall support:
 - fast, modular construction and iterative improvement;
