@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "graph_id": "jaryan.git-branch-topology",
-  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v3",
-  "captured_at_utc": "2026-12-28T00:08:00Z",
+  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v4",
+  "captured_at_utc": "2026-12-28T00:10:30Z",
   "summary": {
-    "observed_branch_count": 487,
-    "branch_count": 486,
-    "unique_head_commit_count": 485,
+    "observed_branch_count": 488,
+    "branch_count": 487,
+    "unique_head_commit_count": 486,
     "protected_branch_count": 0,
     "open_pull_request_count": 7,
     "exact_duplicate_head_groups": 1
@@ -46,7 +46,7 @@
       "id": "ns:audit",
       "type": "namespace",
       "label": "audit",
-      "count": 19
+      "count": 20
     },
     {
       "id": "ns:build",
@@ -214,7 +214,7 @@
       "id": "branch:main",
       "type": "branch",
       "label": "main",
-      "head_sha": "6550c36dbe3ab7a349cd05b7706c19bbac3d2d58",
+      "head_sha": "599e7316c5dff94a58114e6d1296cc692721410a",
       "protected": false,
       "pr_associations": []
     },
@@ -385,6 +385,16 @@
       "head_sha": "8802203ade6fe93738ea7814bfbdd3ab3587b3e8",
       "protected": false,
       "pr_associations": []
+    },
+    {
+      "id": "branch:audit/postmerge-492-branch-refresh-2026-12-28",
+      "type": "branch",
+      "label": "audit/postmerge-492-branch-refresh-2026-12-28",
+      "head_sha": "3642735bf3969415d94c2125feb69bc04e82883f",
+      "protected": false,
+      "pr_associations": [
+        493
+      ]
     },
     {
       "id": "branch:audit/reconcile-collaboration-pr9-artifacts",
@@ -3562,9 +3572,7 @@
       "label": "fix/repository-platform-pages-gate",
       "head_sha": "e3a198c8da8ed287c2608a1df9b266e998f73c2a",
       "protected": false,
-      "pr_associations": [
-        392
-      ]
+      "pr_associations": []
     },
     {
       "id": "branch:fix/runtime-search-test-result-window",
@@ -4273,9 +4281,9 @@
       "pr_associations": []
     },
     {
-      "id": "branch:audit/postmerge-492-branch-refresh-2026-12-28",
+      "id": "branch:audit/postmerge-493-branch-refresh-2026-12-28",
       "type": "snapshot_generator_branch",
-      "label": "audit/postmerge-492-branch-refresh-2026-12-28",
+      "label": "audit/postmerge-493-branch-refresh-2026-12-28",
       "excluded_from_inventory": true
     },
     {
@@ -4445,6 +4453,11 @@
     },
     {
       "source": "branch:audit/live-state-reconciliation-v4-2026-12-09",
+      "target": "ns:audit",
+      "relation": "classified_by_namespace"
+    },
+    {
+      "source": "branch:audit/postmerge-492-branch-refresh-2026-12-28",
       "target": "ns:audit",
       "relation": "classified_by_namespace"
     },
