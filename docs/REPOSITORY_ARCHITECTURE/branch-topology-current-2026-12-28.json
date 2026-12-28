@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "graph_id": "jaryan.git-branch-topology",
-  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v5",
-  "captured_at_utc": "2026-12-28T00:17:30Z",
+  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v6",
+  "captured_at_utc": "2026-12-28T00:20:30Z",
   "summary": {
-    "observed_branch_count": 490,
-    "branch_count": 489,
-    "unique_head_commit_count": 488,
+    "observed_branch_count": 492,
+    "branch_count": 491,
+    "unique_head_commit_count": 490,
     "protected_branch_count": 0,
     "open_pull_request_count": 7,
     "exact_duplicate_head_groups": 1
@@ -46,7 +46,7 @@
       "id": "ns:audit",
       "type": "namespace",
       "label": "audit",
-      "count": 21
+      "count": 23
     },
     {
       "id": "ns:build",
@@ -214,7 +214,7 @@
       "id": "branch:main",
       "type": "branch",
       "label": "main",
-      "head_sha": "32c2bc75f30cdc409df45cb8504149fcb90035b5",
+      "head_sha": "f2a1388c13838299dee88e11f3e2626d993a23d0",
       "protected": false,
       "pr_associations": []
     },
@@ -355,6 +355,16 @@
       "pr_associations": []
     },
     {
+      "id": "branch:audit/final-mainline-snapshot-2026-12-28",
+      "type": "branch",
+      "label": "audit/final-mainline-snapshot-2026-12-28",
+      "head_sha": "02e2dc7982fcf7f68fe61173e87b731f2571ef2e",
+      "protected": false,
+      "pr_associations": [
+        496
+      ]
+    },
+    {
       "id": "branch:audit/jaryan-os-byte-inventory-2026-12-28",
       "type": "branch",
       "label": "audit/jaryan-os-byte-inventory-2026-12-28",
@@ -429,6 +439,14 @@
       "type": "branch",
       "label": "audit/reconcile-github-docs-mainline-state",
       "head_sha": "34122d9946c3851968cdcfad65bb21122f90daee",
+      "protected": false,
+      "pr_associations": []
+    },
+    {
+      "id": "branch:audit/refresh-byte-level-report-and-inventory",
+      "type": "branch",
+      "label": "audit/refresh-byte-level-report-and-inventory",
+      "head_sha": "172c5fae285c594fccc44800e7ab2113a5db4898",
       "protected": false,
       "pr_associations": []
     },
@@ -2690,9 +2708,7 @@
       "label": "feat/resource-registry-release-mainline",
       "head_sha": "c64b2cd65facef8639782683ce3d591805c3ac70",
       "protected": false,
-      "pr_associations": [
-        395
-      ]
+      "pr_associations": []
     },
     {
       "id": "branch:feat/resource-storage-release-pipeline-2026-12-21",
@@ -4297,9 +4313,9 @@
       "pr_associations": []
     },
     {
-      "id": "branch:audit/final-mainline-snapshot-2026-12-28",
+      "id": "branch:audit/final-byte-report-and-branch-refresh",
       "type": "snapshot_generator_branch",
-      "label": "audit/final-mainline-snapshot-2026-12-28",
+      "label": "audit/final-byte-report-and-branch-refresh",
       "excluded_from_inventory": true
     },
     {
@@ -4453,6 +4469,11 @@
       "relation": "classified_by_namespace"
     },
     {
+      "source": "branch:audit/final-mainline-snapshot-2026-12-28",
+      "target": "ns:audit",
+      "relation": "classified_by_namespace"
+    },
+    {
       "source": "branch:audit/jaryan-os-byte-inventory-2026-12-28",
       "target": "ns:audit",
       "relation": "classified_by_namespace"
@@ -4494,6 +4515,11 @@
     },
     {
       "source": "branch:audit/reconcile-github-docs-mainline-state",
+      "target": "ns:audit",
+      "relation": "classified_by_namespace"
+    },
+    {
+      "source": "branch:audit/refresh-byte-level-report-and-inventory",
       "target": "ns:audit",
       "relation": "classified_by_namespace"
     },
