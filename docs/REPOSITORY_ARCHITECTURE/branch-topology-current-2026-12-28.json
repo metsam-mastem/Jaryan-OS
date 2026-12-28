@@ -1,11 +1,12 @@
 {
   "schema_version": "1.0.0",
   "graph_id": "jaryan.git-branch-topology",
-  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge",
+  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v2",
+  "captured_at_utc": "2026-12-28T00:00:53Z",
   "summary": {
-    "observed_branch_count": 485,
-    "branch_count": 484,
-    "unique_head_commit_count": 483,
+    "observed_branch_count": 486,
+    "branch_count": 485,
+    "unique_head_commit_count": 484,
     "protected_branch_count": 0,
     "open_pull_request_count": 8,
     "exact_duplicate_head_groups": 1
@@ -99,7 +100,7 @@
       "id": "ns:fix",
       "type": "namespace",
       "label": "fix",
-      "count": 22
+      "count": 23
     },
     {
       "id": "ns:integrate",
@@ -213,7 +214,7 @@
       "id": "branch:main",
       "type": "branch",
       "label": "main",
-      "head_sha": "ab9673f1a2f392c6e3cb411771e9f7902ef7e226",
+      "head_sha": "e8b6209be5549bfeb2b8219bf00ddf73222f5e9a",
       "protected": false,
       "pr_associations": []
     },
@@ -991,9 +992,7 @@
       "label": "feat/aeds-atlas-mainline",
       "head_sha": "66795b88d1aa9206490e00a1c7dafc7687164849",
       "protected": false,
-      "pr_associations": [
-        391
-      ]
+      "pr_associations": []
     },
     {
       "id": "branch:feat/aeds-runtime-mvp-20261223",
@@ -3494,6 +3493,16 @@
       "pr_associations": []
     },
     {
+      "id": "branch:fix/refresh-branch-inventory-post-architecture",
+      "type": "branch",
+      "label": "fix/refresh-branch-inventory-post-architecture",
+      "head_sha": "aa94cbc316968eed36f55d4181f03b09a1124ff4",
+      "protected": false,
+      "pr_associations": [
+        491
+      ]
+    },
+    {
       "id": "branch:fix/release-publication-governance-2026-12-26",
       "type": "branch",
       "label": "fix/release-publication-governance-2026-12-26",
@@ -3535,9 +3544,7 @@
       "label": "fix/repository-platform-pages-enablement",
       "head_sha": "fadb8e45d7b663e63235c19641c79e39baaad6e9",
       "protected": false,
-      "pr_associations": [
-        390
-      ]
+      "pr_associations": []
     },
     {
       "id": "branch:fix/repository-platform-pages-gate",
@@ -4256,19 +4263,18 @@
       "pr_associations": []
     },
     {
-      "id": "branch:fix/refresh-branch-inventory-post-architecture",
+      "id": "branch:docs/postmerge-jaryan-state-2026-12-28",
       "type": "snapshot_generator_branch",
-      "label": "fix/refresh-branch-inventory-post-architecture",
-      "excluded_from_inventory": true,
-      "exclusion_reason": "The branch containing this inventory is excluded to avoid self-referential moving-head data."
+      "label": "docs/postmerge-jaryan-state-2026-12-28",
+      "excluded_from_inventory": true
     },
     {
-      "id": "pr:491",
+      "id": "pr:492",
       "type": "pull_request",
-      "label": "#491 audit: refresh Git branch topology and post-architecture byte census",
+      "label": "#492 docs: reconcile JARYAN product boundaries and final audit evidence",
       "state": "open",
       "draft": true,
-      "head": "fix/refresh-branch-inventory-post-architecture",
+      "head": "docs/postmerge-jaryan-state-2026-12-28",
       "base": "main"
     },
     {
@@ -6292,6 +6298,11 @@
       "relation": "classified_by_namespace"
     },
     {
+      "source": "branch:fix/refresh-branch-inventory-post-architecture",
+      "target": "ns:fix",
+      "relation": "classified_by_namespace"
+    },
+    {
       "source": "branch:fix/release-publication-governance-2026-12-26",
       "target": "ns:fix",
       "relation": "classified_by_namespace"
@@ -6757,8 +6768,8 @@
       "relation": "classified_by_namespace"
     },
     {
-      "source": "branch:fix/refresh-branch-inventory-post-architecture",
-      "target": "pr:491",
+      "source": "branch:docs/postmerge-jaryan-state-2026-12-28",
+      "target": "pr:492",
       "relation": "tracked_by_open_pull_request"
     },
     {

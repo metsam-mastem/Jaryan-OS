@@ -33,32 +33,32 @@ areas:
   - {path: "decision-lab/", layer: "decision-governance", owner: "engineering-decisions", responsibility: "ADRs, RFCs, alternatives, trade-offs and approval records.", canonical: true}
   - {path: "docs/", layer: "documentation", owner: "documentation-governance", responsibility: "Architecture, user, developer, research, operational and audit documentation.", canonical: true}
   - {path: "enablement/", layer: "developer-enablement", owner: "engineering-enablement", responsibility: "Onboarding, toolchain and developer capability material.", canonical: true}
-  - {path: "encyclopedia/", layer: "canonical-knowledge", owner: "knowledge-records", responsibility: "Canonical concept records and specialist knowledge content.", canonical: true}
+  - {path: "encyclopedia/", layer: "canonical-knowledge", owner: "ekta-knowledge-authority", responsibility: "EKTA-owned canonical concept records and specialist knowledge content; JARYAN consumes stable IDs and evidence through contracts.", canonical: true}
   - {path: "examples/", layer: "reference-implementation", owner: "engineering-examples", responsibility: "Minimal, safe, reproducible examples and fixtures.", canonical: true}
   - {path: "execution-lab/", layer: "execution-method", owner: "engineering-procedures", responsibility: "Repeatable procedures, experiments, checklists and verification playbooks.", canonical: true}
   - {path: "governance/", layer: "policy", owner: "repository-governance", responsibility: "Operational policy and governance artifacts; cross-link docs/GOVERNANCE.", canonical: "conditional"}
   - {path: "integrations/", layer: "integration", owner: "external-adapters", responsibility: "External repositories, services and compatibility adapters.", canonical: true}
   - {path: "manifests/", layer: "machine-contract", owner: "artifact-and-module-manifests", responsibility: "Versioned declarations for modules, resources, builds and releases.", canonical: true}
-  - {path: "maps/", layer: "navigation-projection", owner: "knowledge-navigation", responsibility: "Human-readable and generated maps derived from canonical registries and graph data.", canonical: false}
+  - {path: "maps/", layer: "navigation-projection", owner: "derived-graph-projections", responsibility: "Human-readable and generated maps derived from canonical registries and graph data; JARYAN system graphs project the JARYAN module/product registries.", canonical: false}
   - {path: "orchestration/", layer: "workflow-control", owner: "workflow-orchestration", responsibility: "Cross-module workflow definitions and coordination policy.", canonical: true}
   - {path: "plugins/", layer: "extension", owner: "plugin-contracts", responsibility: "Plugin interfaces, manifests and plugin-specific implementations.", canonical: true}
   - {path: "projects/", layer: "product-domain", owner: "product-modules", responsibility: "Applied products and bounded engineering projects.", canonical: true}
   - {path: "references/", layer: "source-reference", owner: "reference-library", responsibility: "Curated standards, official documentation and primary-source indexes.", canonical: true}
-  - {path: "registry/", layer: "canonical-registry", owner: "identity-and-membership-registries", responsibility: "Canonical machine-readable registries and stable entity membership.", canonical: true}
+  - {path: "registry/", layer: "canonical-registry", owner: "jaryan-and-ekta-registry-families", responsibility: "Separate canonical registry families: registry/atlases.json and EKTA-owned registries remain EKTA authority; registry/jaryan-*.json owns JARYAN modules, products, artifact types and release profiles. No cross-family identity duplication.", canonical: true}
   - {path: "research/", layer: "research-evidence", owner: "research-intake", responsibility: "Literature discovery, source assessment and research evidence.", canonical: true}
   - {path: "resources/", layer: "resource-acquisition", owner: "resource-lifecycle", responsibility: "Acquired resource metadata, packages and lifecycle manifests.", canonical: "conditional"}
-  - {path: "runtime/", layer: "runtime", owner: "ekta-runtime", responsibility: "Runtime services, repository facade, search, APIs and workbench.", canonical: true}
+  - {path: "runtime/", layer: "runtime", owner: "jaryan-runtime-fabric", responsibility: "Shared JARYAN user-space runtime, local APIs, execution adapters and repository-facing services; legacy ekta_runtime package paths remain preserved until a separately verified migration.", canonical: true}
   - {path: "rust/", layer: "native-runtime", owner: "native-components", responsibility: "Rust-native components; ownership with runtime module must be explicit.", canonical: true}
   - {path: "schemas/", layer: "contract", owner: "cross-module-schemas", responsibility: "Canonical machine-readable schemas where no subsystem-local schema owns the family.", canonical: true}
   - {path: "scripts/", layer: "developer-tooling", owner: "maintenance-automation", responsibility: "Local launch, maintenance and deterministic automation scripts.", canonical: true}
   - {path: "sources/", layer: "source-provenance", owner: "source-ledger", responsibility: "Source records, origin metadata, version and provenance.", canonical: true}
   - {path: "SOURCE/", layer: "source-acquisition", owner: "source-acquisition-registry", responsibility: "Acquisition catalogs and source acquisition workflow; reconcile with sources/ before expanding.", canonical: "conditional"}
-  - {path: "taxonomy/", layer: "classification", owner: "canonical-taxonomy", responsibility: "Controlled vocabularies and orthogonal classification axes.", canonical: true}
+  - {path: "taxonomy/", layer: "classification", owner: "ekta-canonical-taxonomy", responsibility: "EKTA-owned controlled vocabularies and orthogonal classification axes; JARYAN references and crosswalks them rather than forking canonical values.", canonical: true}
   - {path: "templates/", layer: "authoring-contract", owner: "record-templates", responsibility: "Reusable templates for canonical records and engineering work items.", canonical: true}
   - {path: "tests/", layer: "verification", owner: "test-engineering", responsibility: "Unit, contract and integration tests.", canonical: true}
   - {path: "tools/", layer: "developer-tooling", owner: "engineering-tools", responsibility: "Validators, graph builders, importers, auditors and generators.", canonical: true}
   - {path: "upds/", layer: "distribution-and-continuity", owner: "update-and-delivery-system", responsibility: "Update, packaging and continuity artifacts; local module contract required.", canonical: true}
-  - {path: "workflows/", layer: "knowledge-workflow", owner: "knowledge-lifecycle", responsibility: "Knowledge intake, review, publication and maintenance workflows.", canonical: true}
+  - {path: "workflows/", layer: "knowledge-workflow", owner: "workflow-catalog", responsibility: "Knowledge and product lifecycle workflows; execution control and runtime orchestration are owned by orchestration/ and runtime/.", canonical: true}
 
 root_files:
   - {path: "README.md", layer: "product-entrypoint", owner: "jaryan-product-identity", responsibility: "Canonical ecosystem identity, navigation and contribution entry point.", canonical: true}

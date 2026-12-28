@@ -146,5 +146,7 @@
         "rpm"
       ]
     }
-  ]
+  ],
+  "manifest_schema": "schemas/jaryan-artifact-manifest.schema.json",
+  "lifecycle_contract": "docs/JARYAN_PLATFORM/ARTIFACT_LIFECYCLE.md"
 }

@@ -54,3 +54,8 @@ Each entity may have independent facets: domain, subdomain, system layer, lifecy
 - Paths: lowercase kebab-case for new generic paths; preserve language/tool-required casing.
 - Versions: SemVer for independently versioned contracts/modules; date-stamped snapshots for inventories.
 - Branches: one approved namespace vocabulary; no new `feature/` aliases where `feat/` is canonical.
+
+
+## 4. Canonical artifact envelope
+
+Every durable artifact uses the shared [JARYAN Artifact Manifest Schema](../../schemas/jaryan-artifact-manifest.schema.json) and lifecycle rules in [Artifact Lifecycle](ARTIFACT_LIFECYCLE.md). Artifact-family registries and payload-specific schemas remain authoritative for their own fields.

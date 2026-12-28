@@ -1,4 +1,4 @@
-# Universal Workbench Integration Architecture (UWIA)
+> **JARYAN integration boundary:** Universal Workbench is the cross-domain experience and composition surface in the JARYAN architecture. Its EKTA-originated knowledge and workspace contracts remain preserved; JARYAN integrates the workbench through explicit module and capability interfaces. See [JARYAN System Charter](../JARYAN_PLATFORM/SYSTEM_CHARTER.md), [System Architecture](../JARYAN_PLATFORM/SYSTEM_ARCHITECTURE.md) and [Identity ADR](../REPOSITORY_ARCHITECTURE/ADR-JOS-IDENTITY-0001.md).\n\n# Universal Workbench Integration Architecture (UWIA)
 
 **Document ID:** EKTA-UWIA-0001  
 **Version:** 0.1.0  
