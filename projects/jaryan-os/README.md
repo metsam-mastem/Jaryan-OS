@@ -1,9 +1,12 @@
 # JARYAN OS — Computational Universe
 **Project ID:** JOS | **Version:** 0.1.0-foundation | **Status:** PROPOSED
-**Host repository:** metsam-mastem/EKTA
-**Boundary:** Independent product workspace; EKTA remains the engineering knowledge atlas.
+**Host repository:** metsam-mastem/Jaryan-OS
+**Ecosystem:** JARYAN — Engineering & Production Superfactory
+**Boundary:** Jaryan OS is the operating environment and capability/runtime fabric within JARYAN. EKTA remains the canonical engineering knowledge and evidence subsystem; it is integrated through stable IDs and versioned contracts.
 
 ## Product thesis
+
+System-level identity and ecosystem architecture: [JARYAN System Charter](../../docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md) · [JARYAN System Architecture](../../docs/JARYAN_PLATFORM/SYSTEM_ARCHITECTURE.md). This project document defines the operating-environment product boundary, not the entire JARYAN superfactory.
 JARYAN OS is a multi-paradigm computing environment that unifies tools, applications, mathematical objects, spatial workspaces, workflows, runtimes, data and governed AI agents through shared contracts. It is not initially a new kernel and does not claim to replace Linux, Windows, Android or macOS. The first deliverable is a portable user-space environment and orchestration layer running on existing operating systems.
 
 ## Product pillars
