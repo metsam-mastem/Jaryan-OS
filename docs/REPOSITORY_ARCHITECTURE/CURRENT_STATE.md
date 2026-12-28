@@ -1,152 +1,132 @@
-# Current-State Architecture Assessment
+# Current-State Repository Assessment
+**Snapshot:** 2026-12-28  
+**Repository:** metsam-mastem/Jaryan-OS  
+**Main commit:** 6550c36dbe3ab7a349cd05b7706c19bbac3d2d58  
+**Git tree:** 5d947222eee05e86070468a812e1e49c10b59f0a
 
-Snapshot: 2026-12-28
-Commit: 0234cc1ec6ddeffc995e91e15952305893ec5d8b
+## 1. Repository byte and tree census
 
-## 1. Measured repository baseline
-
-| Metric | Value |
+| Metric | Verified value |
 |---|---:|
-| Recursive Git tree entries | 4,474 |
-| Tracked blobs | 3,997 |
-| Directories | 475 |
-| Sum of declared blob sizes | 15,385,882 bytes |
-| Remote branches at initial snapshot | 483 |
-| Protected branches at initial snapshot | 0 |
-| Latest recount after creating this architecture branch | 484 |
-| Protected branches at latest recount | 0 |
-| Open pull requests at initial branch snapshot | 8 |
-| Latest open pull request recount | 9 |
+| Recursive tree entries (including directories) | 4,532 |
+| Tracked blobs | 4,053 |
+| Directory/tree entries | 477 |
+| Raw tracked blob bytes | 18,796,298 |
+| Successful blob reads | 4,053 / 4,053 |
+| Blob read failures | 0 |
+| Gitlinks | 2 |
+| Symlinks | 0 |
+| Git LFS pointer files | 0 |
+| Exact SHA-256 duplicate groups | 3 |
+| Paths in exact duplicate groups | 6 |
 | Tree truncated | No |
 
-Branch inventory includes all five API pages (100 + 100 + 100 + 100 + 83) and is a point-in-time snapshot taken before this architecture branch was created. A fresh five-page recount now returns 484 branches, all 484 reported unprotected. The committed inventory remains the original 483-branch snapshot for reproducibility; the additional architecture branch is identified separately. It does not infer branch age or safe deletion from names.
+**Raw-byte result: PASS** for the exact main commit and tree listed above. The census reads each tracked blob by Git object identity; it is not a semantic duplicate scan, secret scan, license clearance or recursive submodule payload audit.
 
-## 2. Structural observations
+- Workflow: [52192605508](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52192605508)
+- Architecture validation workflow: [52192605445](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52192605445)
+- Artifact: `jaryan-os-byte-census-6550c36dbe3ab7a349cd05b7706c19bbac3d2d58`
+- Artifact size: 654,057 bytes
+- Artifact SHA-256: `83e21f99f623d8b9dd1a91b5d74655f90d5df24d553ed82b0faa3f4aeee2e2b4`
 
-The root contains multiple classification and ownership areas: docs, architecture, governance, maps, taxonomy, encyclopedia, catalogs, registry, data, sources, resources, references, research, projects, apps, runtime, rust, tools, scripts, tests, workflows, orchestration, execution-lab, decision-lab, plugins, integrations, assets, cad, examples, manifests, schemas, templates, benchmarks, config, enablement and upds.
+## 2. Live Git branch snapshot
 
-These paths are not automatically duplicates. They have different, sometimes overlapping roles. Their canonical authority, scope, file types and read/write ownership must be explicit in the topology map before consolidation.
+The post-PR-492 inventory is a point-in-time snapshot captured after PR #492 merged and before the inventory-refresh PR was opened.
 
-## 3. High-priority deviations
-
-| ID | Finding | Evidence | Risk | Required correction |
-|---|---|---|---|---|
-| RA-001 | Historical identity mismatch | Prior root README identified EKTA as sole product; owner decision now accepted in ADR-JOS-IDENTITY-0001 | Historical links and module names may still reflect EKTA-only identity | Root README updated; legacy README preserved; JARYAN/EKTA crosswalk published |
-| RA-002 | Large branch inventory | 483 branches across 30+ prefixes | Stale work, duplicate implementation, difficult release traceability | Branch inventory, PR association, merge-base and last-commit audit |
-| RA-003 | No protected branches reported | GitHub branches API returned protected=false for all 483, including main | Accidental direct updates/deletions and weak merge controls | Owner/admin configure ruleset; verify status checks and review requirements |
-| RA-004 | Broad root ownership | 40+ top-level directories and multiple registry/catalog/data roots | Ambiguous source of truth and inconsistent contribution paths | Machine-readable topology and module contracts |
-| RA-005 | Repository map is not synchronized with every current root | docs/REPOSITORY_MAP.md does not enumerate every root and later addition | Navigation drift | Generate root inventory from Git tree and validate map coverage |
-| RA-006 | Atlas registry and knowledge coverage have different maturity | Atlas of Atlases says registry/federation foundation; explorer/graph/search coverage remain staged | False completeness claims | Separate content, runtime, evidence and validation maturity |
-| RA-007 | External submodule content is outside parent tree | .gitmodules references GTC and 3DCAP | Parent byte census misses external payloads | Recursive submodule audit and source provenance |
-
-## 4. Branch namespace distribution
-
-| Prefix | Branches |
+| Metric | Verified value |
 |---|---:|
-| feat | 268 |
-| docs | 52 |
-| integration | 40 |
-| fix | 22 |
-| feature | 21 |
-| audit | 19 |
-| research | 9 |
-| knowledge | 7 |
-| chore | 6 |
-| architecture | 4 |
-| dependabot | 4 |
-| workbench | 4 |
-| integrate | 3 |
-| project | 3 |
-| data | 2 |
-| orchestration | 2 |
-| archive-intake | 1 |
-| artwork | 1 |
-| assurance | 1 |
-| build | 1 |
-| engineering | 1 |
-| jaryan | 1 |
-| jaryan-os | 1 |
-| (root) | 1 |
-| methodology | 1 |
-| ops | 1 |
-| parseh | 1 |
-| refactor | 1 |
-| references | 1 |
-| runtime | 1 |
-| security | 1 |
-| test | 1 |
-| work | 1 |
+| Observed branch refs | 487 |
+| Exported branch rows | 486 |
+| Unique branch-head SHAs | 485 |
+| Protected refs reported by GitHub | 0 |
+| Open PRs at capture | 7 |
+| Exact duplicate-head groups | 1 |
+| Snapshot generator branch excluded | audit/postmerge-492-branch-refresh-2026-12-28 |
 
-There are 268 feat branches, 52 docs, 40 integration, 22 fix, 21 feature and 19 audit. Simultaneous use of feat/ and feature/ is a naming inconsistency. This snapshot does not establish that these branches are stale or redundant.
+The excluded branch is omitted only to prevent self-referential moving-head data. All other observed refs are represented in the inventory. The one exact duplicate pair is:
+- `feat/ucm-context-runtime-v0.3-final`
+- `feat/ucm-context-runtime-v0.3-review`
+- Shared head: `1791bd05293cee5123f678a78a988faa00078ae6`
 
-## 5. Open pull requests at initial baseline
+This proves exact head equality, not that either branch is safe to delete. PR association is limited to all open PRs plus the latest 100 all-state PR records; no match in that sample does not prove absence of PR history.
 
-- #489 Audit: Jaryan-OS recursive byte inventory and repository graph — audit/jaryan-os-byte-inventory-2026-12-28 → main; DRAFT; updated 2026-12-27T23:25:59Z.
-- #488 AI Business Harness & AI Harnesses Forge — product foundation — feat/ai-business-harness-forge → main; DRAFT; updated 2026-12-27T22:46:56Z.
-- #487 feat(case-study): NEMATI PULSE production twin, atlas and manufacturing skills — feat/nemati-pulse-production-twin → main; DRAFT; updated 2026-12-27T22:45:18Z.
-- #486 feat(web): add Orbit to Karaj cinematic website scenario — feat/orbit-to-karaj-cinematic-web → feat/universal-creative-production-atlas; DRAFT; updated 2026-12-27T22:03:40Z.
-- #485 feat(creative): add SIGNAL / NOISE code-generated motion project — feat/signal-noise-code-film → feat/universal-creative-production-atlas; DRAFT; updated 2026-12-27T21:19:16Z.
-- #484 feat(creative): NEON FRONTIER cross-media vertical slice — feat/neon-frontier-vertical-slice → main; DRAFT; updated 2026-12-27T21:11:35Z.
-- #483 docs(media): add universal creative production atlas — feat/universal-creative-production-atlas → main; DRAFT; updated 2026-12-27T21:19:23Z.
-- #482 docs(ai-model-lab): establish hybrid model laboratory foundation — feat/ai-model-lab-foundation → main; READY; updated 2026-12-27T07:58:25Z.
+The seven open PRs at capture were #488, #487, #486, #485, #484, #483 and #482. Branch namespace counts and all branch-to-PR associations are in the JSON/CSV inventory and graph exports.
 
-## 6. Accepted identity and architecture interpretation
+- [Branch inventory JSON](branch-inventory-current-2026-12-28.json)
+- [Branch inventory CSV](branch-inventory-current-2026-12-28.csv)
+- [Branch topology JSON graph](branch-topology-current-2026-12-28.json)
+- [Branch topology Mermaid projection](branch-topology-current-2026-12-28.mmd)
+- [Branch governance](BRANCH_GOVERNANCE.md)
 
-The owner-approved identity is JARYAN — Engineering & Production Superfactory. Jaryan OS is the user-space operating environment and shared capability/runtime fabric; EKTA is the engineering knowledge and evidence subsystem; Universal Workbench is the experience/composition surface; Harness Factory and domain factories are production systems. The repository is not evidenced as a conventional OS source tree with a custom kernel, boot chain, device drivers and dedicated distribution build. The Jaryan-OS repository name is not proof of those capabilities.
+## 3. JARYAN identity and system architecture
 
-The initial machine-readable architecture baseline registers 12 modules, 10 products, 11 artifact families and 10 release profiles. The typed graph contains 19 nodes and 22 edges. Structural reference checks against the branch tree were run and returned zero unresolved module dependencies, canonical paths, product paths or graph endpoints. Architecture registry/path/dependency/graph validation and validator unit tests passed on main after merge of PR #490. The full repository test suite and every product build matrix remain NOT RUN.
+The accepted system identity is **JARYAN — Engineering & Production Superfactory**.
 
-## 7. Scope limits
+- JARYAN: ecosystem identity and end-to-end engineering/production system.
+- Jaryan OS: user-space operating environment and shared capability/runtime fabric over existing host operating systems; no custom kernel claim.
+- EKTA: engineering knowledge, taxonomy, evidence and specialist-atlas subsystem.
+- Universal Workbench: cross-domain experience and composition surface.
+- Harness Factory: governed design, composition, evaluation and packaging of task/tool/agent/workflow/domain harnesses.
+- Domain/product factories: repeatable production lines with explicit inputs, processing contracts, outputs and release gates.
 
-- Branch age and reachability are not assessed; no commit-date or merge-base scan was performed.
-- No branch ref was deleted, rebased or force-pushed; PR #489 and PR #490 were merged through their pull-request workflows.
-- No protection rule was changed; administrative configuration was not available.
-- Full semantic duplicate detection across all branch contents is NOT RUN.
-- Root path ownership is proposed in the topology manifest and requires validation against subsystem contracts.
+The architecture is a federated modular monolith with bounded contexts and adapter-based execution. Five logical planes are defined: experience, production, capability, knowledge/data and control. Their logical separation does not require separate deployments.
 
+Canonical references:
+- [System Charter](../JARYAN_PLATFORM/SYSTEM_CHARTER.md)
+- [System Architecture](../JARYAN_PLATFORM/SYSTEM_ARCHITECTURE.md)
+- [Input/Processing/Output Model](../JARYAN_PLATFORM/INPUT_PROCESSING_OUTPUT_MODEL.md)
+- [Capability and Artifact Taxonomy](../JARYAN_PLATFORM/CAPABILITY_AND_ARTIFACT_TAXONOMY.md)
+- [Artifact Lifecycle](../JARYAN_PLATFORM/ARTIFACT_LIFECYCLE.md)
+- [Release Engineering](../JARYAN_PLATFORM/RELEASE_ENGINEERING.md)
 
-## 8. Raw-byte verification evidence
+## 4. Typed artifact and release contracts
 
-A GitHub Actions run completed successfully for the PR 489 synthetic merge snapshot:
-- Commit: a0520c78e24aed6a0797c7a2e29fcd1976bde06c
-- Tree SHA: dcfceed65fedd6f3abc536352a16dbb7dd012d02
-- 4,002 tracked blobs; 4,002 successful raw-byte reads; 0 read failures.
-- Total blob bytes: 17,980,824.
-- 2 gitlinks; 0 symlinks; 0 LFS pointers.
-- 3 exact SHA-256 duplicate groups across 6 paths.
-- Workflow run: https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52187918563
-- Artifact SHA-256: f9b21be321cd72fa0575ee6c28ccc1e8abf63f142d4f0c806bc65807b6c55845.
+The artifact registry distinguishes knowledge, source/provenance, dataset, graph, model, software, harness/workflow, engineering, media, evidence and release outputs.
 
-This PASS applies only to the recorded pre-architecture tree. A separate raw-byte census of the final post-architecture main commit is recorded in section 11; the two snapshots must not be combined.
+- Shared artifact envelope: [jaryan-artifact-manifest.schema.json](../../schemas/jaryan-artifact-manifest.schema.json)
+- Artifact family registry: [jaryan-artifact-types.json](../../registry/jaryan-artifact-types.json)
+- Release profiles: [jaryan-release-profiles.json](../../registry/jaryan-release-profiles.json)
+- Canonical system graph: [jaryan-system-graph.json](../../maps/jaryan-system-graph.json)
+- Mermaid system graph: [jaryan-system-graph.mmd](../../maps/jaryan-system-graph.mmd)
+- Artifact lifecycle state machine: [jaryan-artifact-lifecycle.mmd](../../maps/jaryan-artifact-lifecycle.mmd)
 
+The shared manifest binds artifact identity/type/version, lifecycle, producer, source lineage, storage, integrity digest, rights, assurance evidence and optional release metadata. Domain payload schemas remain owned by their bounded contexts.
 
-## 9. Branch-head equivalence
+## 5. Validation status
 
-The earlier post-merge inventory observed 485 branch refs, excluding the self-generating inventory branch from its 484 rows; those rows contained 483 unique head commits. The refreshed post-PR-491 inventory observes 486 refs, excludes its self-generating branch, and records 485 branch rows / 484 unique head SHAs. It captures eight open PRs including PR #492; seven remain after this PR merges. Exactly one remaining duplicate pair points to 1791bd05293cee5123f678a78a988faa00078ae6: feat/ucm-context-runtime-v0.3-final and feat/ucm-context-runtime-v0.3-review. This is not deletion authorization. At capture, eight PRs are open, including PR #492. After PR #492 merges, seven PRs will remain open.
+| Validation | Status | Evidence |
+|---|---|---|
+| JARYAN module/product/artifact/release registry consistency | PASS | Architecture CI run 52192605445 |
+| System graph endpoint and dependency checks | PASS | Architecture CI run 52192605445 |
+| Branch inventory and topology consistency | PASS | Architecture validator in same CI run |
+| Validator unit tests, including negative cases | PASS | Architecture CI run 52192605445 |
+| Exact tracked-blob raw-byte census | PASS | Run 52192605508 |
+| Full repository test suite | NOT RUN | Not part of this focused validation |
+| Branch age / last-commit analysis | NOT RUN | Requires full ref commit-date scan |
+| Merge-base / ahead-behind / patch-equivalence analysis | NOT RUN | No destructive disposition made |
+| Recursive audit of two gitlink targets | NOT RUN | External repositories are outside parent tree |
+| Main branch protection / ruleset configuration | BLOCKED | Connected repository interface does not expose ruleset write operation |
 
+## 6. Repository governance findings
 
-## 10. Post-merge live state — 2026-12-28
+- GitHub reports zero protected refs, including `main`. This is a high-priority administrative governance gap.
+- Branch namespace inconsistency remains: `feat/` and legacy `feature/`; `integration/` and legacy `integrate/`. New work uses `feat/` and `integration/`; existing refs are preserved.
+- The duplicate-head pair is retained pending PR history, unique-commit, release-reference and owner-intent checks.
+- No branch refs were deleted, renamed, rebased or force-pushed during this work.
+- No existing source/product directories were bulk-moved or deleted.
+- Branch protection must be configured by a repository administrator; CODEOWNERS alone does not enforce required review without an active ruleset.
 
-- JARYAN identity, architecture and root navigation merged to `main` in commit `ab9673f1a2f392c6e3cb411771e9f7902ef7e226` (PR #490).
-- Repository byte inventory and census workflow merged to `main` in commit `b3266ffd87203381b6afdb3b1df34cf3b92f16c4` (PR #489).
-- Current main tree: 4,048 tracked blobs and 477 directory entries; recursive tree not truncated.
-- Architecture CI on main: PASS — run [52191175804](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191175804).
-- Raw-byte census on pre-architecture main commit: PASS — run [52191125977](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191125977).\n- PR #491 (post-merge branch inventory and byte-census trigger) merged in commit `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a`.\n- Final raw-byte census on current main: PASS — see section 11 and workflow [52191608092](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191608092).
-- GitHub repository description remains the legacy text `Actually Actionable Audit`; the connected GitHub integration does not expose repository-description editing. Root README and in-repository identity documents are corrected.
-- Branch protection/ruleset activation remains BLOCKED because no repository ruleset write operation is exposed. CODEOWNERS is present but does not enforce review without a ruleset.
+## 7. Historical census snapshots
 
+These snapshots are separate and must not be combined:
 
-## 11. Final mainline raw-byte census — 2026-12-28
+| Snapshot | Commit | Tracked blobs | Bytes | Result |
+|---|---|---:|---:|---|
+| PR #491 post-architecture main | `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a` | 4,048 | 18,754,654 | PASS |
+| PR #492 merge tree / current main | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
 
-- Main commit: `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a`.
-- Git tree SHA: `4dfe3a1673436ddfb2c404462ed52bb8046c5687`.
-- Recursive tree entries including directories: 4,527.
-- Tracked blobs: 4,048; successful raw-byte reads: 4,048; read failures: 0.
-- Tracked blob bytes: 18,754,654.
-- Gitlinks: 2; symlinks: 0; Git LFS pointers: 0.
-- Exact SHA-256 duplicate groups: 3 across 6 paths.
-- Result: **PASS** for this exact main commit and tracked snapshot.
-- Workflow: [52191608092](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52191608092).
-- Artifact: `jaryan-os-byte-census-e8b6209be5549bfeb2b8219bf00ddf73222f5e9a`, 653,286 bytes, SHA-256 `c69385758eea6ab230efa13592580ec03ebb6ddfe08dd8a0c450803163a70865`.
+PR #492 merged the product-boundary documentation, refreshed Git topology exports, artifact manifest schema, artifact lifecycle contract, architecture graph projections, and validator/test enhancements. The exact current-main census is the second row.
 
-Scope remains explicit: parent-repository tracked blobs only. The two gitlink targets, external LFS payloads (none detected as pointers), unreachable Git history objects and semantic duplicates are outside this census. The raw-byte audit does not prove that the repository contains no secrets or that all source licenses are cleared.
+## 8. Scope and interpretation
+
+The byte census covers the parent repository's tracked Git blobs only. Two gitlinks are present; their target repositories and payload bytes require separate recursive audits. No LFS pointer files were detected. Exact duplicate groups are byte-identical by SHA-256; semantic duplicates are outside this check. A successful census does not establish that the repository is free of secrets, license conflicts, vulnerabilities or stale branches.

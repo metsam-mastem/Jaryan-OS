@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
   "graph_id": "jaryan.git-branch-topology",
-  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v2",
-  "captured_at_utc": "2026-12-28T00:00:53Z",
+  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v3",
+  "captured_at_utc": "2026-12-28T00:08:00Z",
   "summary": {
-    "observed_branch_count": 486,
-    "branch_count": 485,
-    "unique_head_commit_count": 484,
+    "observed_branch_count": 487,
+    "branch_count": 486,
+    "unique_head_commit_count": 485,
     "protected_branch_count": 0,
-    "open_pull_request_count": 8,
+    "open_pull_request_count": 7,
     "exact_duplicate_head_groups": 1
   },
   "nodes": [
@@ -76,7 +76,7 @@
       "id": "ns:docs",
       "type": "namespace",
       "label": "docs",
-      "count": 52
+      "count": 53
     },
     {
       "id": "ns:engineering",
@@ -214,7 +214,7 @@
       "id": "branch:main",
       "type": "branch",
       "label": "main",
-      "head_sha": "e8b6209be5549bfeb2b8219bf00ddf73222f5e9a",
+      "head_sha": "6550c36dbe3ab7a349cd05b7706c19bbac3d2d58",
       "protected": false,
       "pr_associations": []
     },
@@ -871,6 +871,16 @@
       "head_sha": "70c6fd7e1016c4452a206b2dc12e86c4f8569f22",
       "protected": false,
       "pr_associations": []
+    },
+    {
+      "id": "branch:docs/postmerge-jaryan-state-2026-12-28",
+      "type": "branch",
+      "label": "docs/postmerge-jaryan-state-2026-12-28",
+      "head_sha": "02cbd759c38d09569a57b6509cdb8721f1cef871",
+      "protected": false,
+      "pr_associations": [
+        492
+      ]
     },
     {
       "id": "branch:docs/prometheus-postmerge-ledger-2026-12-15",
@@ -4263,19 +4273,10 @@
       "pr_associations": []
     },
     {
-      "id": "branch:docs/postmerge-jaryan-state-2026-12-28",
+      "id": "branch:audit/postmerge-492-branch-refresh-2026-12-28",
       "type": "snapshot_generator_branch",
-      "label": "docs/postmerge-jaryan-state-2026-12-28",
+      "label": "audit/postmerge-492-branch-refresh-2026-12-28",
       "excluded_from_inventory": true
-    },
-    {
-      "id": "pr:492",
-      "type": "pull_request",
-      "label": "#492 docs: reconcile JARYAN product boundaries and final audit evidence",
-      "state": "open",
-      "draft": true,
-      "head": "docs/postmerge-jaryan-state-2026-12-28",
-      "base": "main"
     },
     {
       "id": "pr:488",
@@ -4739,6 +4740,11 @@
     },
     {
       "source": "branch:docs/post-audit-live-state-2026-12-09",
+      "target": "ns:docs",
+      "relation": "classified_by_namespace"
+    },
+    {
+      "source": "branch:docs/postmerge-jaryan-state-2026-12-28",
       "target": "ns:docs",
       "relation": "classified_by_namespace"
     },
@@ -6766,11 +6772,6 @@
       "source": "branch:workbench/verification-hardening-v0.4",
       "target": "ns:workbench",
       "relation": "classified_by_namespace"
-    },
-    {
-      "source": "branch:docs/postmerge-jaryan-state-2026-12-28",
-      "target": "pr:492",
-      "relation": "tracked_by_open_pull_request"
     },
     {
       "source": "branch:feat/ai-business-harness-forge",
