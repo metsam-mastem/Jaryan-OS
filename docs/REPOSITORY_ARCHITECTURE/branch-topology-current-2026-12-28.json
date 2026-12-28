@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "graph_id": "jaryan.git-branch-topology",
-  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v4",
-  "captured_at_utc": "2026-12-28T00:10:30Z",
+  "snapshot_id": "jaryan-branch-inventory-2026-12-28-postmerge-v5",
+  "captured_at_utc": "2026-12-28T00:17:30Z",
   "summary": {
-    "observed_branch_count": 488,
-    "branch_count": 487,
-    "unique_head_commit_count": 486,
+    "observed_branch_count": 490,
+    "branch_count": 489,
+    "unique_head_commit_count": 488,
     "protected_branch_count": 0,
     "open_pull_request_count": 7,
     "exact_duplicate_head_groups": 1
@@ -22,7 +22,7 @@
       "id": "ns:architecture",
       "type": "namespace",
       "label": "architecture",
-      "count": 5
+      "count": 6
     },
     {
       "id": "ns:archive-intake",
@@ -46,7 +46,7 @@
       "id": "ns:audit",
       "type": "namespace",
       "label": "audit",
-      "count": 20
+      "count": 21
     },
     {
       "id": "ns:build",
@@ -214,7 +214,7 @@
       "id": "branch:main",
       "type": "branch",
       "label": "main",
-      "head_sha": "599e7316c5dff94a58114e6d1296cc692721410a",
+      "head_sha": "32c2bc75f30cdc409df45cb8504149fcb90035b5",
       "protected": false,
       "pr_associations": []
     },
@@ -261,6 +261,16 @@
       "head_sha": "b2c6b2f650c679d0fbf2bd38203f739ed8d6f3fb",
       "protected": false,
       "pr_associations": []
+    },
+    {
+      "id": "branch:architecture/validate-root-topology-and-finalize-snapshot",
+      "type": "branch",
+      "label": "architecture/validate-root-topology-and-finalize-snapshot",
+      "head_sha": "73126bf52a9fa1e665c11fb7d512165b74f49295",
+      "protected": false,
+      "pr_associations": [
+        495
+      ]
     },
     {
       "id": "branch:archive-intake/ekta-concepts-2026-11-23",
@@ -394,6 +404,16 @@
       "protected": false,
       "pr_associations": [
         493
+      ]
+    },
+    {
+      "id": "branch:audit/postmerge-493-branch-refresh-2026-12-28",
+      "type": "branch",
+      "label": "audit/postmerge-493-branch-refresh-2026-12-28",
+      "head_sha": "b2e7e847934e9f983cbe08efb2bbd11176a82fe1",
+      "protected": false,
+      "pr_associations": [
+        494
       ]
     },
     {
@@ -1230,9 +1250,7 @@
       "label": "feat/app-atlas-mobile-ai-audit-integration",
       "head_sha": "8d34dc870b15f180341c228ae6e25ec0cbfa4e46",
       "protected": false,
-      "pr_associations": [
-        394
-      ]
+      "pr_associations": []
     },
     {
       "id": "branch:feat/app-atlas-ready-2026-12-20",
@@ -3606,9 +3624,7 @@
       "label": "fix/source-ledger-concurrent-push",
       "head_sha": "5926a46a7956c09146e3484945aa105aa4a95300",
       "protected": false,
-      "pr_associations": [
-        393
-      ]
+      "pr_associations": []
     },
     {
       "id": "branch:fix/source-profile-membership",
@@ -4281,9 +4297,9 @@
       "pr_associations": []
     },
     {
-      "id": "branch:audit/postmerge-493-branch-refresh-2026-12-28",
+      "id": "branch:audit/final-mainline-snapshot-2026-12-28",
       "type": "snapshot_generator_branch",
-      "label": "audit/postmerge-493-branch-refresh-2026-12-28",
+      "label": "audit/final-mainline-snapshot-2026-12-28",
       "excluded_from_inventory": true
     },
     {
@@ -4382,6 +4398,11 @@
       "relation": "classified_by_namespace"
     },
     {
+      "source": "branch:architecture/validate-root-topology-and-finalize-snapshot",
+      "target": "ns:architecture",
+      "relation": "classified_by_namespace"
+    },
+    {
       "source": "branch:archive-intake/ekta-concepts-2026-11-23",
       "target": "ns:archive-intake",
       "relation": "classified_by_namespace"
@@ -4458,6 +4479,11 @@
     },
     {
       "source": "branch:audit/postmerge-492-branch-refresh-2026-12-28",
+      "target": "ns:audit",
+      "relation": "classified_by_namespace"
+    },
+    {
+      "source": "branch:audit/postmerge-493-branch-refresh-2026-12-28",
       "target": "ns:audit",
       "relation": "classified_by_namespace"
     },
