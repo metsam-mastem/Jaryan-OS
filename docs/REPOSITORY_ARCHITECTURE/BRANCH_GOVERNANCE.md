@@ -1,9 +1,9 @@
 # Git Branch Architecture and Lifecycle
 
 Snapshot date: 2026-12-28
-Current live branch snapshot: 485 observed refs; 484 inventory rows (snapshot branch excluded) / 483 unique head commits
+Live snapshot at capture: 486 observed refs; 485 inventory rows (snapshot branch excluded) / 484 unique head commits
 Protected branches: 0 reported by GitHub API
-Open pull requests: 8
+Open pull requests at capture: 8 (7 after PR #492 merges)
 Current inventory: [JSON](branch-inventory-current-2026-12-28.json) · [CSV](branch-inventory-current-2026-12-28.csv) · [Topology graph JSON](branch-topology-current-2026-12-28.json) · [Namespace graph Mermaid](branch-topology-current-2026-12-28.mmd)
 
 ## 1. Findings
@@ -69,9 +69,9 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 7. Request review for ambiguous branches.
 8. Delete only branches explicitly classified as safe and covered by an approved cleanup operation.
 
-## 6. Current open PR snapshot — post-merge
+## 6. Open PR snapshot at inventory capture — 2026-12-28
 
-- #491: `fix/refresh-branch-inventory-post-architecture` → `main` — DRAFT — Refresh Git branch topology and post-architecture byte census.
+- #492: `docs/postmerge-jaryan-state-2026-12-28` → `main` — DRAFT — JARYAN product boundaries and final audit evidence.
 - #488: `feat/ai-business-harness-forge` → `main` — DRAFT — AI Business Harness & AI Harnesses Forge.
 - #487: `feat/nemati-pulse-production-twin` → `main` — DRAFT — NEMATI PULSE production twin.
 - #486: `feat/orbit-to-karaj-cinematic-web` → `feat/universal-creative-production-atlas` — DRAFT.
@@ -80,17 +80,18 @@ Add .github/CODEOWNERS with valid write-enabled owners only. GitHub code-owner r
 - #483: `feat/universal-creative-production-atlas` → `main` — DRAFT.
 - #482: `feat/ai-model-lab-foundation` → `main` — READY.
 
-PR #489 (byte inventory) and PR #490 (JARYAN architecture) are MERGED.
+PRs #489 (byte inventory), #490 (JARYAN architecture) and #491 (branch topology / census trigger) are MERGED. The inventory JSON records the eight-PR state at capture; after PR #492 merges, seven PRs remain open.
 
 ## 7. Current execution status
 
-- Five-page branch listing: PASS (485 observed refs).
-- Branch inventory export: PASS (484 rows; self-generating branch excluded).
-- Exact head-SHA grouping: PASS (483 unique heads; one remaining duplicate pair in inventory).
+- Five-page branch listing: PASS (486 observed refs).
+- Branch inventory export: PASS (485 rows; self-generating branch excluded).
+- Unique head-SHA grouping: PASS (484 unique heads; one remaining duplicate pair).
 - Protected branch count observation: PASS (0 protected refs reported).
-- Open PR listing: PASS (7).
+- Open PR listing at capture: PASS (8).
 - Architecture registry/path/dependency/graph validation: PASS (main CI).
 - Architecture validator unit tests: PASS (main CI).
+- Mainline raw-byte census: PASS (exact current main commit recorded in CURRENT_STATE.md).
 - Last commit age for all branches: NOT RUN.
 - Merge-base/ahead-behind and patch-equivalence analysis: NOT RUN.
 - Branch deletion or bulk merge: NOT RUN.
@@ -102,15 +103,15 @@ One exact duplicate-head pair remains in the inventory:
 - `feat/ucm-context-runtime-v0.3-final`
 - `feat/ucm-context-runtime-v0.3-review`
 
-Both point to `1791bd05293cee5123f678a78a988faa00078ae6`. This is an exact commit-equivalence signal, not deletion authorization. Preserve both until open/closed PR references, release references, unique commits and owner intent are checked. The inventory excludes only the self-generating snapshot branch; no other branch is omitted from its 484 records.
+Both point to `1791bd05293cee5123f678a78a988faa00078ae6`. This is an exact commit-equivalence signal, not deletion authorization. Preserve both until open/closed PR references, release references, unique commits and owner intent are checked. The inventory excludes only the self-generating snapshot branch; no other branch is omitted from its 485 records.
 
-## 9. Current live snapshot — 2026-12-28
+## 9. Live branch snapshot at capture — 2026-12-28
 
-- Observed branch refs: 485.
-- Inventory branch rows: 484 (the branch generating the inventory is excluded).
-- Unique head commit SHAs in inventory: 483.
+- Observed branch refs: 486.
+- Inventory branch rows: 485 (the branch generating the inventory is excluded).
+- Unique head commit SHAs in inventory: 484.
 - Protected branches: 0 reported.
-- Open pull requests: 8.
+- Open pull requests at capture: 8 (7 after PR #492 merges).
 - Exact duplicate head groups in inventory: 1.
 - Prefix inconsistency: `feat/` has 268 branches while legacy `feature/` has 21. New work uses `feat/`; existing refs are preserved pending PR/ancestry analysis.
 - PR association coverage: all open PRs plus the latest 100 all-state PR records were checked. No match in this sample is not proof that a branch has no PR history.
