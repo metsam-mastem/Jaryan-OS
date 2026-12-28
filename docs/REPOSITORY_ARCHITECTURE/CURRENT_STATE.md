@@ -23,14 +23,14 @@
 
 **Raw-byte result: PASS** for the exact main commit and tree listed above. The census reads each tracked blob by Git object identity; it is not a semantic duplicate scan, secret scan, license clearance or recursive submodule payload audit.
 
-- Workflow: [52192866686](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52192866686)
-- Artifact: `jaryan-os-byte-census-599e7316c5dff94a58114e6d1296cc692721410a`
-- Artifact size: 654,052 bytes
-- Artifact SHA-256: `9c915f7e5e72068fffbf3436cf46e9fe26165f293d63492026ba96796854031b`
+- Workflow: [52193115732](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/52193115732)
+- Artifact: `jaryan-os-byte-census-6f98ece54bc4ad83cb53a656dc805d62189658fb`
+- Artifact size: 654,055 bytes
+- Artifact SHA-256: `ade22547f8d962570d52156ff722dbf6032646f4b57cb2f5737661d5d6cd09fb`
 
 ## 2. Live Git branch snapshot
 
-The post-PR-493 inventory is a point-in-time snapshot captured on main commit 599e7316c5dff94a58114e6d1296cc692721410a after PR #493 merged and before PR #494 was opened. PR #494 subsequently merged without changing the branch-ref counts or the seven-open-PR count.
+The branch inventory is a point-in-time snapshot captured on main commit 599e7316c5dff94a58114e6d1296cc692721410a after PR #493 merged and before PR #494 was opened. PR #494 subsequently merged to current main commit 6f98ece54bc4ad83cb53a656dc805d62189658fb without changing the observed branch count or the seven-open-PR count.
 
 | Metric | Verified value |
 |---|---:|
@@ -57,7 +57,7 @@ The seven open PRs at capture were #488, #487, #486, #485, #484, #483 and #482. 
 - [Branch topology Mermaid projection](branch-topology-current-2026-12-28.mmd)
 - [Branch governance](BRANCH_GOVERNANCE.md)
 
-## 3. Root path ownership coverage\n\n- Root directories in the recursive Git tree: 40.\n- Root directory declarations in repository-topology.yml: 40.\n- Unmapped root directories: 0.\n- Stale declared root directories: 0.\n- Result: **PASS**, all current root directories have a declared layer, owner and responsibility.\n- The coverage check is now part of tools/validate_jaryan_architecture.py and its unit tests.\n\n## 4. JARYAN identity and system architecture
+## 3. Root path ownership coverage\n\n- Root directories in the recursive Git tree: 40.\n- Root directory declarations in repository-topology.yml: 40.\n- Unmapped root directories: 0.\n- Stale declared root directories: 0.\n- Result: **PASS**, all 40 current root directories have a declared layer, owner and responsibility (manual tree-to-YAML comparison).\n- Automated coverage validation and negative unit test are introduced in PR #495; CI result is pending.\n\n## 4. JARYAN identity and system architecture
 
 The accepted system identity is **JARYAN — Engineering & Production Superfactory**.
 
@@ -123,9 +123,9 @@ These snapshots are separate and must not be combined:
 |---|---|---:|---:|---|
 | PR #491 post-architecture main | `e8b6209be5549bfeb2b8219bf00ddf73222f5e9a` | 4,048 | 18,754,654 | PASS |
 | PR #492 merge tree | `6550c36dbe3ab7a349cd05b7706c19bbac3d2d58` | 4,053 | 18,796,298 | PASS |
-| PR #493 merge tree / current main | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |
+| PR #493 merge tree | `599e7316c5dff94a58114e6d1296cc692721410a` | 4,053 | 18,793,996 | PASS |\n| PR #494 merge tree / current main | `6f98ece54bc4ad83cb53a656dc805d62189658fb` | 4,053 | 18,794,861 | PASS |
 
-PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the third row. Main was advanced to 6f98ece54bc4ad83cb53a656dc805d62189658fb by PR #494; its tree and census metrics match the recorded 4,053-blob / 18,794,861-byte result.
+PR #492 established the typed artifact lifecycle and manifest contract. PR #493 refreshed branch inventory and reconciled current-state evidence. The latest mainline census is the fourth row. Main was advanced to 6f98ece54bc4ad83cb53a656dc805d62189658fb by PR #494; its tree and census metrics match the recorded 4,053-blob / 18,794,861-byte result.
 
 ## 9. Scope and interpretation
 
