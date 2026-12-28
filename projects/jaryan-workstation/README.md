@@ -1,14 +1,14 @@
 # JARYAN Workstation
 
-**Product ID:** JWSTN · **Version:** 0.2.0 · **Status:** MVP foundation
+**Product ID:** JRY-PRD-0003 / JWSTN · **Version:** 0.2.0 · **Status:** MVP foundation
 
-JARYAN Workstation is a local-first engineering workstation for orchestrating workspaces, developer tools, controlled execution environments and governed AI agents across Android, Web, Linux and a parallel OS research track.
+JARYAN Workstation is an application product in the JARYAN ecosystem: a local-first engineering workstation for orchestrating workspaces, developer tools, controlled execution environments and governed AI agents across Android, Web, Linux and a parallel OS research track. It is a product-level delivery surface, not the Jaryan OS runtime itself.
 
-## Product baseline
+System identity: [JARYAN System Charter](../../docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md) · [Module Registry](../../registry/jaryan-modules.json).\n\n## Product baseline
 
 | Parameter | Baseline |
 |---|---|
-| Repository | EKTA canonical repository |
+| Host repository | metsam-mastem/Jaryan-OS |\n| EKTA authority | Canonical engineering knowledge/evidence subsystem; consumed through stable IDs and contracts |
 | Delivery | All: repository, Android App, Web App, Linux Runtime, OS track |
 | Runtime | Local-first; remote services are optional adapters |
 | OS Track | Parallel R&D; not an MVP prerequisite |
