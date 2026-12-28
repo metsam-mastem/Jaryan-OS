@@ -179,7 +179,7 @@ def validate_root_topology(root: Path, errors: list[str]) -> None:
     except OSError as exc:
         errors.append(f"{ROOT_TOPOLOGY}: cannot read topology: {exc}")
         return
-    declared = re.findall(r'^\\s*-\\s*\\{path:\\s*"([^"]+)"', topology_text, re.MULTILINE)
+    declared = re.findall(r'^\s*-\s*\{path:\s*"([^"]+)"', topology_text, re.MULTILINE)
     if len(declared) != len(set(declared)):
         errors.append(f"{ROOT_TOPOLOGY}: duplicate root path declarations")
     declared_paths = set(declared)
