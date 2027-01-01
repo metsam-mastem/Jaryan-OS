@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/Jaryan-OS/blob/main/schemas/jaryan-project-continuity-state.schema.json",
+  "title": "JARYAN Project Continuity State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "snapshot_id",
+    "captured_at",
+    "repository",
+    "objective",
+    "scope",
+    "tasks",
+    "decisions",
+    "blockers",
+    "evidence",
+    "authorization_ref",
+    "recovery"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^JRY-CONT-[A-Z0-9-]{4,80}$"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "default_branch",
+        "active_branch",
+        "revision",
+        "working_tree"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "default_branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active_branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "working_tree": {
+          "enum": [
+            "CLEAN",
+            "DIRTY",
+            "UNKNOWN"
+          ]
+        },
+        "remote_verified_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 2000
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "include",
+        "exclude"
+      ],
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "lifecycle_status": {
+      "enum": [
+        "ACTIVE",
+        "PAUSED",
+        "BLOCKED",
+        "COMPLETED",
+        "ARCHIVED"
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "title",
+          "status",
+          "depends_on",
+          "acceptance_criteria",
+          "evidence_refs"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "BLOCKED",
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "next_action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decision_id",
+          "status",
+          "summary",
+          "record_ref"
+        ],
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "status": {
+            "enum": [
+              "PROPOSED",
+              "ACCEPTED",
+              "REJECTED",
+              "SUPERSEDED"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 3
+          },
+          "record_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supersedes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "blocker_id",
+          "status",
+          "description"
+        ],
+        "properties": {
+          "blocker_id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "WAIVED"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 3
+          },
+          "owner_action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "kind",
+          "status",
+          "observed_at"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "kind": {
+            "enum": [
+              "TEST",
+              "CI",
+              "REVIEW",
+              "BUILD",
+              "DEPLOYMENT",
+              "AUDIT",
+              "MANUAL",
+              "SOURCE"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED",
+              "STALE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PASS"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "commit_sha",
+                "uri"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reference to a separately governed authorization record; never infer grants from project state."
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoint_id",
+        "last_verified_revision",
+        "verification_status"
+      ],
+      "properties": {
+        "checkpoint_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "last_verified_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "verification_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN",
+            "BLOCKED",
+            "STALE"
+          ]
+        },
+        "recovery_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "parent_snapshot_id": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  }
+}
