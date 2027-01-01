@@ -5,8 +5,8 @@
 **Status:** RESEARCHED — initial repository audit recorded; full code audit NOT RUN  
 **Source repository:** [metsam-mastem/Nematisport-](https://github.com/metsam-mastem/Nematisport-)  
 **Canonical destination:** JARYAN OS / `projects/nemati-complex-case-study/`  
-**Review snapshot:** 2027-01-02  
-**Source baseline:** `main@9c226d73dd1b1b4b93039fbbcab14061fa00dc56` (baseline referenced by active PR descriptions; re-check before implementation)
+**Review snapshot:** 2027-01-02 (refreshed after PR #170 merge)  
+**Source baseline:** `main@e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0` (baseline referenced by active PR descriptions; re-check before implementation)
 
 ## 1. Purpose
 
