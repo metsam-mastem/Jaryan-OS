@@ -1,0 +1,114 @@
+recipe_id: JRY-RECIPE-SIGNAL-NOISE-001
+schema_version: 1.0.0
+title: SIGNAL / NOISE — code-generated abstract short
+version: 0.1.0
+maturity: defined
+owner: Media & Motion Foundry
+outcome:
+  description: "A 60-second 2D abstract motion film with editable source and MP4 master."
+  audience: "General digital audience"
+  success_measure: "Readable visual progression, intentional sound sync, valid master and reproducible rerender."
+inputs:
+  - id: brief
+    required: true
+  - id: palette
+    required: true
+  - id: soundtrack_or_tempo
+    required: false
+rights_requirements:
+  - "Use original or appropriately licensed sound."
+  - "Record provenance for fonts, images, samples and third-party assets."
+objects:
+  - JRY-OBJ-SIGNAL-FIELD
+  - JRY-OBJ-NOISE-PARTICLE
+  - JRY-OBJ-CHROMATIC-RING
+roles:
+  - id: creative_producer
+    responsibility: "Scope, schedule, approvals and delivery."
+  - id: motion_designer
+    responsibility: "Visual grammar, timing, easing and composition."
+  - id: creative_coder
+    responsibility: "Parameter-driven animation and deterministic rendering."
+  - id: sound_designer
+    responsibility: "Sound design, sync and mix."
+  - id: qa_reviewer
+    responsibility: "Visual, audio, accessibility and file QA."
+skills:
+  - CRE-INT-001
+  - CRE-OBJ-001
+  - CRE-PRM-001
+  - CRE-WFL-001
+  - CRE-AUT-001
+  - CRE-ASM-001
+  - CRE-QA-001
+  - CRE-DEL-001
+tools:
+  - tool_id: python-stdlib
+    state: available_in_standard_python
+    role: "Generate deterministic frame sequences and manifests."
+  - tool_id: ffmpeg
+    state: candidate_optional
+    role: "Encode frames and mux audio; installation and codecs must be checked."
+prompts:
+  - JARYAN-PROMPT-CORE-001
+  - JARYAN-PROMPT-CORE-005
+  - JARYAN-PROMPT-CORE-007
+  - JARYAN-PROMPT-CORE-010
+workflow:
+  stages:
+    - id: brief
+      action: "Define visual thesis, duration, frame rate, aspect ratio and palette."
+      outputs: [brief.json]
+    - id: design
+      action: "Define 5 visual beats and object motion curves."
+      outputs: [styleframes, motion_spec.json]
+    - id: author
+      action: "Generate frames from deterministic code and retain source."
+      outputs: [frames, render_manifest.json]
+    - id: assemble
+      action: "Encode frames to MP4 and optionally add licensed audio."
+      outputs: [rough_cut.mp4]
+    - id: qa
+      action: "Check frame count, duration, dimensions, decode integrity and visual continuity."
+      outputs: [qa_report.json]
+    - id: deliver
+      action: "Package source, config, manifest, master, licenses and checksums."
+      outputs: [delivery_bundle]
+parameters:
+  duration_seconds: 60
+  frame_rate: 24
+  resolution: [1920, 1080]
+  quality_profile: "draft_then_master"
+outputs:
+  - editable_source
+  - motion_specification
+  - render_manifest
+  - mp4_master
+  - qa_report
+  - provenance_manifest
+quality:
+  acceptance_criteria:
+    - "Rendered duration equals 60 seconds within one frame."
+    - "Frame dimensions and frame rate match the approved profile."
+    - "All objects have stable IDs and editable parameters."
+    - "Audio is licensed/original and peaks/loudness are checked."
+    - "The encoded file decodes fully without errors."
+  tests: []
+  review_roles: [motion_designer, qa_reviewer]
+recovery:
+  failure_modes:
+    - "Frame generation interrupted: resume from last verified frame."
+    - "Encoder unavailable: preserve image sequence and mark MP4 as blocked."
+    - "Audio rights unclear: deliver silent master and block audio release."
+  fallback_routes:
+    - "Render a lower-resolution preview before the final master."
+variants:
+  - "vertical_1080x1920"
+  - "square_1080x1080"
+  - "silent_loop_10s"
+provenance:
+  sources: []
+  tool_versions: []
+learning:
+  observations: []
+  change_requests: []
