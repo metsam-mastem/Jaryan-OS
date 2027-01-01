@@ -38,7 +38,7 @@ Tasks:
 - Refresh default branch, PR head/base SHA, changed-file lists and workflow evidence.
 - Resolve #158/#165 shared persistence collisions.
 - Preserve the #158 → #160 → #161 and #140 → #141 → #142 stacks.
-- Reconcile README and release files across #170/#171 and #146/#147.
+- Reconcile README and release files across #171 and #146/#147; #170 is merged.
 - Remove duplicate or stale status claims only after evidence comparison.
 
 Acceptance:
@@ -52,7 +52,7 @@ Acceptance:
 **Goal:** Make the selected server architecture operable and recoverable.
 
 Tasks:
-- Review #170 and #171 as a single deployment chain.
+- Treat #170 as integrated. Review PR #171 against the current main self-hosted architecture; GitHub currently reports mergeable=false.
 - Define host sizing, OS patching, SSH access, firewall, TLS, secrets and persistent volume.
 - Verify direct-origin isolation and trusted ingress; close issue #83.
 - Choose an encrypted off-host backup destination and least-privilege credentials.
