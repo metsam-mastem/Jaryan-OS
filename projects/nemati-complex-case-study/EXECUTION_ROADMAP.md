@@ -106,7 +106,7 @@ Acceptance:
 **Goal:** Complete a safe artwork-to-print vertical slice.
 
 Tasks:
-- Review #164 print brief and #165 artwork metadata/quarantine contracts.
+- Use the merged #164 print brief and review #165 artwork metadata/quarantine contract.
 - Qualify private durable storage (#166).
 - Add authenticated upload intent/completion and checksum/ownership/quotas (#167).
 - Add isolated scanning, format normalization and human prepress review (#168).
@@ -157,7 +157,7 @@ Parallelize only work with separate file ownership and stable contracts:
 | D | Artwork/security engineer | Private storage, upload threat model and scan contract | One owner for asset schema/migrations |
 | E | Manufacturing analyst | BOM, routing, WIP and QC domain contracts | Documentation/fixtures only until data contracts are approved |
 | F | QA engineer | Browser E2E plan and RTL/LTR test matrix | Do not modify shared package/CI files without integration approval |
-| G | Platform engineer | VPS, ingress, backup and restore runbooks | Work on #170/#171 chain; no production activation |
+| G | Platform engineer | VPS, ingress, backup and restore runbooks | Work on #171 host templates against the merged #170 architecture; no production activation |
 
 ## 5. Suggested first commercial demonstration
 
@@ -210,6 +210,6 @@ No percentage is assigned in this initial case study because the complete weight
 1. Refresh Nematisport `main` and all open PR base/head SHAs.
 2. Inspect combined patches for #158, #160, #161 and #165.
 3. Produce a safe migration-order plan and exact conflict-resolution proposal.
-4. Reconcile #170/#171 against #146/#147 README and release changes.
+4. Reconcile #171 and #146/#147 against the already-merged #170 self-hosted architecture.
 5. Review the current #115 control issue against the live PR inventory.
 6. Add the first catalogue/print E2E acceptance fixtures only after shared schema ownership is settled.
