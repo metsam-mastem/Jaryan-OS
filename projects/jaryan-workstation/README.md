@@ -40,6 +40,21 @@ Run tests:
 
 Data is written outside the Git source tree.
 
+## Outcome-first request intake pilot
+
+The feature branch adds a Persian-first outcome catalog and a local intent-request intake surface.
+
+- `GET /api/v1/outcomes` returns the registered user-facing outcome offers.
+- `POST /api/v1/requests` captures a natural-language request and optional outcome/workspace reference.
+- `GET /api/v1/requests` lists the latest captured requests.
+- Request records are stored under the configured data directory in `requests/`; request metadata events are appended to `audit/requests.jsonl`.
+- The browser UI starts with understandable outcomes and free-form intent. Workspace creation and specialist controls remain available under the advanced section.
+
+**Execution boundary:** requests remain `CAPTURED` with `execution_state=NOT_STARTED`. This increment does not call an LLM, plan a workflow, invoke capabilities, generate deliverables or publish externally. The catalog is an intake taxonomy, not a guarantee that every listed service is currently executable.
+
+Architecture: [Outcome-First Experience Architecture](../../docs/JARYAN_PLATFORM/OUTCOME_FIRST_EXPERIENCE_ARCHITECTURE.md).
+Verification: PASS — 33 Workstation unit/API tests, Python compile check and outcome-registry structural check in GitHub Actions run 53187763246 (commit `75dedf6233cd9f0a159559e79f0d70499d03b6d4`). Browser interaction, Android integration and full intent-to-execution remain NOT RUN.
+
 ## Process execution boundary\n\nGET /api/v1/processes/commands lists the fixed diagnostic registry. POST /api/v1/processes/execute accepts only a registered command ID. The current allowlist contains python.version; arbitrary executables, arguments, working directories and environment variables are not accepted. This is a controlled process-invocation primitive, not a general sandbox.\n\n## Engineering documents
 
 See ARCHITECTURE.md, PRODUCT_SPEC.md, WBS.md, API_CONTRACTS.md, SECURITY_MODEL.md, CI_CD.md, ACCEPTANCE_TESTS.md and OS_TRACK.md.

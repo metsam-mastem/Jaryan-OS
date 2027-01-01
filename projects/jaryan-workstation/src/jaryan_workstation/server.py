@@ -12,6 +12,7 @@ from urllib.parse import urlparse, urlsplit
 
 from .policy import POLICY_VERSION, evaluate_process_request
 from .process_adapter import execute as execute_process, list_commands
+from .outcomes import find_outcome, list_outcomes
 
 MAX_BODY_BYTES = 8192
 SLUG_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
@@ -39,6 +40,8 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
     root = Path(data_dir).expanduser().resolve()
     workspaces = root / "workspaces"
     workspaces.mkdir(parents=True, exist_ok=True)
+    requests_dir = root / "requests"
+    requests_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "JARYAN-Workstation/0.1"
@@ -111,6 +114,17 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
             finally:
                 os.close(descriptor)
 
+        def _audit_request(self, record: dict) -> None:
+            audit_dir = root / "audit"
+            audit_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+            audit_path = audit_dir / "requests.jsonl"
+            line = _json_bytes(record) + b"\n"
+            descriptor = os.open(audit_path, os.O_APPEND | os.O_CREAT | os.O_WRONLY, 0o600)
+            try:
+                os.write(descriptor, line)
+            finally:
+                os.close(descriptor)
+
         def do_GET(self) -> None:
             if not self._host_allowed():
                 self._send(403, {"error": {"code": "HOST_REJECTED", "message": "Host header is not allowed."}})
@@ -128,6 +142,18 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                         except (OSError, json.JSONDecodeError):
                             continue
                 self._send(200, {"items": items, "count": len(items)})
+            elif route == "/api/v1/outcomes":
+                items = list_outcomes()
+                self._send(200, {"items": items, "count": len(items)})
+            elif route == "/api/v1/requests":
+                items = []
+                for item in requests_dir.glob("*.json"):
+                    try:
+                        items.append(json.loads(item.read_text(encoding="utf-8")))
+                    except (OSError, json.JSONDecodeError):
+                        continue
+                items.sort(key=lambda item: item.get("created_at", ""), reverse=True)
+                self._send(200, {"items": items[:100], "count": min(len(items), 100)})
             elif route == "/api/v1/processes/commands":
                 self._send(200, {"policy_version": POLICY_VERSION, "items": list_commands()})
             elif route in {"/", "/ui"}:
@@ -154,7 +180,7 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                 return
 
             route = urlparse(self.path).path
-            if route not in {"/api/v1/workspaces", "/api/v1/processes/execute"}:
+            if route not in {"/api/v1/workspaces", "/api/v1/processes/execute", "/api/v1/requests"}:
                 self._send(404, {"error": {"code": "NOT_FOUND", "message": "Route not found."}})
                 return
             try:
@@ -167,6 +193,64 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                 return
             except ValueError as exc:
                 self._send(400, {"error": {"code": "INVALID_REQUEST", "message": str(exc)}})
+                return
+
+            if route == "/api/v1/requests":
+                if set(payload) - {"intent", "outcome_id", "workspace_slug"}:
+                    self._send(400, {"error": {"code": "INVALID_REQUEST", "message": "Only intent, outcome_id and workspace_slug are accepted."}})
+                    return
+
+                intent = payload.get("intent")
+                if not isinstance(intent, str) or not intent.strip():
+                    self._send(400, {"error": {"code": "INVALID_INTENT", "message": "Intent must be a non-empty string."}})
+                    return
+                if len(intent.strip()) > 2000:
+                    self._send(400, {"error": {"code": "INVALID_INTENT", "message": "Intent must not exceed 2000 characters."}})
+                    return
+
+                outcome_id = payload.get("outcome_id")
+                if outcome_id is not None:
+                    if not isinstance(outcome_id, str) or find_outcome(outcome_id) is None:
+                        self._send(400, {"error": {"code": "UNKNOWN_OUTCOME", "message": "Outcome is not registered in the local catalog."}})
+                        return
+
+                workspace_slug = payload.get("workspace_slug")
+                if workspace_slug is not None:
+                    if not isinstance(workspace_slug, str) or not SLUG_RE.fullmatch(workspace_slug):
+                        self._send(400, {"error": {"code": "INVALID_WORKSPACE", "message": "Workspace reference must be a valid workspace slug."}})
+                        return
+                    workspace_path = (workspaces / workspace_slug).resolve()
+                    if workspace_path.parent != workspaces.resolve() or not (workspace_path / "workspace.json").is_file():
+                        self._send(404, {"error": {"code": "UNKNOWN_WORKSPACE", "message": "Workspace was not found."}})
+                        return
+
+                request_id = str(uuid.uuid4())
+                created_at = datetime.now(timezone.utc).isoformat()
+                record = {
+                    "schema_version": "1.0.0",
+                    "id": request_id,
+                    "intent": intent.strip(),
+                    "outcome_id": outcome_id,
+                    "workspace_slug": workspace_slug,
+                    "status": "CAPTURED",
+                    "execution_state": "NOT_STARTED",
+                    "created_at": created_at,
+                }
+                request_path = requests_dir / (request_id + ".json")
+                descriptor = os.open(request_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+                try:
+                    os.write(descriptor, json.dumps(record, ensure_ascii=False, indent=2).encode("utf-8") + b"\n")
+                finally:
+                    os.close(descriptor)
+                self._audit_request({
+                    "event": "INTENT_CAPTURED",
+                    "request_id": request_id,
+                    "outcome_id": outcome_id,
+                    "workspace_slug": workspace_slug,
+                    "timestamp": created_at,
+                    "peer": self.client_address[0],
+                })
+                self._send(201, record)
                 return
 
             if route == "/api/v1/processes/execute":

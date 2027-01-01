@@ -4,7 +4,7 @@
   "product_id": "jaryan",
   "repository": "metsam-mastem/Jaryan-OS",
   "baseline_commit": "0234cc1ec6ddeffc995e91e15952305893ec5d8b",
-  "generated_at": "2026-12-28",
+  "generated_at": "2027-01-01",
   "authority": "Canonical JARYAN module identity and ownership registry. Existing subsystem registries remain authoritative for their own entity families.",
   "status": "INITIAL_ARCHITECTURE_BASELINE",
   "modules": [
@@ -18,13 +18,19 @@
       "canonical_paths": [
         "apps/",
         "projects/jaryan-workstation/",
-        "docs/UNIVERSAL_WORKBENCH/"
+        "docs/UNIVERSAL_WORKBENCH/",
+        "registry/jaryan-outcomes.json",
+        "schemas/jaryan-outcome-catalog.schema.json",
+        "schemas/jaryan-intent-request.schema.json"
       ],
       "purpose": "Provide consistent user-facing workspaces, project navigation and interaction surfaces across web, Android, desktop and CLI targets.",
       "interfaces": [
         "workspace APIs",
         "project metadata",
-        "UI composition contracts"
+        "UI composition contracts",
+        "outcome catalog registry",
+        "intent request API",
+        "request status lifecycle"
       ],
       "dependencies": [
         "capability-orchestration",
@@ -33,7 +39,10 @@
       "outputs": [
         "workspace sessions",
         "project views",
-        "user interaction events"
+        "user interaction events",
+        "captured outcome requests",
+        "outcome selections",
+        "request progress views"
       ],
       "maturity": {
         "documentation": "DOCUMENTED",

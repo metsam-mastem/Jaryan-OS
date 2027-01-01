@@ -16,6 +16,7 @@ JARYAN is a modular, evidence-driven environment for transforming intent, knowle
 - [JARYAN Platform Architecture](docs/JARYAN_PLATFORM/README.md)
 - [System Charter and Product Identity](docs/JARYAN_PLATFORM/SYSTEM_CHARTER.md)
 - [System Architecture](docs/JARYAN_PLATFORM/SYSTEM_ARCHITECTURE.md)
+- [Outcome-First Experience Architecture](docs/JARYAN_PLATFORM/OUTCOME_FIRST_EXPERIENCE_ARCHITECTURE.md)
 - [Input / Processing / Output Model](docs/JARYAN_PLATFORM/INPUT_PROCESSING_OUTPUT_MODEL.md)
 - [Capability and Artifact Taxonomy](docs/JARYAN_PLATFORM/CAPABILITY_AND_ARTIFACT_TAXONOMY.md)
 - [Knowledge, Dataset and Graph Engineering](docs/JARYAN_PLATFORM/KNOWLEDGE_DATA_GRAPH_ENGINEERING.md)

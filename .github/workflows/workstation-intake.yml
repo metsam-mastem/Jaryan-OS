@@ -1,0 +1,60 @@
+name: JARYAN Workstation Intake Validation
+
+on:
+  push:
+    branches:
+      - "feat/outcome-first-experience-*"
+    paths:
+      - "projects/jaryan-workstation/**"
+      - "registry/jaryan-outcomes.json"
+      - "registry/jaryan-modules.json"
+      - "schemas/jaryan-*.schema.json"
+      - ".github/workflows/workstation-intake.yml"
+  pull_request:
+    paths:
+      - "projects/jaryan-workstation/**"
+      - "registry/jaryan-outcomes.json"
+      - "registry/jaryan-modules.json"
+      - "schemas/jaryan-*.schema.json"
+      - ".github/workflows/workstation-intake.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  workstation-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Workstation source and tests
+        working-directory: projects/jaryan-workstation
+        run: python -m compileall -q src tests
+
+      - name: Run Workstation unit and API tests
+        working-directory: projects/jaryan-workstation
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate outcome registry JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          catalog = json.loads(Path("registry/jaryan-outcomes.json").read_text(encoding="utf-8"))
+          schema = json.loads(Path("schemas/jaryan-outcome-catalog.schema.json").read_text(encoding="utf-8"))
+          ids = [item["id"] for item in catalog["outcomes"]]
+          assert catalog["registry_id"] == schema["properties"]["registry_id"]["const"]
+          assert len(ids) == len(set(ids))
+          assert catalog["execution_boundary"] == "REQUEST_INTAKE_ONLY"
+          assert all(item["availability"] == "REQUEST_INTAKE_ONLY" for item in catalog["outcomes"])
+          print(f"Outcome registry structure valid: {len(ids)} unique outcomes.")
+          PY

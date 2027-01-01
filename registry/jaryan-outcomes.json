@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "jaryan.outcome-catalog",
+  "owner_module_id": "JRY-MOD-000001",
+  "product_id": "jaryan",
+  "status": "INITIAL_INTAKE_CATALOG",
+  "generated_at": "2027-01-01",
+  "authority": "Canonical user-facing outcome offers for the JARYAN Workstation intake pilot. Entries describe request categories, not guaranteed executable services.",
+  "execution_boundary": "REQUEST_INTAKE_ONLY",
+  "outcomes": [
+    {
+      "id": "product_landing_page",
+      "title": "صفحه معرفی محصول",
+      "description": "برای محصول یا خدمت خود یک صفحه معرفی ساختاریافته تعریف کنید.",
+      "category": "digital_product",
+      "deliverables": ["ساختار صفحه", "متن معرفی اولیه", "فهرست دارایی‌های بصری موردنیاز"],
+      "input_hints": ["نام محصول", "مخاطب هدف", "ویژگی‌های مهم"],
+      "availability": "REQUEST_INTAKE_ONLY"
+    },
+    {
+      "id": "research_report",
+      "title": "گزارش تحقیق",
+      "description": "یک موضوع، مسئله یا بازار را به گزارشی قابل بررسی تبدیل کنید.",
+      "category": "research",
+      "deliverables": ["طرح تحقیق", "یافته‌های ساختاریافته", "فهرست منابع و شواهد موردنیاز"],
+      "input_hints": ["موضوع", "پرسش اصلی", "محدوده تحقیق"],
+      "availability": "REQUEST_INTAKE_ONLY"
+    },
+    {
+      "id": "content_campaign",
+      "title": "بسته محتوای تبلیغاتی",
+      "description": "برای معرفی محصول یا کمپین خود یک درخواست محتوایی ثبت کنید.",
+      "category": "content",
+      "deliverables": ["پیام اصلی", "پیشنهاد متن تبلیغ", "فهرست خروجی‌های بصری و کانالی"],
+      "input_hints": ["محصول", "هدف کمپین", "کانال انتشار"],
+      "availability": "REQUEST_INTAKE_ONLY"
+    },
+    {
+      "id": "data_analysis",
+      "title": "تحلیل داده",
+      "description": "داده‌های خود را برای استخراج الگوها و پاسخ به یک پرسش بررسی کنید.",
+      "category": "data",
+      "deliverables": ["تعریف پرسش تحلیلی", "طرح تحلیل", "مشخصات گزارش و نمودار"],
+      "input_hints": ["فایل یا منبع داده", "پرسش موردنظر", "بازه زمانی"],
+      "availability": "REQUEST_INTAKE_ONLY"
+    },
+    {
+      "id": "software_prototype",
+      "title": "نمونه اولیه نرم‌افزار",
+      "description": "ایده یا نیاز خود را به یک نمونه اولیه قابل ارزیابی تبدیل کنید.",
+      "category": "software",
+      "deliverables": ["شرح قابلیت‌ها", "جریان‌های اصلی کاربر", "معیارهای پذیرش نمونه اولیه"],
+      "input_hints": ["مسئله", "کاربران", "قابلیت‌های ضروری"],
+      "availability": "REQUEST_INTAKE_ONLY"
+    },
+    {
+      "id": "custom_request",
+      "title": "درخواست دیگر",
+      "description": "اگر خروجی موردنظر در فهرست نیست، آن را با زبان خودتان توضیح دهید.",
+      "category": "general",
+      "deliverables": ["درخواست ثبت‌شده برای بررسی و طبقه‌بندی"],
+      "input_hints": ["نتیجه‌ای که می‌خواهید به دست آورید"],
+      "availability": "REQUEST_INTAKE_ONLY"
+    }
+  ]
+}

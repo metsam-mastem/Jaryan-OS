@@ -1,6 +1,8 @@
 # CI/CD and Release Engineering
 
 ## Pull request pipeline
+The outcome-first intake pilot is gated by `.github/workflows/workstation-intake.yml`, which compiles the Workstation source, runs its unit/API suite and validates the outcome registry structure on the feature branch and pull requests.
+
 1. Checkout exact commit with least-privilege token permissions.
 2. Set up Python 3.11+.
 3. Compile Python modules.
