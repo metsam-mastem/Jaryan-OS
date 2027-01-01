@@ -6,7 +6,7 @@
   "reason": "EMERGENCY",
   "repository_revision": "e1590e61f3a0dfd7a5208d456315bc81f8c02d06",
   "state_ref": "examples/project-continuity/state.valid.json",
-  "state_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "state_sha256": "2dafc4dd0252f712e2b4d259d4e0e6fa471c501aa2e3418502482d544f1ba8cb",
   "verification": {
     "status": "NOT_RUN",
     "checks": [
