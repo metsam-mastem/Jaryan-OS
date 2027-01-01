@@ -1,0 +1,10 @@
+[package]
+name = "jrw-vault-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Rust core for the JARYAN content-addressed resource vault"
+
+[dependencies]
+sha2 = "0.10"
+zstd = "0.13"
