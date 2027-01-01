@@ -1,0 +1,16 @@
+schema_version: 1.0.0
+project_id: JRY-CRE-001
+assets:
+  - {id: OBJ-CHAR-NARA-001, type: character, name: Nara, use: [game, film, animation], status: specified}
+  - {id: OBJ-CHAR-PULSE-001, type: character_companion, name: Pulse, use: [game, film, animation], status: specified}
+  - {id: OBJ-CHAR-WARDEN-001, type: hazard_character, name: Warden, use: [game, film, animation], status: specified}
+  - {id: OBJ-SHARD-001, type: collectible_prop, name: Memory Shard, use: [game, film, motion_graphics], status: specified}
+  - {id: OBJ-GATE-001, type: environment_prop, name: Relay Gate, use: [game, film, animation], status: specified}
+  - {id: OBJ-ENV-001, type: environment_module, name: Rail Wall, use: [game, film, animation], status: specified}
+  - {id: OBJ-ENV-002, type: environment_module, name: Platform Floor, use: [game, film, animation], status: specified}
+  - {id: OBJ-UI-001, type: interface, name: Objective HUD, use: [game, motion_graphics], status: specified}
+  - {id: OBJ-AUD-001, type: audio_motif, name: Three-note Memory Motif, use: [game, film, animation], status: specified}
+locations:
+  - {id: LOC-QUIET-01, name: The Quiet Transitway, status: specified}
+  - {id: LOC-ARCHIVE-02, name: Flooded Memory Archive, status: concept}
+  - {id: LOC-RELAY-03, name: The Last Relay, status: concept}

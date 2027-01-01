@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>NEON FRONTIER — The Quiet Transitway</title>
+<style>
+:root{color-scheme:dark;--ink:#101522;--cyan:#48e5e8;--amber:#ffb547;--mist:#dde7e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1d3040,var(--ink) 70%);color:var(--mist);font:16px/1.45 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px}
+main{width:min(920px,100%)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}h1{font-size:clamp(22px,5vw,36px);letter-spacing:.08em;margin:0;color:var(--cyan)}p{margin:4px 0;color:#aab8c4}.hud{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #405463;border-radius:999px;padding:7px 12px;font-size:14px}canvas{display:block;width:100%;height:auto;border:1px solid #3b5866;border-radius:14px;background:#121b2a;box-shadow:0 20px 70px #0008;touch-action:none}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,42px);gap:5px}.pad button,.actions button{background:#1b2b3b;border:1px solid #4d6978;color:var(--mist);border-radius:9px;font-size:18px;touch-action:none}.pad button:active,.actions button:active{background:#315064}.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}.actions{display:flex;gap:8px}.actions button{padding:10px 14px;font-size:14px}.hint{font-size:13px;color:#91a6b5;margin-top:10px}.status{min-height:26px;color:var(--amber);font-weight:600}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>NEON FRONTIER</h1><p>THE QUIET TRANSITWAY · PLAYABLE PROTOTYPE 0.1</p></div><div class="hud"><span class="pill" id="shards">SHARDS 0 / 3</span><span class="pill" id="state">SIGNAL LOST</span></div></header>
+<canvas id="game" width="900" height="500" aria-label="Top-down neon transitway game. Move Nara, collect three amber memory shards and reach the cyan relay gate."></canvas>
+<div class="status" id="message" aria-live="polite">Find the three memory shards. Avoid the Warden. Reach the relay gate.</div>
+<div class="controls">
+<div class="pad" aria-label="Touch movement controls">
+<button class="up" data-key="ArrowUp" aria-label="Move up">↑</button><button class="left" data-key="ArrowLeft" aria-label="Move left">←</button><button class="down" data-key="ArrowDown" aria-label="Move down">↓</button><button class="right" data-key="ArrowRight" aria-label="Move right">→</button>
+</div>
+<div class="actions"><button id="restart">Restart</button><button id="mute" aria-pressed="false">Sound: on</button></div>
+</div>
+<p class="hint">Keyboard: WASD or arrow keys · Touch: directional pad · Collect all shards, then enter the relay.</p>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=900,H=500,keys=new Set();
+let player,shards,warden,gate,won,muted,audio,flash,last=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function tone(freq=440,duration=.09,type='sine',volume=.035){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+function reset(){player={x:82,y:250,r:13,speed:225};shards=[{x:270,y:110,taken:false},{x:510,y:380,taken:false},{x:690,y:145,taken:false}];warden={x:430,y:245,base:245,phase:0};gate={x:820,y:250};won=false;flash=0;$('message').textContent='Find the three memory shards. Avoid the Warden. Reach the relay gate.';updateHud()}
+function updateHud(){const n=shards.filter(s=>s.taken).length;$('shards').textContent='SHARDS '+n+' / 3';$('state').textContent=won?'SIGNAL RESTORED':n===3?'GATE UNLOCKED':'SIGNAL LOST'}
+function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function draw(){
+ctx.clearRect(0,0,W,H);
+const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1c2b3a');g.addColorStop(1,'#101522');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.strokeStyle='#263e4d';ctx.lineWidth=2;for(let x=0;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ctx.fillStyle='#192532';ctx.fillRect(0,35,W,20);ctx.fillRect(0,H-55,W,20);
+ctx.strokeStyle='#3d5a66';ctx.lineWidth=5;ctx.strokeRect(12,65,W-24,H-130);
+ctx.setLineDash([14,18]);ctx.strokeStyle='#4b626b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(40,250);ctx.lineTo(860,250);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#223543';ctx.fillRect(160,85,18,85);ctx.fillRect(350,325,20,90);ctx.fillRect(590,75,22,100);ctx.fillRect(650,300,18,80);
+ctx.save();ctx.shadowBlur=22;ctx.shadowColor='#48e5e8';ctx.strokeStyle=shards.every(s=>s.taken)?'#48e5e8':'#41606a';ctx.lineWidth=5;ctx.strokeRect(gate.x-17,gate.y-48,34,96);ctx.restore();ctx.fillStyle='#a7c7cb';ctx.font='13px system-ui';ctx.fillText('RELAY',gate.x-20,gate.y+67);
+shards.forEach(s=>{if(s.taken)return;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Math.PI/4);ctx.shadowBlur=24;ctx.shadowColor='#ffb547';ctx.fillStyle='#ffb547';ctx.fillRect(-10,-10,20,20);ctx.restore();circle(s.x,s.y,3,'#fff0c8')});
+ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#ff6c7d';circle(warden.x,warden.y,17,'#ff6c7d');circle(warden.x,warden.y,6,'#ffe0e4');ctx.strokeStyle='#ff6c7d66';ctx.lineWidth=2;ctx.beginPath();ctx.arc(warden.x,warden.y,31+Math.sin(warden.phase)*4,0,Math.PI*2);ctx.stroke();ctx.restore();
+ctx.save();ctx.shadowBlur=20;ctx.shadowColor='#48e5e8';circle(player.x,player.y,player.r,'#48e5e8');circle(player.x+4,player.y-3,4,'#10202b');ctx.restore();
+ctx.fillStyle='#a9bdc7';ctx.font='14px system-ui';ctx.fillText('NARA',player.x-19,player.y+30);
+if(won){ctx.fillStyle='#071019bb';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#48e5e8';ctx.font='bold 38px system-ui';ctx.fillText('SIGNAL RESTORED',W/2,H/2-8);ctx.fillStyle='#dde7e8';ctx.font='18px system-ui';ctx.fillText('THEY WERE HERE.',W/2,H/2+30);ctx.textAlign='left'}
+}
+function update(dt){
+if(won)return;let dx=0,dy=0;if(keys.has('ArrowLeft')||keys.has('a'))dx--;if(keys.has('ArrowRight')||keys.has('d'))dx++;if(keys.has('ArrowUp')||keys.has('w'))dy--;if(keys.has('ArrowDown')||keys.has('s'))dy++;
+const mag=Math.hypot(dx,dy)||1;player.x=clamp(player.x+dx/mag*player.speed*dt,35,W-35);player.y=clamp(player.y+dy/mag*player.speed*dt,85,H-85);
+warden.phase+=dt*3;warden.y=warden.base+Math.sin(warden.phase)*105;
+shards.forEach(s=>{if(!s.taken&&Math.hypot(player.x-s.x,player.y-s.y)<player.r+13){s.taken=true;tone(660,.16,'triangle');$('message').textContent='Memory fragment recovered.';updateHud()}});
+if(Math.hypot(player.x-warden.x,player.y-warden.y)<player.r+17){player.x=82;player.y=250;tone(130,.22,'sawtooth',.025);$('message').textContent='The Warden found your signal. Return to the entry point.'}
+if(shards.every(s=>s.taken)&&Math.hypot(player.x-gate.x,player.y-gate.y)<48){won=true;tone(520,.35,'sine');setTimeout(()=>tone(780,.5,'sine'),120);$('message').textContent='A voice returns from the dark. They were here.';updateHud()}
+}
+function loop(t){const dt=Math.min((t-last)/1000||0,.035);last=t;update(dt);draw();requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(k)});
+window.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k)});
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
+$('restart').addEventListener('click',reset);$('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent='Sound: '+(muted?'off':'on');$('mute').setAttribute('aria-pressed',String(muted))});
+reset();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
