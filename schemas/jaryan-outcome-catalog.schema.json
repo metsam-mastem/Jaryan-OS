@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaryan.local/schemas/jaryan-outcome-catalog.schema.json",
+  "title": "JARYAN Outcome Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "owner_module_id", "execution_boundary", "outcomes"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry_id": {"const": "jaryan.outcome-catalog"},
+    "owner_module_id": {"type": "string"},
+    "product_id": {"type": "string"},
+    "status": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date"},
+    "authority": {"type": "string"},
+    "execution_boundary": {"const": "REQUEST_INTAKE_ONLY"},
+    "outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "description", "category", "deliverables", "input_hints", "availability"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+          "title": {"type": "string", "minLength": 1},
+          "description": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "deliverables": {"type": "array", "items": {"type": "string"}},
+          "input_hints": {"type": "array", "items": {"type": "string"}},
+          "availability": {"const": "REQUEST_INTAKE_ONLY"}
+        }
+      }
+    }
+  }
+}
