@@ -92,7 +92,8 @@ document.querySelector('#intent-form').addEventListener('submit', async (event) 
   event.preventDefault();
   const status = document.querySelector('#intent-status');
   const field = document.querySelector('#intent');
-  const selected = selectedOutcome ? document.querySelector('[data-outcome-id="' + CSS.escape(selectedOutcome) + '"] strong') : null;
+  const selectedCard = selectedOutcome ? Array.from(document.querySelectorAll('.outcome')).find(card => card.dataset.outcomeId === selectedOutcome) : null;
+  const selected = selectedCard ? selectedCard.querySelector('strong') : null;
   const intent = field.value.trim() || (selected ? 'درخواست: ' + selected.textContent : '');
   if (!intent) {
     status.textContent = 'یک گزینه انتخاب کنید یا خواسته خود را بنویسید.';
