@@ -20,7 +20,7 @@ Nematisport is not a greenfield storefront. It is an evolving modular commerce a
 | Catalogue | Source provenance, review and approval foundations | Imported source content is not proof of current price, stock or rights |
 | Checkout | Purchase-request intake | Not equivalent to confirmed order, stock reservation or payment |
 | AI | Domain-specific AI receptionist merged | Production model/provider and knowledge-governance qualification remain separate gates |
-| Deployment | Self-hosted Linux VPS target integrated by PR #170; host templates remain in open PR #171 | Main README reflects the self-hosted target; no server provisioning is evidenced |
+| Deployment | Self-hosted Linux VPS target integrated by PR #170; Caddy and host backup templates merged by PR #171 | No server provisioning is evidenced |
 | Clients | Android and Windows native foundations in PRs #146/#147 | PR #147 describes a health-probe vertical slice; authenticated workflows are gated |
 
 ## 3. Product domains
@@ -43,7 +43,7 @@ Keep garment MES and print MIS as bounded contexts. They may share customer, quo
 
 - PR #170 has now merged; current main commit `e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0` records the owner-controlled Linux VPS decision, Docker Compose, Caddy, persistent host storage and off-host backups.
 - The current main README now reflects the self-hosted target.
-- PR #171 adds Caddy and systemd backup templates but remains open; GitHub currently reports `mergeable=false` after its base moved to main. Reconcile its changed files and exact-head checks before integration.
+- PR #171 added Caddy and systemd backup templates and is now merged at `6808827934a87f8f321d87119f9db7b7ad3c24fb`. Its exact-head CI and Security checks passed before merge; post-merge workflow evidence remains unconfirmed. The systemd backup timer is a template and is not evidence that a host timer was installed or activated.
 - No VPS provisioning, DNS cutover, backup timer installation or production deployment is claimed.
 
 ### 4.2 SQLite/PostgreSQL boundary
@@ -75,13 +75,13 @@ Changed-file lists were retrieved for all 13 PRs in the pre-merge snapshot. PR #
 - `README.md`: PRs #170 and #147.
 - `.github/workflows/release-delivery.yml` and `docs/RELEASE-ENGINEERING.md`: PRs #146 and #147.
 
-GitHub reports `mergeable=false` for PR #158, #156, #146 and #171 in the refreshed snapshot. PR #165 currently also reports mergeable=false in the live API snapshot. This is a mergeability warning, not a fully diagnosed conflict report. Do not force merge or guess at a conflict resolution. Inspect merge base and combined diffs, then re-run exact-head CI after any rebase or conflict resolution.
+The earlier source snapshot reported `mergeable=false` for PR #158, #156, #146 and #171; PR #171 has since merged. PR #165 also reported `mergeable=false` at that inspection. These are time-sensitive mergeability observations, not fully diagnosed conflict reports. Refresh each open PR's live state, merge base and combined diff before any integration; do not force merge or guess at a conflict resolution.
 
 ## 6. Verification evidence
 
 GitHub Actions workflow runs associated with the inspected PR head commits returned completed/success for the following PRs (these exact-head results do not replace a new run after rebase or conflict resolution):
 
-- #171: CI, Security analysis (head checks passed, but current mergeability is false).
+- #171: CI, Security analysis (exact-head checks passed before its subsequent merge; post-merge workflow evidence not confirmed).
 - #170: CI, Security analysis; PR has since merged into main.
 - #165: CI, PostgreSQL integration, Security analysis.
 - #164: CI, Security analysis.
