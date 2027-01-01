@@ -20,7 +20,7 @@ Nematisport is not a greenfield storefront. It is an evolving modular commerce a
 | Catalogue | Source provenance, review and approval foundations | Imported source content is not proof of current price, stock or rights |
 | Checkout | Purchase-request intake | Not equivalent to confirmed order, stock reservation or payment |
 | AI | Domain-specific AI receptionist merged | Production model/provider and knowledge-governance qualification remain separate gates |
-| Deployment | Self-hosted Linux VPS target in open PRs #170/#171 | Main README is stale and still describes managed Node.js hosting; no server provisioning is evidenced |
+| Deployment | Self-hosted Linux VPS target integrated in PR #170; host templates remain in open PR #171 | Main README is stale and still describes managed Node.js hosting; no server provisioning is evidenced |
 | Clients | Android and Windows native foundations in PRs #146/#147 | PR #147 describes a health-probe vertical slice; authenticated workflows are gated |
 
 ## 3. Product domains
@@ -64,7 +64,7 @@ PR #147 adds Android Kotlin/Jetpack Compose and Windows WPF foundations. Its fir
 
 ## 5. Collision and dependency findings
 
-Changed-file lists for all 11 currently open PRs were inspected in the refreshed snapshot. The 13-PR collision inventory below is the earlier pre-merge snapshot and still identifies shared paths among PRs that remain open. Repeated paths include:
+Changed-file lists were retrieved for all 13 PRs in the pre-merge snapshot. PR #164 and #170 have since merged; the shared-path collision register below is retained for the remaining open PRs where those overlaps still apply. Repeated paths include:
 
 - `.github/workflows/postgres-integration.yml`: PRs #158, #161, #165.
 - `lib/local-db.mjs`: PRs #158, #161, #165.
@@ -75,7 +75,7 @@ Changed-file lists for all 11 currently open PRs were inspected in the refreshed
 - `README.md`: PRs #170 and #147.
 - `.github/workflows/release-delivery.yml` and `docs/RELEASE-ENGINEERING.md`: PRs #146 and #147.
 
-GitHub reports `mergeable=false` for PR #158, #165, #146 and #171 in the refreshed snapshot. This is a mergeability warning, not a fully diagnosed conflict report. Do not force merge or guess at a conflict resolution. Inspect merge base and combined diffs, then re-run exact-head CI after any rebase or conflict resolution.
+GitHub reports `mergeable=false` for PR #158, #156, #146 and #171 in the refreshed snapshot. PR #165 currently also reports mergeable=false in the live API snapshot. This is a mergeability warning, not a fully diagnosed conflict report. Do not force merge or guess at a conflict resolution. Inspect merge base and combined diffs, then re-run exact-head CI after any rebase or conflict resolution.
 
 ## 6. Verification evidence
 
