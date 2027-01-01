@@ -1,14 +1,14 @@
 # Nematisport — Pull Request Dependency and Collision Matrix
 
 **Snapshot:** 2027-01-02  
-**Open PR count returned by refreshed GitHub search:** 11  
+**Open PR count returned by refreshed GitHub search:** 10  
 **Rule:** Draft and active work is preserved. This case-study process did not merge, close, rebase or edit source PRs. PRs #164 and #170 were independently merged upstream during the snapshot refresh.
 
 ## 1. Current open PR inventory
 
 | PR | Scope | Base → head | Current handling |
 |---|---|---|---|
-| #171 | Self-hosted host and backup templates | main → #171 branch | #170 is merged; #171 remains open and GitHub currently reports mergeable=false; CI/Security success on inspected head |
+| #171 | Caddy reverse-proxy and host backup templates | main → #171 branch | **MERGED** at `6808827934a87f8f321d87119f9db7b7ad3c24fb`; exact-head CI/Security passed; post-merge runs not confirmed |
 | #165 | Artwork Vault metadata and quarantine contract | main → #165 branch | Mergeability false; shared persistence/migration files; CI/PostgreSQL/Security success |
 | #163 | Fast-track audit and OSS reuse documentation | main → #163 branch | Documentation-only; no workflow run returned |
 | #161 | Catalogue import queue persistence and admin UI | #160 branch → #161 branch | Child of #160; shared DB/migration files; CI/PostgreSQL/Security success |
@@ -48,9 +48,9 @@ PR #164's print intake/readiness contract is integrated. PR #165 defines artwork
 
 ### Self-hosted delivery
 
-`main (PR #170 merged) → #171`
+`main (PR #170 and #171 merged)`
 
-The self-hosted ADR and README alignment are already integrated by #170. PR #171 is now based on main and adds host templates; GitHub reports mergeable=false in the refreshed snapshot. Review its diff against the merged deployment docs and keep the server timer disabled until host-specific values, destination, credentials, encryption, retention and restore tests are approved.
+The self-hosted ADR and host/backup templates from #170/#171 are integrated. The backup timer remains a template and is not installed/enabled. Host-specific destination, credentials, encryption, retention and restore tests remain owner-controlled gates.
 
 ### Native clients and packaging
 
@@ -78,7 +78,7 @@ The importer is guarded for a disposable PostgreSQL target and is not a producti
 | `.github/workflows/release-delivery.yml` | #146, #147 | Server bundle and native artifacts must remain coherent |
 | `docs/RELEASE-ENGINEERING.md` | #146, #147 | Delivery matrix and platform status need one canonical update |
 
-GitHub reports `mergeable=false` for #158, #156, #146 and #171; the API also reports false for #165. The precise conflict cause has not been established; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
+GitHub reports `mergeable=false` for #158, #156, #146, #163 and #165. PR #171 is merged. The precise conflict cause has not been established; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
 
 ## 5. Recommended integration order
 
