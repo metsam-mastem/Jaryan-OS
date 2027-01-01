@@ -1,0 +1,127 @@
+# Nematisport — Repository and Architecture Audit
+
+**Audit date:** 2027-01-02  
+**Source baseline:** `main@9c226d73dd1b1b4b93039fbbcab14061fa00dc56` (as referenced by the inspected active PRs)  
+**Method:** GitHub metadata, recursive tree, README, agent contract, package manifest, project roadmap, remediation register, PR changed-file lists, PR descriptions and exact-head workflow runs.
+
+## 1. Executive finding
+
+Nematisport is not a greenfield storefront. It is an evolving modular commerce and operations application. The fastest safe route is to preserve its current Next.js application and domain contracts, then close the highest-risk integration gaps in dependency order. A wholesale replacement with an ERP or commerce framework would introduce migration, identity, data and workflow costs without evidence that it is necessary.
+
+## 2. Observed baseline
+
+| Area | Observed state | Qualification |
+|---|---|---|
+| Web stack | Next.js 15.5.7, React 19.1.1, TypeScript | Confirmed in package.json |
+| Runtime | Node.js 22 CI/container target | Confirmed in CI workflow |
+| UI | Persian-first, bilingual RTL/LTR | Confirmed in product documentation and application scope |
+| Persistence | SQLite adapter and PostgreSQL runtime/schema | SQLite is current single-instance persistence profile; PostgreSQL business-route cutover is not established |
+| Identity | OIDC-oriented session and scoped RBAC foundation | Live provider, MFA, step-up and recovery qualification remain incomplete |
+| Catalogue | Source provenance, review and approval foundations | Imported source content is not proof of current price, stock or rights |
+| Checkout | Purchase-request intake | Not equivalent to confirmed order, stock reservation or payment |
+| AI | Domain-specific AI receptionist merged | Production model/provider and knowledge-governance qualification remain separate gates |
+| Deployment | Self-hosted Linux VPS target in open PRs #170/#171 | Main README is stale and still describes managed Node.js hosting; no server provisioning is evidenced |
+| Clients | Android and Windows native foundations in PRs #146/#147 | PR #147 describes a health-probe vertical slice; authenticated workflows are gated |
+
+## 3. Product domains
+
+1. **Storefront and customer experience:** product discovery, collections, detail pages, language routes and responsive UI.
+2. **Catalogue governance:** source intake, provenance, review queue, commercial/inventory/media-rights/catalog decisions and publication gate.
+3. **Customer operations:** enquiry intake, customer support, AI receptionist, quotation issue/revision and customer-only acceptance.
+4. **Commerce core:** purchase requests, orders, idempotency, inventory reservation, expiry, cancellation and release.
+5. **Garment production:** product engineering, SKU/variants, BOM, material lots, work orders, routing, WIP, QC, subcontracting and dispatch.
+6. **Print operations:** print brief, artwork intake, preflight, proof, estimate, job ticket, production route, finishing, QC and delivery.
+7. **Finance and fulfilment:** integer monetary arithmetic, journal, payment lifecycle, settlement, refunds, shipping and returns.
+8. **Platform operations:** identity, RBAC, audit, persistence, deployment, backup/restore, observability and release.
+9. **Analytics and AI:** operational reports, approved knowledge retrieval, support routing and human escalation.
+
+Keep garment MES and print MIS as bounded contexts. They may share customer, quotation, order, inventory and audit contracts without being forced into one production state machine.
+
+## 4. Key architecture and documentation deviations
+
+### 4.1 Deployment decision drift
+
+- Main README currently describes managed Node.js hosting and provider-supported backups.
+- PR #170 records the newer owner-controlled Linux VPS decision, Docker Compose, Caddy, persistent host storage and off-host backups.
+- PR #171 adds Caddy and systemd backup templates.
+- Until these PRs are reviewed and integrated, the default-branch README is not aligned with the newer deployment decision.
+- No VPS, DNS cutover or production deployment is claimed.
+
+### 4.2 SQLite/PostgreSQL boundary
+
+PostgreSQL runtime, pool, migrations and schema integration have passed their reported PR checks. This does not prove that the active customer/admin routes use PostgreSQL or that real SQLite data has been migrated. Keep SQLite single-host and single-instance until rehearsal, reconciliation, restore and cutover gates pass.
+
+### 4.3 Catalogue source truth
+
+Telegram and other imported content are provenance evidence, not current commercial truth. A candidate must have independently supported product identity, variants, price policy, stock state and media rights before publication or purchase eligibility.
+
+### 4.4 Artwork safety boundary
+
+PR #165 creates metadata and quarantine contracts only. It explicitly does not enable upload, download, preview or public file serving. A durable private storage provider, upload grants, scanning, normalization and human approval remain follow-up work.
+
+### 4.5 Native client maturity
+
+PR #147 adds Android Kotlin/Jetpack Compose and Windows WPF foundations. Its first vertical slice checks server health. Native public-client OIDC/PKCE, bearer token validation, refresh rotation/revocation, signing and physical-device acceptance remain gates.
+
+## 5. Collision and dependency findings
+
+Changed-file lists for all 13 open PRs were inspected. Repeated paths include:
+
+- `.github/workflows/postgres-integration.yml`: PRs #158, #161, #165.
+- `lib/local-db.mjs`: PRs #158, #161, #165.
+- `scripts/migration-preflight.py`: PRs #158, #161, #165.
+- `scripts/test-postgres-schema.mjs`: PRs #158, #161, #165.
+- `lib/local-db.test.mjs`: PRs #158 and #165.
+- `app/admin/catalog/page.tsx`: PRs #158 and #161.
+- `README.md`: PRs #170 and #147.
+- `.github/workflows/release-delivery.yml` and `docs/RELEASE-ENGINEERING.md`: PRs #146 and #147.
+
+GitHub reports `mergeable=false` for PR #158 and #165. This is a mergeability warning, not a fully diagnosed conflict report. Do not force merge or guess at a conflict resolution. Inspect merge base and combined diffs, then re-run exact-head CI after any rebase or conflict resolution.
+
+## 6. Verification evidence
+
+GitHub Actions workflow runs associated with the inspected PR head commits returned completed/success for:
+
+- #171: CI, Security analysis.
+- #170: CI, Security analysis.
+- #165: CI, PostgreSQL integration, Security analysis.
+- #164: CI, Security analysis.
+- #161: CI, PostgreSQL integration, Security analysis.
+- #160: CI, PostgreSQL integration, Security analysis.
+- #158: CI, PostgreSQL integration, Security analysis.
+- #156: CI, Security analysis.
+- #147: CI, Native client CI, Security analysis.
+- #146: CI, Security analysis.
+- #142: CI, Security analysis.
+- #141: CI, PostgreSQL integration, Security analysis.
+
+PR #163 had no pull_request workflow run returned at inspection. These are PR-head workflow results, not proof that the combined future merge tree passes.
+
+The commit status API also showed Vercel failure statuses on many PR heads, while a Vercel deployment status was successful on some. Treat those deployment statuses separately from GitHub Actions CI; do not label them application CI failures or successes without inspecting the corresponding deployment details.
+
+## 7. Recommended architecture direction
+
+```text
+Next.js storefront / admin / customer portal
+                 |
+       Existing domain API contracts
+                 |
+ Identity + RBAC + audit + idempotency
+                 |
+       PostgreSQL system of record
+          /         |          \
+     Commerce   Production   Support/AI
+     catalog    Garment MES  Knowledge/tickets
+     quotes     Print MIS    Consent/reporting
+     orders     QC/WIP
+          \         |          /
+       Async jobs / event outbox
+                 |
+   Private media + artwork + delivery artifacts
+```
+
+This is a target architecture, not a statement that all services are already implemented. Start with a modular monolith and split workers/services only when workload, security, lifecycle or scale evidence justifies it.
+
+## 8. Source and reuse policy
+
+Use external projects as references or isolated services first. Before adopting code, record immutable upstream revision, exact file paths, SPDX license, notices, dependencies, security posture, compatibility tests, local patches and upgrade/removal plan. No external repository source was copied in this audit.
