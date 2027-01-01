@@ -2,6 +2,7 @@
 """Validate JPCE state, checkpoint and authorization examples."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -68,8 +69,18 @@ def validate_repository(root: Path = ROOT) -> list[str]:
             errors.append("checkpoint.project_id does not match state.project_id")
         if checkpoint.get("repository_revision") != state.get("repository", {}).get("revision"):
             errors.append("checkpoint.repository_revision does not match state.repository.revision")
-        if checkpoint.get("state_ref") != CONTRACTS["state"][1]:
+        state_ref = checkpoint.get("state_ref", "")
+        if state_ref != CONTRACTS["state"][1]:
             errors.append("checkpoint.state_ref does not reference the canonical example state")
+        state_path = (root / state_ref).resolve()
+        if not state_path.is_relative_to(root.resolve()):
+            errors.append("checkpoint.state_ref resolves outside the repository root")
+        elif state_path.is_file():
+            actual_digest = hashlib.sha256(state_path.read_bytes()).hexdigest()
+            if actual_digest != checkpoint.get("state_sha256"):
+                errors.append("checkpoint.state_sha256 does not match the referenced state bytes")
+        else:
+            errors.append("checkpoint.state_ref target does not exist")
     if "authorization" in instances and "state" in instances:
         authorization = instances["authorization"]
         if authorization.get("project_id") != instances["state"].get("project_id"):
@@ -83,7 +94,7 @@ def main() -> int:
         for error in errors:
             print(f"FAIL: {error}")
         return 1
-    print("PASS: JPCE schemas, examples and cross-record invariants validated")
+    print("PASS: JPCE schemas, examples, digests and cross-record invariants validated")
     return 0
 
 
