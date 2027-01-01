@@ -79,6 +79,6 @@ GitHub stores source references, project manifests, root IDs, provenance, schema
 
 ## Security and limitations
 
-Discovery and import remain data-only. Downloaded code is never executed by the vault. SHA-256 detects corruption relative to a trusted manifest; it does not authenticate the publisher. Manifest signatures, encryption, remote object storage, garbage collection, Tree-sitter indexing, QR resolution and the Rust accelerator are not implemented yet.
+Discovery and import remain data-only. Downloaded code is never executed by the vault. SHA-256 detects corruption relative to a trusted manifest; it does not authenticate the publisher. Manifest signatures, encryption, remote object storage, garbage collection, Tree-sitter indexing and QR resolution are not implemented yet. The Rust reference crate exists and passes CI, but it is not yet integrated into the Python CLI or worker.
 
 GitHub is the control plane, not the bulk data plane. GitHub documents a 100 MiB hard block for regular Git files and recommends keeping repositories small; Git LFS has plan-specific limits. Large immutable objects belong in a dedicated local or object-storage backend.
