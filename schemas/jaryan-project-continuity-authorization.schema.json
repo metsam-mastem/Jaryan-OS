@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JARYAN Project Continuity Authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorization_id",
+    "project_id",
+    "principal",
+    "scope",
+    "issued_at",
+    "decision",
+    "capabilities",
+    "constraints"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "authorization_id": {
+      "type": "string",
+      "pattern": "^JRY-AUTH-[A-Z0-9-]{4,80}$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "HUMAN",
+            "AGENT",
+            "SERVICE"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "branch",
+        "task_ids"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "format": "uri"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision": {
+      "enum": [
+        "ALLOW_SCOPED",
+        "DENY",
+        "REQUIRES_APPROVAL"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "DISCOVER",
+          "INSPECT",
+          "READ",
+          "TEST",
+          "WRITE_FEATURE_BRANCH",
+          "CREATE_COMMIT",
+          "CREATE_PULL_REQUEST",
+          "MERGE",
+          "DEPLOY",
+          "MIGRATE_LIVE_DATA",
+          "ACTIVATE_PAYMENT",
+          "ACCESS_SECRET",
+          "DELETE",
+          "FORCE_PUSH"
+        ]
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_deny",
+        "require_fresh_evidence",
+        "approval_required_for"
+      ],
+      "properties": {
+        "default_deny": {
+          "const": true
+        },
+        "require_fresh_evidence": {
+          "const": true
+        },
+        "approval_required_for": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "MERGE",
+              "DEPLOY",
+              "MIGRATE_LIVE_DATA",
+              "ACTIVATE_PAYMENT",
+              "ACCESS_SECRET",
+              "DELETE",
+              "FORCE_PUSH"
+            ]
+          }
+        },
+        "max_scope_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approval_ref": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "ALLOW_SCOPED"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "required": [
+          "approved_by",
+          "approval_ref",
+          "expires_at"
+        ]
+      }
+    }
+  ]
+}
