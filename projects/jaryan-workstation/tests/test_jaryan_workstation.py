@@ -85,5 +85,47 @@ class WorkstationApiTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_server(data_dir=Path(self.temp.name), host="0.0.0.0", port=0)
 
+
+    def test_outcome_catalog_returns_user_facing_products(self):
+        status, body = self.request("GET", "/api/v1/outcomes")
+        self.assertEqual(status, 200)
+        result = json.loads(body)
+        self.assertGreaterEqual(len(result["items"]), 3)
+        self.assertTrue(all(item.get("id") and item.get("title") and item.get("description") for item in result["items"]))
+
+    def test_create_and_list_intent_request_without_execution(self):
+        status, body = self.request("POST", "/api/v1/requests", {
+            "intent": "برای محصول جدیدم یک صفحه معرفی بساز.",
+            "outcome_id": "product_landing_page"
+        })
+        self.assertEqual(status, 201)
+        created = json.loads(body)
+        self.assertEqual(created["status"], "CAPTURED")
+        self.assertEqual(created["outcome_id"], "product_landing_page")
+        self.assertTrue((Path(self.temp.name) / "requests" / (created["id"] + ".json")).is_file())
+        status, body = self.request("GET", "/api/v1/requests")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["count"], 1)
+
+    def test_rejects_empty_intent_request(self):
+        status, body = self.request("POST", "/api/v1/requests", {"intent": "   "})
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body)["error"]["code"], "INVALID_INTENT")
+
+    def test_rejects_unknown_outcome_id(self):
+        status, body = self.request("POST", "/api/v1/requests", {
+            "intent": "Create something",
+            "outcome_id": "not-a-real-outcome"
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body)["error"]["code"], "UNKNOWN_OUTCOME")
+
+    def test_rejects_cross_origin_intent_submission(self):
+        status, body = self.request("POST", "/api/v1/requests", {
+            "intent": "Create a report"
+        }, {"Origin": "https://attacker.example"})
+        self.assertEqual(status, 403)
+        self.assertEqual(json.loads(body)["error"]["code"], "ORIGIN_REJECTED")
+
 if __name__ == "__main__":
     unittest.main()
