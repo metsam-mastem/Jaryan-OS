@@ -127,5 +127,29 @@ class WorkstationApiTests(unittest.TestCase):
         self.assertEqual(status, 403)
         self.assertEqual(json.loads(body)["error"]["code"], "ORIGIN_REJECTED")
 
+
+    def test_rejects_unexpected_intent_request_fields(self):
+        status, body = self.request("POST", "/api/v1/requests", {
+            "intent": "Create a report",
+            "shell_command": "whoami"
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body)["error"]["code"], "INVALID_REQUEST")
+
+    def test_rejects_oversized_intent(self):
+        status, body = self.request("POST", "/api/v1/requests", {
+            "intent": "x" * 2001
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body)["error"]["code"], "INVALID_INTENT")
+
+    def test_rejects_unknown_workspace_context(self):
+        status, body = self.request("POST", "/api/v1/requests", {
+            "intent": "Create a project report",
+            "workspace_slug": "missing-workspace"
+        })
+        self.assertEqual(status, 404)
+        self.assertEqual(json.loads(body)["error"]["code"], "UNKNOWN_WORKSPACE")
+
 if __name__ == "__main__":
     unittest.main()
