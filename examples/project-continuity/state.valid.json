@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "jaryan-os",
+  "snapshot_id": "JRY-CONT-EXAMPLE-0001",
+  "captured_at": "2027-01-02T00:00:00Z",
+  "repository": {
+    "url": "https://github.com/metsam-mastem/Jaryan-OS",
+    "default_branch": "main",
+    "active_branch": "feat/project-continuity-engine-v0.1-2027-01-02",
+    "revision": "e1590e61f3a0dfd7a5208d456315bc81f8c02d06",
+    "working_tree": "UNKNOWN"
+  },
+  "objective": "Deliver a revision-bound, chat-independent project continuity contract.",
+  "scope": {
+    "include": [
+      "schemas/jaryan-project-continuity-state.schema.json",
+      "docs/PROJECT_CONTINUITY/ENGINE"
+    ],
+    "exclude": [
+      "production deployment",
+      "live database migration",
+      "payment activation"
+    ]
+  },
+  "lifecycle_status": "ACTIVE",
+  "tasks": [
+    {
+      "task_id": "JPCE-001",
+      "title": "Validate state and checkpoint contracts",
+      "status": "IN_PROGRESS",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "All example packages validate against their schemas"
+      ],
+      "evidence_refs": [],
+      "next_action": "Run schema validation in CI"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "JPCE-ADR-0001",
+      "status": "PROPOSED",
+      "summary": "Extend existing Project Continuity and reuse CSE/UCM contracts.",
+      "record_ref": "docs/PROJECT_CONTINUITY/ENGINE/README.md"
+    }
+  ],
+  "blockers": [
+    {
+      "blocker_id": "JPCE-BLK-001",
+      "status": "OPEN",
+      "description": "Runtime persistence and clean-clone recovery drill are not implemented."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "JPCE-EV-001",
+      "kind": "SOURCE",
+      "status": "NOT_RUN",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "uri": "https://github.com/metsam-mastem/Jaryan-OS"
+    }
+  ],
+  "authorization_ref": "examples/project-continuity/authorization.valid.json",
+  "recovery": {
+    "checkpoint_id": "JRY-CKPT-EXAMPLE-0001",
+    "last_verified_revision": "e1590e61f3a0dfd7a5208d456315bc81f8c02d06",
+    "verification_status": "NOT_RUN",
+    "recovery_notes": "Illustrative contract fixture; not a verified live project snapshot."
+  }
+}

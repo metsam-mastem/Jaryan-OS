@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1.0",
+  "checkpoint_id": "JRY-CKPT-EXAMPLE-0001",
+  "project_id": "jaryan-os",
+  "created_at": "2027-01-02T00:00:00Z",
+  "reason": "EMERGENCY",
+  "repository_revision": "e1590e61f3a0dfd7a5208d456315bc81f8c02d06",
+  "state_ref": "examples/project-continuity/state.valid.json",
+  "state_sha256": "d1451c0b8a91668ece55589e3d844dc588ae7353ebb6d3395b9478a78b971d84",
+  "verification": {
+    "status": "NOT_RUN",
+    "checks": [
+      {
+        "check_id": "schema-validation",
+        "status": "NOT_RUN",
+        "detail": "Awaiting CI execution."
+      }
+    ]
+  },
+  "resumability": {
+    "status": "UNVERIFIED",
+    "known_gaps": [
+      "Runtime persistence not implemented",
+      "Fresh-session recovery drill not run"
+    ],
+    "requires_live_refresh": true,
+    "resume_command": "Read docs/PROJECT_CONTINUITY/ENGINE/RECOVERY_PROTOCOL.md"
+  },
+  "artifact_refs": []
+}

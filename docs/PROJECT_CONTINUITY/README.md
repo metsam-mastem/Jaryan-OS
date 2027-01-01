@@ -24,3 +24,18 @@ Run `python tools/validate_continuity.py` from the repository root. CI executes 
 ## EKTA Git Ecosystem continuity
 
 See [EKTA Git Ecosystem](../EKTA_GIT_ECOSYSTEM/README.md) and the [2026-12-19 session decision archive](../EKTA_GIT_ECOSYSTEM/CHAT_SESSION_ARCHIVE_2026-12-19.md) for the approved configuration, repository inventory, architecture, backup gates and migration plan.
+
+## JARYAN Project Continuity Engine (JPCE)
+
+JPCE extends this existing continuity package; it does not replace the historical EKTA records or create parallel context, event, artifact or capability registries.
+
+- [JPCE architecture and contracts](ENGINE/README.md)
+- [Emergency capture and verified recovery protocol](ENGINE/RECOVERY_PROTOCOL.md)
+- [Failure-injection and acceptance matrix](ENGINE/FAILURE_INJECTION_MATRIX.md)
+
+Machine-readable contracts:
+- `schemas/jaryan-project-continuity-state.schema.json`
+- `schemas/jaryan-project-continuity-checkpoint.schema.json`
+- `schemas/jaryan-project-continuity-authorization.schema.json`
+
+Run `python tools/validate_project_continuity.py` to validate example records, schema constraints, task/evidence references and checkpoint SHA-256 integrity. This structural validation is not a successful recovery drill or proof of a production runtime.

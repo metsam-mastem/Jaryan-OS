@@ -1,0 +1,38 @@
+name: JARYAN Project Continuity validation
+
+on:
+  pull_request:
+    paths:
+      - "schemas/jaryan-project-continuity-*.schema.json"
+      - "examples/project-continuity/**"
+      - "docs/PROJECT_CONTINUITY/ENGINE/**"
+      - "tools/validate_project_continuity.py"
+      - "tests/test_project_continuity_engine.py"
+      - ".github/workflows/project-continuity-validation.yml"
+  push:
+    branches: [main, "feat/**", "architecture/**"]
+    paths:
+      - "schemas/jaryan-project-continuity-*.schema.json"
+      - "examples/project-continuity/**"
+      - "docs/PROJECT_CONTINUITY/ENGINE/**"
+      - "tools/validate_project_continuity.py"
+      - "tests/test_project_continuity_engine.py"
+      - ".github/workflows/project-continuity-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  continuity-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install schema validator
+        run: python -m pip install "jsonschema>=4.22,<5.0"
+      - name: Validate schemas and example records
+        run: python tools/validate_project_continuity.py
+      - name: Run continuity invariant tests
+        run: python -m unittest discover -s tests -p "test_project_continuity_engine.py" -v
