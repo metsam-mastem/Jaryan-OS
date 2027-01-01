@@ -11,7 +11,7 @@
 | Work item | Status | Evidence / limitation |
 |---|---|---|
 | Source repository identity and access | PASS | GitHub repository metadata inspected |
-| Recursive source tree inventory | PASS | 415 entries; API response reported `truncated=false` |
+| Recursive source tree inventory | PASS | 483 entries; API response reported `truncated=false` |
 | Stack and package scripts | PASS | README, AGENTS.md and package.json inspected |
 | Product scope and major domains | RESEARCHED | Storefront, catalogue, customer operations, quotation, production/print, AI support and admin foundations identified |
 | Current open PR inventory | PASS | 11 open PRs returned by refreshed GitHub search |
