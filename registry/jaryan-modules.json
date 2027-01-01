@@ -4,7 +4,7 @@
   "product_id": "jaryan",
   "repository": "metsam-mastem/Jaryan-OS",
   "baseline_commit": "0234cc1ec6ddeffc995e91e15952305893ec5d8b",
-  "generated_at": "2026-12-28",
+  "generated_at": "2027-01-01",
   "authority": "Canonical JARYAN module identity and ownership registry. Existing subsystem registries remain authoritative for their own entity families.",
   "status": "INITIAL_ARCHITECTURE_BASELINE",
   "modules": [
