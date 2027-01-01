@@ -1,0 +1,16 @@
+{
+  "schema": "jaryan.nemati-pulse.work-order.v0.1",
+  "record_type": "SYNTHETIC_SIMULATION",
+  "id": "PULSE-DEMO-001",
+  "product": "team-jersey",
+  "substrate": "polyester",
+  "decoration_method": "sublimation",
+  "quantity": 100,
+  "personalization": true,
+  "batch_class": "team",
+  "commercial_state": "NOT_QUOTED",
+  "inventory_state": "NOT_RESERVED",
+  "production_state": "NOT_RELEASED",
+  "quality_state": "NOT_RUN",
+  "note": "Synthetic demonstration data. Does not represent Nematisport inventory, equipment, capacity, pricing or a real customer order."
+}

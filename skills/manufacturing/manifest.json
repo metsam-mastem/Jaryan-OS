@@ -1,0 +1,17 @@
+{
+  "pack_id": "JOS-SKILLPACK-MFG-001",
+  "version": "0.1.0",
+  "status": "SPECIFIED_NOT_RUNTIME_INTEGRATED",
+  "skills": [
+    {"id":"SK-MFG-001","path":"product-brief-normalization/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-002","path":"tech-pack-builder/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-003","path":"material-compatibility-review/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-004","path":"print-method-selection/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-005","path":"prepress-qa/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-006","path":"production-route-planning/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-007","path":"textile-quality-gates/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-008","path":"nonconformance-triage/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-009","path":"production-evidence-audit/SKILL.md","maturity":"S1"},
+    {"id":"SK-MFG-010","path":"pack-delivery-reconciliation/SKILL.md","maturity":"S1"}
+  ]
+}
