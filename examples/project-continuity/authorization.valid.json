@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "authorization_id": "JRY-AUTH-EXAMPLE-0001",
+  "project_id": "jaryan-os",
+  "principal": {
+    "kind": "AGENT",
+    "id": "example-agent",
+    "model_id": "provider/model"
+  },
+  "scope": {
+    "repository": "https://github.com/metsam-mastem/Jaryan-OS",
+    "branch": "feat/project-continuity-engine-v0.1-2027-01-02",
+    "task_ids": [
+      "JPCE-001"
+    ]
+  },
+  "issued_at": "2027-01-02T00:00:00Z",
+  "expires_at": "2027-01-02T01:00:00Z",
+  "decision": "ALLOW_SCOPED",
+  "capabilities": [
+    "DISCOVER",
+    "INSPECT",
+    "READ",
+    "TEST",
+    "WRITE_FEATURE_BRANCH",
+    "CREATE_COMMIT",
+    "CREATE_PULL_REQUEST"
+  ],
+  "constraints": {
+    "default_deny": true,
+    "require_fresh_evidence": true,
+    "approval_required_for": [
+      "MERGE",
+      "DEPLOY",
+      "MIGRATE_LIVE_DATA",
+      "ACTIVATE_PAYMENT",
+      "ACCESS_SECRET",
+      "DELETE",
+      "FORCE_PUSH"
+    ],
+    "max_scope_paths": [
+      "docs/PROJECT_CONTINUITY/ENGINE/**",
+      "schemas/jaryan-project-continuity-*.schema.json",
+      "examples/project-continuity/**",
+      "tools/validate_project_continuity.py",
+      "tests/test_project_continuity_engine.py"
+    ]
+  }
+}
