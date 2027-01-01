@@ -60,7 +60,7 @@
       "uri": "https://github.com/metsam-mastem/Jaryan-OS"
     }
   ],
-  "authorization_ref": "governance/authorization-not-granted",
+  "authorization_ref": "examples/project-continuity/authorization.valid.json",
   "recovery": {
     "checkpoint_id": "JRY-CKPT-EXAMPLE-0001",
     "last_verified_revision": "e1590e61f3a0dfd7a5208d456315bc81f8c02d06",
