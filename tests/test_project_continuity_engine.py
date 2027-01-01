@@ -58,17 +58,27 @@ class ProjectContinuityEngineTests(unittest.TestCase):
             self.assertTrue(any("checkpoint.repository_revision" in item
                                 for item in validate_repository(root)))
 
+    def test_checkpoint_digest_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for _, (schema_path, instance_path) in CONTRACTS.items():
+                for relative in (schema_path, instance_path):
+                    target = root / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text((ROOT / relative).read_text(encoding="utf-8"), encoding="utf-8")
+            checkpoint_path = root / CONTRACTS["checkpoint"][1]
+            checkpoint = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+            checkpoint["state_sha256"] = "0" * 64
+            checkpoint_path.write_text(json.dumps(checkpoint), encoding="utf-8")
+            self.assertTrue(any("state_sha256" in item for item in validate_repository(root)))
+
     def test_pass_evidence_requires_commit_and_uri(self):
+        from jsonschema import Draft202012Validator, FormatChecker
         state = load_json(ROOT, CONTRACTS["state"][1])
         state["evidence"][0]["status"] = "PASS"
-        self.assertTrue(any("commit_sha" in item or "uri" in item
-                            for item in validate_state_semantics(state)) is False)
-        # JSON Schema, rather than semantic validation, enforces PASS evidence bindings.
-        from jsonschema import Draft202012Validator, FormatChecker
         schema = load_json(ROOT, CONTRACTS["state"][0])
         errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(state))
-        self.assertTrue(any("commit_sha" in error.message or "uri" in error.message
-                            for error in errors))
+        self.assertTrue(any("commit_sha" in error.message for error in errors))
 
 
 if __name__ == "__main__":
