@@ -24,3 +24,5 @@ ICI v0.3 adds an Android-installable PWA Share Target for local Instagram URL ca
 - [JARYAN Workstation](jaryan-workstation/README.md): Local-first engineering workstation delivered through shared contracts across Web, Android, Linux Runtime and a parallel OS track. MVP foundation includes a loopback-only workspace API and Web console; Android packaging, process/container/MCP adapters and OS deployment remain planned or blocked.
 
 - [HMSI — HDD Manual Scratch Instrument](hdd-manual-scratch-instrument/README.md): low-cost manual HDD actuator scratch controller using position sensing and host-side sample scrubbing. Documentation v0.1.0; physical prototype and validation NOT RUN.
+
+- [NMC — Nemati Complex Case Study](nemati-complex-case-study/README.md): evidence-based audit of the Nematisport commerce and operations repository, including PR dependency/collision mapping, architecture findings and a fast-track delivery roadmap. Initial audit documents recorded; full code audit and product-wide acceptance NOT RUN.
