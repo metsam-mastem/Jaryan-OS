@@ -3,7 +3,7 @@
 **Snapshot:** 2027-01-02 (source snapshot plus JARYAN PR #500 integration check)  
 **Version:** 0.1.1  
 **Source repository:** `metsam-mastem/Nematisport-`  
-**Latest repository commit observed:** `8e624762da03c55ee3e53775738b860d2d58b81f` (records #171 integration)  
+**Latest source main inspected:** `4591aeea69c5d6b4fa38f4801e5caa02887aeac1`  
 **JARYAN branch:** `case-study/nemati-complex-audit-2027-01-02`
 
 ## Evidence board
@@ -11,13 +11,13 @@
 | Work item | Status | Evidence / limitation |
 |---|---|---|
 | Source repository identity and access | PASS | GitHub repository metadata inspected |
-| Recursive source tree inventory | PASS | 483 entries; API response reported `truncated=false` |
+| Recursive source tree inventory | PASS | 487 entries at current main; API response reported `truncated=false` |
 | Stack and package scripts | PASS | README, AGENTS.md and package.json inspected |
 | Product scope and major domains | RESEARCHED | Storefront, catalogue, customer operations, quotation, production/print, AI support and admin foundations identified |
 | Current open PR inventory | PASS | 10 open PRs returned by refreshed GitHub search; #171 has since merged |
 | Exact-head GitHub Actions evidence | PASS | Workflow runs inspected for all 13 PR heads in the pre-merge snapshot; PR #164 and #170 have since merged |
 | File-overlap analysis | PASS | Changed filenames retrieved for all 13 PRs in the pre-merge snapshot; shared-path risks remain relevant to open PRs |
-| Mergeability risk | BLOCKED | GitHub reports `mergeable=false` for PRs #158, #156, #146, #163 and #165 |
+| Mergeability risk | BLOCKED | GitHub currently returns `mergeable=null` / `unknown` for PRs #158, #156, #146, #163 and #165; #160/#161 are `true` / `unstable` |
 | Full source-code audit | NOT RUN | All 415 paths and runtime behaviors have not been inspected |
 | Full browser/device E2E | NOT RUN | No complete browser/device acceptance evidence was established in this audit |
 | Production topology and server provisioning | NOT RUN | Self-hosted target is integrated; no target server is assumed provisioned |
@@ -27,7 +27,7 @@
 ## Verified repository snapshot
 
 - Default branch: `main`.
-- Latest repository commit observed: `8e624762da03c55ee3e53775738b860d2d58b81f`; its diff records PR #171 as merged.
+- Current source `main`: `4591aeea69c5d6b4fa38f4801e5caa02887aeac1`; recursive tree: 487 entries, `truncated=false`.
 - Source tree: 483 entries, non-truncated at the refreshed inspection snapshot.
 - Open PRs: 10 (latest search).
 - PR #170 — self-hosted deployment decision: merged at `e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0`.
@@ -40,7 +40,7 @@
 
 Nematisport issue #115 was last updated before PR #164 and #170 merged. It still lists both as open Draft PRs. Its control text is stale against the live PR state. Refresh issue #115 before using it as the sole operational board.
 
-PR #171 is merged. PR #158, #156, #146, #163 and #165 reported `mergeable=false` in the earlier source snapshot; refresh each PR before action.\n\n### JARYAN case-study PR #500 (2027-01-02 recheck)\n\n- State: open Draft; head `dfb4477a526a92981265b9bebd08ed9b6cfe5d5e`.\n- Base: `main@e1590e61f3a0dfd7a5208d456315bc81f8c02d06`; compare reports `ahead_by=29`, `behind_by=0`, with the merge base equal to current `main`.\n- GitHub PR API reports `mergeable=true`, `mergeable_state=clean`. The earlier `mergeable=false` observation is no longer current.\n- Before adding a scoped workflow, the exact-head check-runs and Actions workflow runs returned zero; commit statuses had no entries. Existing JARYAN workflows did not include `projects/nemati-complex-case-study/**` in their path filters.\n- Added `tools/validate_case_study_docs.py` and `.github/workflows/nemati-case-study-docs.yml`. The new workflow is scoped to the case-study docs and validator and runs on PR/push path changes.\n- Exact-head GitHub Actions run `53208097373` completed with `success` on `a94c05b5a7f416de449515b551ac35a66270b3d1`; the `case-study-docs` job and link-validation step both passed. [Run evidence](https://github.com/metsam-mastem/Jaryan-OS/actions/runs/53208097373).\n- Keep Draft until JARYAN validators and review are run; do not infer CI success from a clean mergeability result.
+PR #171 is merged. Current source PR states: #158/#156/#146/#163/#165 return `mergeable=null` / `unknown`; #160/#161 return `mergeable=true` / `unstable`. These are current API states, not proof of conflict-free integration.\n\n### JARYAN case-study PR #500 (2027-01-02 recheck)\n\n- State: open Draft, unmerged; latest head `de19171e8573bfe0c69b1f38784ac479a0a47c99`.\n- Base: `main@e1590e61f3a0dfd7a5208d456315bc81f8c02d06`; latest compare before this status-only commit reported 34 commits ahead and zero behind.\n- GitHub's latest PR read returned `mergeable=null` / `unknown`; the earlier `true` / `clean` result was transient.\n- Added `tools/validate_case_study_docs.py` and `.github/workflows/nemati-case-study-docs.yml` because existing workflows did not include the case-study path.\n- The scoped workflow passed on head `a94c05b5a7f416de449515b551ac35a66270b3d1` (run `53208097373`) and on head `d14cf39538e26d862ab6bad0bff31487a8fc8cb7` (run `53208137140`). The latest head `de19171e8573bfe0c69b1f38784ac479a0a47c99` has no workflow run returned yet; do not extend prior PASS evidence to later commits.\n- Keep Draft until the latest head is validated and reviewed.
 
 ## Source PR stack — current-main recheck (2027-01-02)\n\nCurrent Nematisport `main`: `4591aeea69c5d6b4fa38f4801e5caa02887aeac1`. PRs #158/#160/#161 are 12 commits behind this main; #165 is 8 commits behind. Historical exact-head CI, PostgreSQL integration and Security runs all returned success, but those runs do not validate the current combined tree. Current baseline has 3 migrations and 18 indexes; combining the three feature migrations implies 6 migrations and 24 indexes, subject to final-tree verification. Shared changed paths include the PostgreSQL workflow, local DB schema/tests, migration preflight and PostgreSQL schema test. See `PATCH_LEVEL_INTEGRATION_FINDINGS.md` for the detailed arithmetic and safe integration sequence.\n\n## Release blockers retained
 
