@@ -85,6 +85,8 @@ def validate_repository(root: Path = ROOT) -> list[str]:
         authorization = instances["authorization"]
         if authorization.get("project_id") != instances["state"].get("project_id"):
             errors.append("authorization.project_id does not match state.project_id")
+        if instances["state"].get("authorization_ref") != CONTRACTS["authorization"][1]:
+            errors.append("state.authorization_ref does not reference the canonical authorization record")
     return errors
 
 
