@@ -53,6 +53,7 @@ The feature branch adds a Persian-first outcome catalog and a local intent-reque
 **Execution boundary:** requests remain `CAPTURED` with `execution_state=NOT_STARTED`. This increment does not call an LLM, plan a workflow, invoke capabilities, generate deliverables or publish externally. The catalog is an intake taxonomy, not a guarantee that every listed service is currently executable.
 
 Architecture: [Outcome-First Experience Architecture](../../docs/JARYAN_PLATFORM/OUTCOME_FIRST_EXPERIENCE_ARCHITECTURE.md).
+Verification: PASS — 33 Workstation unit/API tests, Python compile check and outcome-registry structural check in GitHub Actions run 53187763246 (commit `75dedf6233cd9f0a159559e79f0d70499d03b6d4`). Browser interaction, Android integration and full intent-to-execution remain NOT RUN.
 
 ## Process execution boundary\n\nGET /api/v1/processes/commands lists the fixed diagnostic registry. POST /api/v1/processes/execute accepts only a registered command ID. The current allowlist contains python.version; arbitrary executables, arguments, working directories and environment variables are not accepted. This is a controlled process-invocation primitive, not a general sandbox.\n\n## Engineering documents
 
