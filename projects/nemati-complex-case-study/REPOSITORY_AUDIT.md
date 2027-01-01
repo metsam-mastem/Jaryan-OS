@@ -1,7 +1,7 @@
 # Nematisport — Repository and Architecture Audit
 
 **Audit date:** 2027-01-02  
-**Source baseline:** `main@9c226d73dd1b1b4b93039fbbcab14061fa00dc56` (as referenced by the inspected active PRs)  
+**Source baseline:** `main@e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0` (latest main commit inspected on 2027-01-02)  
 **Method:** GitHub metadata, recursive tree, README, agent contract, package manifest, project roadmap, remediation register, PR changed-file lists, PR descriptions and exact-head workflow runs.
 
 ## 1. Executive finding
@@ -39,13 +39,12 @@ Keep garment MES and print MIS as bounded contexts. They may share customer, quo
 
 ## 4. Key architecture and documentation deviations
 
-### 4.1 Deployment decision drift
+### 4.1 Deployment decision and operational follow-through
 
-- Main README currently describes managed Node.js hosting and provider-supported backups.
-- PR #170 records the newer owner-controlled Linux VPS decision, Docker Compose, Caddy, persistent host storage and off-host backups.
-- PR #171 adds Caddy and systemd backup templates.
-- Until these PRs are reviewed and integrated, the default-branch README is not aligned with the newer deployment decision.
-- No VPS, DNS cutover or production deployment is claimed.
+- PR #170 has now merged; current main commit `e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0` records the owner-controlled Linux VPS decision, Docker Compose, Caddy, persistent host storage and off-host backups.
+- The current main README now reflects the self-hosted target.
+- PR #171 adds Caddy and systemd backup templates but remains open; GitHub currently reports `mergeable=false` after its base moved to main. Reconcile its changed files and exact-head checks before integration.
+- No VPS provisioning, DNS cutover, backup timer installation or production deployment is claimed.
 
 ### 4.2 SQLite/PostgreSQL boundary
 
@@ -65,7 +64,7 @@ PR #147 adds Android Kotlin/Jetpack Compose and Windows WPF foundations. Its fir
 
 ## 5. Collision and dependency findings
 
-Changed-file lists for all 13 open PRs were inspected. Repeated paths include:
+Changed-file lists for all 11 currently open PRs were inspected in the refreshed snapshot. The 13-PR collision inventory below is the earlier pre-merge snapshot and still identifies shared paths among PRs that remain open. Repeated paths include:
 
 - `.github/workflows/postgres-integration.yml`: PRs #158, #161, #165.
 - `lib/local-db.mjs`: PRs #158, #161, #165.
@@ -76,14 +75,14 @@ Changed-file lists for all 13 open PRs were inspected. Repeated paths include:
 - `README.md`: PRs #170 and #147.
 - `.github/workflows/release-delivery.yml` and `docs/RELEASE-ENGINEERING.md`: PRs #146 and #147.
 
-GitHub reports `mergeable=false` for PR #158 and #165. This is a mergeability warning, not a fully diagnosed conflict report. Do not force merge or guess at a conflict resolution. Inspect merge base and combined diffs, then re-run exact-head CI after any rebase or conflict resolution.
+GitHub reports `mergeable=false` for PR #158, #165, #146 and #171 in the refreshed snapshot. This is a mergeability warning, not a fully diagnosed conflict report. Do not force merge or guess at a conflict resolution. Inspect merge base and combined diffs, then re-run exact-head CI after any rebase or conflict resolution.
 
 ## 6. Verification evidence
 
-GitHub Actions workflow runs associated with the inspected PR head commits returned completed/success for:
+GitHub Actions workflow runs associated with the inspected PR head commits returned completed/success for the following PRs (these exact-head results do not replace a new run after rebase or conflict resolution):
 
-- #171: CI, Security analysis.
-- #170: CI, Security analysis.
+- #171: CI, Security analysis (head checks passed, but current mergeability is false).
+- #170: CI, Security analysis; PR has since merged into main.
 - #165: CI, PostgreSQL integration, Security analysis.
 - #164: CI, Security analysis.
 - #161: CI, PostgreSQL integration, Security analysis.
