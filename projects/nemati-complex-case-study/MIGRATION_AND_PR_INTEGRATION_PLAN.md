@@ -60,3 +60,26 @@ The #165 exact head has green CI run #734, PostgreSQL integration #94 and Securi
 ## 7. Immediate next gate
 
 Produce a combined schema and migration review for #158/#160/#161/#165, then validate the unioned files against a disposable PostgreSQL instance. Until that is done, the catalogue/artwork integration lane remains **BLOCKED**.
+
+
+## 8. Combined test-contract arithmetic — verified patch-level gaps
+
+The individual PR patches expose additional deterministic mismatches. These are patch-review findings, not claims that a combined workflow was executed.
+
+| Contract | Baseline in inspected diffs | #158 | #161 | #165 | Combined expectation |
+|---|---:|---:|---:|---:|---:|
+| Migration history rows | 2 | 3 | 4 | 3 on stale base | 5 |
+| Expected schema tables | baseline list | +1 decision table | +2 queue tables | +2 artwork tables | baseline +5 |
+| Explicit index inventory | 15 | 16 | still 16 (queue indexes not asserted) | 18 on stale base | 21 |
+| Migration rollback commands | 2 | 3 | 4 | 3 on stale base | 5 |
+
+### Gaps to fix in the combined branch
+
+1. **Preflight table/column/type coverage:** #165's preflight patch adds only the two artwork tables and does not carry forward catalog_decisions, catalog_import_queue and catalog_import_queue_events, their required columns, revision integer typing or the queue JSONB checks. The final preflight must contain the union.
+2. **Schema test table inventory:** #165's tableNames patch adds artwork tables to its stale baseline but omits all three catalogue tables. The combined test must assert all five new tables.
+3. **Queue index assertions:** #161 creates catalog_import_queue_state_updated_idx and catalog_import_queue_events_queue_idx, but its schema test inventory still lists only the catalogue-decision index. Add both queue indexes to the asserted inventory.
+4. **Index count:** #165 asserts 18 indexes on its older base; #158 adds one index and #161 adds two. If the common baseline is 15, the combined explicit inventory should assert 21, including all six indexes added by the three feature migrations (1 decision + 2 queue + 3 artwork). Confirm the baseline on the final migration sequence rather than hard-coding this arithmetic without running it.
+5. **Migration history:** #165 expects three migration rows on its older base, while #158 and #161 together add two migrations. The combined stack should expect five rows if the common baseline has two. Verify against the actual migration directory and clean disposable database.
+6. **Rollback workflow:** all three PRs add one db:migrate down command to the same workflow block. The combined workflow must roll back all five migrations before the absent assertion, then reapply the full stack and rerun schema checks.
+
+**Acceptance test:** start from an empty disposable PostgreSQL database; apply the full migration sequence; run schema parity, preflight and all domain probes; roll back the full sequence; assert every feature table and index is absent while base-table preservation matches the intended test; reapply and repeat. Record the exact SHA and workflow URL. No production DB is involved.
