@@ -52,7 +52,7 @@ Acceptance:
 **Goal:** Make the selected server architecture operable and recoverable.
 
 Tasks:
-- Treat #170 as integrated. Review PR #171 against the current main self-hosted architecture; GitHub currently reports mergeable=false.
+- Treat #170 and #171 as integrated. The #171 host backup timer is a template and must remain disabled until host-specific validation is complete.
 - Define host sizing, OS patching, SSH access, firewall, TLS, secrets and persistent volume.
 - Verify direct-origin isolation and trusted ingress; close issue #83.
 - Choose an encrypted off-host backup destination and least-privilege credentials.
