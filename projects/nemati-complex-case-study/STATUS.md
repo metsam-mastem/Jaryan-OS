@@ -22,7 +22,7 @@
 | Full browser/device E2E | NOT RUN | No complete browser/device acceptance evidence was established in this audit |
 | Production topology and server provisioning | NOT RUN | Self-hosted target is integrated; no target server is assumed provisioned |
 | Live database migration/cutover | NOT RUN | PostgreSQL runtime/schema work exists; live SQLite data migration and route cutover remain separate gates |
-| JARYAN case-study deposit | IMPLEMENTED | 10 documentation paths; PR #500 remains open Draft; exact-head checks and validators NOT RUN |
+| JARYAN case-study deposit | IMPLEMENTED | 10 case-study documentation paths; dedicated Markdown-link validator and PR workflow added; execution evidence pending |
 
 ## Verified repository snapshot
 
@@ -40,7 +40,7 @@
 
 Nematisport issue #115 was last updated before PR #164 and #170 merged. It still lists both as open Draft PRs. Its control text is stale against the live PR state. Refresh issue #115 before using it as the sole operational board.
 
-PR #171 is merged. PR #158, #156, #146, #163 and #165 reported `mergeable=false` in the earlier source snapshot; refresh each PR before action.\n\n### JARYAN case-study PR #500 (2027-01-02 recheck)\n\n- State: open Draft; head `dfb4477a526a92981265b9bebd08ed9b6cfe5d5e`.\n- Base: `main@e1590e61f3a0dfd7a5208d456315bc81f8c02d06`; compare reports `ahead_by=29`, `behind_by=0`, with the merge base equal to current `main`.\n- GitHub PR API reports `mergeable=true`, `mergeable_state=clean`. The earlier `mergeable=false` observation is no longer current.\n- Exact-head check-runs: 0; Actions workflow runs for this head: 0; commit statuses: no status entries. This is **no evidence returned**, not a failed build.\n- Keep Draft until JARYAN validators and review are run; do not infer CI success from a clean mergeability result.
+PR #171 is merged. PR #158, #156, #146, #163 and #165 reported `mergeable=false` in the earlier source snapshot; refresh each PR before action.\n\n### JARYAN case-study PR #500 (2027-01-02 recheck)\n\n- State: open Draft; head `dfb4477a526a92981265b9bebd08ed9b6cfe5d5e`.\n- Base: `main@e1590e61f3a0dfd7a5208d456315bc81f8c02d06`; compare reports `ahead_by=29`, `behind_by=0`, with the merge base equal to current `main`.\n- GitHub PR API reports `mergeable=true`, `mergeable_state=clean`. The earlier `mergeable=false` observation is no longer current.\n- Before adding a scoped workflow, the exact-head check-runs and Actions workflow runs returned zero; commit statuses had no entries. Existing JARYAN workflows did not include `projects/nemati-complex-case-study/**` in their path filters.\n- Added `tools/validate_case_study_docs.py` and `.github/workflows/nemati-case-study-docs.yml`. The new workflow is scoped to the case-study docs and validator and runs on PR/push path changes.\n- The new workflow's execution result is pending; do not mark validation PASS until its exact-head run completes.\n- Keep Draft until JARYAN validators and review are run; do not infer CI success from a clean mergeability result.
 
 ## Release blockers retained
 
