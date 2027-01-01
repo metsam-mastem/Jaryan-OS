@@ -20,7 +20,7 @@ Nematisport is not a greenfield storefront. It is an evolving modular commerce a
 | Catalogue | Source provenance, review and approval foundations | Imported source content is not proof of current price, stock or rights |
 | Checkout | Purchase-request intake | Not equivalent to confirmed order, stock reservation or payment |
 | AI | Domain-specific AI receptionist merged | Production model/provider and knowledge-governance qualification remain separate gates |
-| Deployment | Self-hosted Linux VPS target integrated in PR #170; host templates remain in open PR #171 | Main README is stale and still describes managed Node.js hosting; no server provisioning is evidenced |
+| Deployment | Self-hosted Linux VPS target integrated by PR #170; host templates remain in open PR #171 | Main README reflects the self-hosted target; no server provisioning is evidenced |
 | Clients | Android and Windows native foundations in PRs #146/#147 | PR #147 describes a health-probe vertical slice; authenticated workflows are gated |
 
 ## 3. Product domains
