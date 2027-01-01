@@ -2,7 +2,7 @@
 
 **Snapshot:** 2027-01-02  
 **Open PR count returned by refreshed GitHub search:** 11  
-**Rule:** Draft and active work is preserved. No PR was merged, closed, rebased or edited during this case-study audit.
+**Rule:** Draft and active work is preserved. This case-study process did not merge, close, rebase or edit source PRs. PRs #164 and #170 were independently merged upstream during the snapshot refresh.
 
 ## 1. Current open PR inventory
 
@@ -78,15 +78,15 @@ The importer is guarded for a disposable PostgreSQL target and is not a producti
 | `.github/workflows/release-delivery.yml` | #146, #147 | Server bundle and native artifacts must remain coherent |
 | `docs/RELEASE-ENGINEERING.md` | #146, #147 | Delivery matrix and platform status need one canonical update |
 
-GitHub reports `mergeable=false` for #158, #156, #146 and #171; the API also reports false for #165. The precise conflict cause is not yet established. The precise conflict cause has not been established here; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
+GitHub reports `mergeable=false` for #158, #156, #146 and #171; the API also reports false for #165. The precise conflict cause has not been established; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
 
 ## 5. Recommended integration order
 
 1. Freeze a source snapshot and refresh PR heads/base SHAs.
 2. Resolve the #158/#165 shared persistence and migration collision as one reviewed integration plan.
 3. Integrate the catalogue stack #158 → #160 → #161 only after the combined schema, preflight, tests and admin UI are coherent.
-4. Integrate #164 and #165 only after reviewing their independent print/artwork boundaries and shared database changes.
-5. Integrate #170 → #171, then reconcile #146 → #147 with the self-hosted decision.
+4. Treat #164 as integrated; review #165's artwork metadata and shared database changes before integration.
+5. Treat #170 as integrated; reconcile #171 and the #146 → #147 chain against current self-hosted main.
 6. Integrate #141 → #142 after confirming #140 is present in main and migration rehearsal is still disposable-only.
 7. Keep #156 and #163 documentation work aligned; avoid duplicate roadmaps and competing progress numbers.
 
