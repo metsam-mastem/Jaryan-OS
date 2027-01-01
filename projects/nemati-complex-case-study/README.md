@@ -6,7 +6,7 @@
 **Source repository:** [metsam-mastem/Nematisport-](https://github.com/metsam-mastem/Nematisport-)  
 **Canonical destination:** JARYAN OS / `projects/nemati-complex-case-study/`  
 **Review snapshot:** 2027-01-02 (refreshed after PR #170 merge)  
-**Source baseline:** `main@e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0` (baseline referenced by active PR descriptions; re-check before implementation)
+**Source baseline:** `main@e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0` (latest inspected main commit; refresh before implementation)
 
 ## 1. Purpose
 
@@ -39,6 +39,7 @@ These are repository-level findings, not proof that every flow is complete or pr
 
 - [Current status](STATUS.md)
 - [Repository and architecture audit](REPOSITORY_AUDIT.md)
+- [Focused code-path audit](CODE_PATH_AUDIT.md)
 - [Pull-request dependency and collision matrix](PR_DEPENDENCY_MATRIX.md)
 - [Fast-track execution roadmap](EXECUTION_ROADMAP.md)
 
