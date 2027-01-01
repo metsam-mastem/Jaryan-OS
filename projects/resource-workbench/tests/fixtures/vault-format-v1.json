@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "sha256",
+  "object_magic_ascii": "JRWOBJ1\\n",
+  "object_header": "big-endian: magic[8], codec_length[u8], raw_size[u64], codec[codec_length], payload",
+  "chunker": {
+    "algorithm": "jrw-gear-cdc-v1",
+    "min_bytes": 262144,
+    "average_bytes": 1048576,
+    "max_bytes": 4194304
+  },
+  "manifest_encoding": "canonical UTF-8 JSON; sorted keys; compact separators",
+  "root_id": "sha256(exact canonical manifest bytes)"
+}
