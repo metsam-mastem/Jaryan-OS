@@ -12,16 +12,25 @@ fn gear_table() -> [u64; 256] {
         input.extend_from_slice(GEAR_SEED);
         input.push(index as u8);
         let digest = Sha256::digest(&input);
-        *slot = u64::from_be_bytes(digest[..8].try_into().expect("SHA-256 prefix is eight bytes"));
+        *slot = u64::from_be_bytes(
+            digest[..8]
+                .try_into()
+                .expect("SHA-256 prefix is eight bytes"),
+        );
     }
     table
 }
 
 /// Deterministic Gear CDC boundaries compatible with the Python reference implementation.
-pub fn chunk_ranges(data: &[u8], min_size: usize, average_size: usize, max_size: usize)
-    -> Result<Vec<Range<usize>>, String>
-{
-    if min_size == 0 || min_size > average_size || average_size > max_size
+pub fn chunk_ranges(
+    data: &[u8],
+    min_size: usize,
+    average_size: usize,
+    max_size: usize,
+) -> Result<Vec<Range<usize>>, String> {
+    if min_size == 0
+        || min_size > average_size
+        || average_size > max_size
         || max_size > MAX_CHUNK_BYTES
     {
         return Err("invalid content-defined chunking bounds".to_string());
@@ -65,12 +74,11 @@ pub fn encode_object(raw: &[u8], zstd_level: i32) -> Result<Vec<u8>, String> {
     }
     let compressed = zstd::bulk::compress(raw, zstd_level)
         .map_err(|error| format!("zstd compression failed: {error}"))?;
-    let (codec, payload): (&[u8], &[u8]) =
-        if compressed.len() * 100 <= raw.len() * 99 {
-            (b"zstd", compressed.as_slice())
-        } else {
-            (b"raw", raw)
-        };
+    let (codec, payload): (&[u8], &[u8]) = if compressed.len() * 100 <= raw.len() * 99 {
+        (b"zstd", compressed.as_slice())
+    } else {
+        (b"raw", raw)
+    };
     if raw.len() > u64::MAX as usize {
         return Err("raw chunk size cannot be represented".to_string());
     }
@@ -137,7 +145,10 @@ mod tests {
         let ranges = chunk_ranges(&data, 256 * 1024, 1024 * 1024, 4 * 1024 * 1024).unwrap();
         let ends: Vec<usize> = ranges.iter().map(|range| range.end).collect();
         assert_eq!(ends, vec![573_964, 1_978_810, 4_896_081, 5_000_000]);
-        let reconstructed: Vec<u8> = ranges.iter().flat_map(|range| data[range.clone()].iter().copied()).collect();
+        let reconstructed: Vec<u8> = ranges
+            .iter()
+            .flat_map(|range| data[range.clone()].iter().copied())
+            .collect();
         assert_eq!(reconstructed, data);
     }
 

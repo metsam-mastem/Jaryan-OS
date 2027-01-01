@@ -1,6 +1,6 @@
 # JRW Rust Accelerator — Implementation Contract
 
-**Status:** SPECIFIED / NOT IMPLEMENTED  
+**Status:** Rust reference crate implemented; Python runtime integration NOT IMPLEMENTED  
 **Crate target:** \`jrw-vault-core\`
 
 ## Scope

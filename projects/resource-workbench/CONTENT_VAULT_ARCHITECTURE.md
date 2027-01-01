@@ -157,7 +157,7 @@ Implemented:
 - unit tests.
 
 Not implemented:
-- Rust accelerator,
+- Rust reference crate for Gear CDC, SHA-256 and Python-compatible raw/Zstandard object envelopes (not yet integrated into the Python CLI),
 - source-code AST index,
 - QR generation/resolution,
 - encryption/signatures,
