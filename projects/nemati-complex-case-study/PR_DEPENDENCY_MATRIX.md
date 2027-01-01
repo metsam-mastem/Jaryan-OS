@@ -1,15 +1,14 @@
 # Nematisport — Pull Request Dependency and Collision Matrix
 
 **Snapshot:** 2027-01-02  
-**Open PR count returned by GitHub search:** 13  
+**Open PR count returned by refreshed GitHub search:** 11  
 **Rule:** Draft and active work is preserved. No PR was merged, closed, rebased or edited during this case-study audit.
 
 ## 1. Current open PR inventory
 
 | PR | Scope | Base → head | Current handling |
 |---|---|---|---|
-| #171 | Self-hosted host and backup templates | #170 branch → #171 branch | Child of #170; CI/Security success |
-| #170 | Self-hosted deployment decision and docs | main → #170 branch | Review deployment ADR and reconcile README; CI/Security success |
+| #171 | Self-hosted host and backup templates | main → #171 branch | #170 is merged; #171 remains open and GitHub currently reports mergeable=false; CI/Security success on inspected head |
 | #165 | Artwork Vault metadata and quarantine contract | main → #165 branch | Mergeability false; shared persistence/migration files; CI/PostgreSQL/Security success |
 | #164 | Print-job intake and prepress readiness | main → #164 branch | Separate print-domain slice; CI/Security success |
 | #163 | Fast-track audit and OSS reuse documentation | main → #163 branch | Documentation-only; no workflow run returned |
@@ -24,6 +23,7 @@
 
 ## 2. Recently integrated work
 
+- #170 — self-hosted deployment decision and docs: **merged**; merge commit/current main `e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0`.
 - #153 — commercial operations, authorization and quotation lifecycle: **merged**; merge commit `f429527aa725cbe6c7b30a04e1593142b9883533`.
 - #151 — Nematisport AI receptionist: **merged**.
 - #150 — integrated studio experience: **merged**.
@@ -48,15 +48,15 @@ PR #164 defines the print intake/readiness contract. PR #165 defines artwork met
 
 ### Self-hosted delivery
 
-`main → #170 → #171`
+`main (PR #170 merged) → #171`
 
-Review #170's deployment ADR and README alignment first. #171 is based on #170 and adds host templates. Keep the server timer disabled until host-specific values, destination, credentials, encryption, retention and restore tests are approved.
+The self-hosted ADR and README alignment are already integrated by #170. PR #171 is now based on main and adds host templates; GitHub reports mergeable=false in the refreshed snapshot. Review its diff against the merged deployment docs and keep the server timer disabled until host-specific values, destination, credentials, encryption, retention and restore tests are approved.
 
 ### Native clients and packaging
 
 `main → #146 → #147`
 
-#147 depends on #146. Both modify release-delivery and release-engineering paths; #147 also changes README. Integrate the parent first, then reconcile the child with the accepted deployment decision in #170. Do not let competing README edits reintroduce a stale hosting target.
+#147 depends on #146. Both modify release-delivery and release-engineering paths; #147 also changes README. Integrate the parent first, then reconcile the child with the accepted deployment decision in #170. Reconcile #147's README/release edits against the already-merged self-hosted decision in #170 before integration.
 
 ### Database rehearsal and dashboard
 
@@ -78,7 +78,7 @@ The importer is guarded for a disposable PostgreSQL target and is not a producti
 | `.github/workflows/release-delivery.yml` | #146, #147 | Server bundle and native artifacts must remain coherent |
 | `docs/RELEASE-ENGINEERING.md` | #146, #147 | Delivery matrix and platform status need one canonical update |
 
-GitHub reports `mergeable=false` for #158 and #165. The precise conflict cause has not been established here; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
+GitHub reports `mergeable=false` for #158, #165, #146 and #171 in the refreshed snapshot. The precise conflict cause has not been established here; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
 
 ## 5. Recommended integration order
 
