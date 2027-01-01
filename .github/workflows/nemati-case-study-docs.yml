@@ -1,0 +1,28 @@
+name: Nemati case-study documentation validation
+
+on:
+  pull_request:
+    paths:
+      - "projects/nemati-complex-case-study/**"
+      - "tools/validate_case_study_docs.py"
+      - ".github/workflows/nemati-case-study-docs.yml"
+  push:
+    branches: [main]
+    paths:
+      - "projects/nemati-complex-case-study/**"
+      - "tools/validate_case_study_docs.py"
+      - ".github/workflows/nemati-case-study-docs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  case-study-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate case-study local Markdown links
+        run: python tools/validate_case_study_docs.py
