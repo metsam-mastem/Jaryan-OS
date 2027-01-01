@@ -20,7 +20,15 @@ function renderCatalog(items) {
     button.setAttribute('aria-pressed', String(selectedOutcome === outcome.id));
     const tag = document.createElement('span');
     tag.className = 'tag';
-    tag.textContent = outcome.category;
+    const categoryLabels = {
+      digital_product: 'محصول دیجیتال',
+      research: 'پژوهش',
+      content: 'محتوا',
+      data: 'داده',
+      software: 'نرم‌افزار',
+      general: 'سایر درخواست‌ها'
+    };
+    tag.textContent = categoryLabels[outcome.category] || 'خدمت';
     const title = document.createElement('strong');
     title.textContent = outcome.title;
     const description = document.createElement('small');
