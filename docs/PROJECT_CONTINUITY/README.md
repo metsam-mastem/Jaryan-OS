@@ -1,38 +1,41 @@
 # Project Continuity
 
-This directory contains durable project context intended to make JARYAN projects resumable without a specific chat, model memory or temporary agent session. Historical EKTA records and their identifiers remain preserved.
+This directory contains durable project context intended to make EKTA resumable without any ChatGPT conversation, model memory or temporary agent session.
 
-- [Conversation context archive](CHAT_SESSION_ARCHIVE_2026-11-24.md) — historical decisions, project facts, work history and open tasks.
-- [Agent onboarding](AGENT_ONBOARDING.md) — contributor inspection, implementation, testing and handoff procedure.
+- [Conversation context archive](CHAT_SESSION_ARCHIVE_2026-11-24.md) — decisions, project facts, work history and open tasks captured from the current work session.
+- [Agent onboarding](AGENT_ONBOARDING.md) — how a new human or AI contributor must inspect, implement, test and hand off work.
 - [Recovery runbook](RECOVERY_RUNBOOK.md) — clean clone, restore and chat-deletion procedure.
-- [Continuity manifest](CONTINUITY_MANIFEST.yml) — historical machine-readable entry points and verification state.
-- [Orchestration plan](ORCHESTRATION_PLAN.md) — dependency-aware work packages and delivery gates.
-- [PAPERFORGE context handoff](../PAPERFORGE_ATLAS/CONTEXT_HANDOFF_2026-12-10.md) — specialist-domain architecture, scope and maturity limits.
-- [JARYAN Project Continuity Engine](ENGINE/README.md) — revision-bound state, immutable checkpoints, scoped authorization and model-neutral recovery.
-- [JPCE Recovery Protocol](ENGINE/RECOVERY_PROTOCOL.md) — emergency capture, verified recovery, evidence freshness and safe resume.
-- [JPCE Failure-Injection Matrix](ENGINE/FAILURE_INJECTION_MATRIX.md) — measurable recovery and authorization failure tests.
+- [Continuity manifest](CONTINUITY_MANIFEST.yml) — machine-readable entry points, constraints and verification state.
+- [Orchestration plan](ORCHESTRATION_PLAN.md) — dependency-aware work packages, parallel tracks and delivery gates.
+- [PAPERFORGE context and continuity handoff](../PAPERFORGE_ATLAS/CONTEXT_HANDOFF_2026-12-10.md) — architecture decisions, scope, research findings, maturity limits and next tasks for the paper/printing/color domain.
 
-The repository and accepted Git history remain canonical. Always refresh live branch, PR, CI and external artifact status before resuming. Historical manifests and archives are snapshots, not live status.
+The archive is a structured summary, not a verbatim transcript. Git history and approved project artifacts remain authoritative. Always refresh live branch, PR and CI status before resuming.
 
-## Automated integrity checks
+## Automated integrity check
 
-Run:
-- `python tools/validate_continuity.py` for the historical continuity package structure.
-- `python tools/validate_project_continuity.py` for JPCE schemas, examples and cross-record invariants.
+Run `python tools/validate_continuity.py` from the repository root. CI executes this check to ensure required handoff files and manifest references remain present. It verifies structural completeness; it does not prove a human can successfully restore the project.
 
-The JPCE validator checks data contracts; it does not prove a clean-clone recovery, external backup restore or production runtime.
+## Human–AI collaboration method
 
-## Existing authorities and integration
+- [Human–AI Collaboration Engineering](../HUMAN_AI_COLLABORATION/README.md) — collaboration model, operating protocol, reconstructed formation history, memory/context governance, learning guide, gap analysis and evaluation.
+- This specialization supplements existing continuity and DAEES contracts. The repository remains canonical project memory; account personalization memory and chat history are not complete project archives.
 
-JPCE extends, and does not replace:
-- CSE Context Package for portable, revision-bound agent context;
-- UCM Event Record for temporal event envelopes;
-- JARYAN Artifact Manifest for artifact identity, lineage and integrity;
-- Capability Continuity (ECCS) for deterministic adapter fallback;
-- Plugin Orchestration for capability and workflow identity.
 
-No parallel context registry, event taxonomy, artifact manifest or plugin registry is introduced.
+## EKTA Git Ecosystem continuity
 
-## Human–AI collaboration
+See [EKTA Git Ecosystem](../EKTA_GIT_ECOSYSTEM/README.md) and the [2026-12-19 session decision archive](../EKTA_GIT_ECOSYSTEM/CHAT_SESSION_ARCHIVE_2026-12-19.md) for the approved configuration, repository inventory, architecture, backup gates and migration plan.
 
-See [Human–AI Collaboration Engineering](../HUMAN_AI_COLLABORATION/README.md) for the collaboration protocol and memory/context governance. Chat history and account memory are supplemental; they are not complete project archives.
+## JARYAN Project Continuity Engine (JPCE)
+
+JPCE extends this existing continuity package; it does not replace the historical EKTA records or create parallel context, event, artifact or capability registries.
+
+- [JPCE architecture and contracts](ENGINE/README.md)
+- [Emergency capture and verified recovery protocol](ENGINE/RECOVERY_PROTOCOL.md)
+- [Failure-injection and acceptance matrix](ENGINE/FAILURE_INJECTION_MATRIX.md)
+
+Machine-readable contracts:
+- `schemas/jaryan-project-continuity-state.schema.json`
+- `schemas/jaryan-project-continuity-checkpoint.schema.json`
+- `schemas/jaryan-project-continuity-authorization.schema.json`
+
+Run `python tools/validate_project_continuity.py` to validate example records, schema constraints, task/evidence references and checkpoint SHA-256 integrity. This structural validation is not a successful recovery drill or proof of a production runtime.
