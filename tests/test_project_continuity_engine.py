@@ -72,6 +72,20 @@ class ProjectContinuityEngineTests(unittest.TestCase):
             checkpoint_path.write_text(json.dumps(checkpoint), encoding="utf-8")
             self.assertTrue(any("state_sha256" in item for item in validate_repository(root)))
 
+    def test_authorization_reference_must_resolve_to_record(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for _, (schema_path, instance_path) in CONTRACTS.items():
+                for relative in (schema_path, instance_path):
+                    target = root / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text((ROOT / relative).read_text(encoding="utf-8"), encoding="utf-8")
+            state_path = root / CONTRACTS["state"][1]
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state["authorization_ref"] = "missing/authorization.json"
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+            self.assertTrue(any("authorization_ref" in item for item in validate_repository(root)))
+
     def test_pass_evidence_requires_commit_and_uri(self):
         from jsonschema import Draft202012Validator, FormatChecker
         state = load_json(ROOT, CONTRACTS["state"][1])
