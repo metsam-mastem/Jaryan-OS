@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaryan.dev/schemas/resource-workbench/worker-state.schema.json",
+  "title": "JARYAN Resource Workbench Worker State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "worker_id", "desired_state", "observed_state", "capabilities", "last_heartbeat"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "worker_id": {"type": "string", "minLength": 2},
+    "desired_state": {"enum": ["RUNNING", "STOPPED"]},
+    "observed_state": {"enum": ["STARTING", "RUNNING", "DRAINING", "STOPPED", "FAILED"]},
+    "host_platform": {"enum": ["ANDROID_TERMUX", "WINDOWS", "LINUX", "MACOS", "GITHUB_ACTIONS_EPHEMERAL"]},
+    "capabilities": {"type": "array", "items": {"enum": ["SOURCE_GITHUB_SNAPSHOT", "RAKE_HTTP_ACQUISITION", "SHA256_VERIFY", "SAFE_EXTRACTION", "METADATA_SYNC"]}, "uniqueItems": true},
+    "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 4},
+    "last_heartbeat": {"type": ["string", "null"], "format": "date-time"},
+    "last_error": {"type": "string"}
+  }
+}
