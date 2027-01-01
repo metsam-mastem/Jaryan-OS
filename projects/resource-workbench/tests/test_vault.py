@@ -58,6 +58,20 @@ class ContentVaultTests(unittest.TestCase):
         with self.assertRaises(VaultError):
             self.vault.verify(result["root_id"])
 
+    def test_symlinked_vault_object_directory_rejected(self):
+        payload = b"vault-object-path-safety" * 20000
+        digest = hashlib.sha256(payload).hexdigest()
+        prefix = self.vault.objects / digest[:2]
+        outside = self.root / "outside"
+        outside.mkdir()
+        prefix.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            prefix.symlink_to(outside, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("directory symlinks are unavailable on this platform")
+        with self.assertRaises(VaultError):
+            self.vault._put_chunk(payload, "fast")
+
     def test_unsafe_manifest_path_rejected(self):
         with self.assertRaises(VaultError):
             self.vault._safe_relative_path("../../escape.txt")

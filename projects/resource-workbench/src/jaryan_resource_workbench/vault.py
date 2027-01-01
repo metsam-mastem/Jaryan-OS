@@ -33,8 +33,22 @@ def canonical_json(value: object) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
+def _ensure_safe_directory(path: Path) -> None:
+    path = Path(path).absolute()
+    current = Path(path.anchor)
+    for part in path.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            raise VaultError("symlink in vault directory path rejected: " + str(current))
+        if current.exists():
+            if not current.is_dir():
+                raise VaultError("non-directory in vault path: " + str(current))
+        else:
+            current.mkdir()
+
+
 def _atomic_write(path: Path, data: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    _ensure_safe_directory(path.parent)
     fd, temp_name = tempfile.mkstemp(prefix=".jrw-", dir=path.parent)
     try:
         with os.fdopen(fd, "wb") as stream:
@@ -110,6 +124,8 @@ def _compress_candidates(profile: str) -> list[tuple[str, object]]:
 
 
 def compress_chunk(raw: bytes, profile: str = "balanced", min_saving: float = 0.01) -> tuple[str, bytes]:
+    if not 0.0 <= min_saving < 1.0:
+        raise VaultError("minimum compression saving must be between 0 and 1")
     best_codec, best = "raw", raw
     for codec, encoder in _compress_candidates(profile):
         packed = encoder(raw)
@@ -186,6 +202,7 @@ class ContentVault:
 
     def _read_chunk(self, digest: str) -> bytes:
         path = self._object_path(digest)
+        _ensure_safe_directory(path.parent)
         if path.is_symlink() or not path.is_file():
             raise VaultError("missing or unsafe object: " + digest)
         with path.open("rb") as stream:
@@ -217,6 +234,7 @@ class ContentVault:
 
     def _load_manifest(self, root_id: str) -> dict:
         path = self._manifest_path(root_id)
+        _ensure_safe_directory(path.parent)
         if path.is_symlink() or not path.is_file():
             raise VaultError("manifest not found or unsafe")
         raw = path.read_bytes()

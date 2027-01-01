@@ -2,55 +2,35 @@
 
 **Short name:** JRW  
 **Version:** 0.1.0  
-**Status:** S1 local intake + S2 content-vault reference implementation  
-**Target:** Local-first web application + persistent local worker + GitHub-backed catalog
+**Status:** Content Vault CLI reference implementation; web/API/worker integration NOT IMPLEMENTED  
+**Target:** Local-first resource acquisition and source-library workbench
 
-JARYAN Resource Workbench is the governed acquisition and source-library interface for JARYAN. It turns curated resource lists into trackable acquisition projects, coordinates existing acquisition engines, and presents repository, template, design, asset and tool resources through one mobile-friendly workbench.
+JARYAN Resource Workbench is the governed acquisition and source-library subsystem for JARYAN. It is designed to turn curated resource lists into trackable acquisition projects and to coordinate source, template, design, asset and tool resources.
 
-## Current implementation
+## Implemented in this change
 
-- Local Python standard-library HTTP service and responsive Persian-first web UI.
-- Loopback-only binding; non-loopback binds are rejected.
-- JSON batch import with bounded request size, resource-count cap, HTTPS URL validation, typed resource validation and duplicate-ID rejection.
-- SQLite persistence for projects, resource records and import events.
-- Content Vault reference engine: deterministic content-defined chunking, SHA-256 addressing, cross-project chunk deduplication, per-chunk codec selection, deterministic manifests, integrity verification and safe restore.
-- CLI commands for packing, verifying, restoring and inspecting vault statistics.
-- Unit/API tests and a path-scoped GitHub Actions validation workflow.
+- Content-defined chunking using a deterministic Gear rolling hash.
+- SHA-256 content addressing over uncompressed bytes.
+- Global chunk deduplication across files and snapshots within one vault.
+- Per-chunk compression selection with raw fallback (zlib, BZip2, LZMA; optional Zstandard).
+- Deterministic canonical manifests and stable root identifiers.
+- Atomic object writes, read-after-write verification and bounded decompression.
+- Integrity verification and safe restore into a new destination.
+- CLI commands for pack, verify, restore and statistics.
+- Unit tests and a dedicated GitHub Actions validation workflow.
 
-The intake service does not yet execute acquisition jobs. The vault packs a directory already present on local storage; adapters that connect SOURCE/RAKE acquisition to the vault remain a later integration stage.
-
-## Existing authorities reused
-
-| Concern | Existing authority | JRW responsibility |
-|---|---|---|
-| Software identity and classification | Software Intelligence Atlas (ESIA) | UI, project selection and acquisition-state projection |
-| Visual/UI/design resources | Design Resource Atlas | Resource intake and license-aware acquisition requests |
-| Repository source snapshots | `SOURCE/scripts/source_fetcher.py` | Future job orchestration and progress projection |
-| Generic HTTP artifacts, resume, SHA-256 cache, safe extraction | EKTA RAKE / `SOURCE/scripts/resource_engine.py` | Future approval-aware adapter and job lifecycle |
-| Resource provenance and source registry | SOURCE | Reference canonical records; do not create a competing source registry |
-| Workflow/agent authorization | Plugin Orchestration and existing policy authorities | Submit typed requests; never bypass authorization |
-| Local API, web UI and workspace | JARYAN Workstation | Reuse its local-first deployment and control-plane contracts |
-| Product packaging | UAPGE | Future packaging adapter |
+The earlier Resource Workbench web UI, intake API, persistent worker supervisor and acquisition-job integration are architecture targets; they are not part of this executable slice. This vault currently packs directories already present on local storage. SOURCE/RAKE download adapters are not yet connected.
 
 ## Run locally
 
 From the repository root:
 
 ```bash
-PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench \
-  --data-dir "$HOME/.jaryan-resource-workbench" --host 127.0.0.1 --port 8766
-```
-
-Open `http://127.0.0.1:8766/ui`.
-
-Pack a source directory into the local Content Vault:
-
-```bash
 PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.vault_cli \
   --vault "$HOME/.jaryan-vault" pack ./some-source-repository --profile balanced
 ```
 
-Verify and restore using the returned root ID:
+Copy the returned `root_id`, then verify and restore:
 
 ```bash
 PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.vault_cli \
@@ -60,7 +40,18 @@ PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.v
   --vault "$HOME/.jaryan-vault" restore ROOT_ID ./restored-copy
 ```
 
-Install optional Zstandard support with `pip install '.[zstd]'` from this project directory.
+Show storage statistics:
+
+```bash
+PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.vault_cli \
+  --vault "$HOME/.jaryan-vault" stats
+```
+
+Optional Zstandard support:
+
+```bash
+python -m pip install zstandard
+```
 
 Run tests:
 
@@ -69,31 +60,25 @@ PYTHONPATH=projects/resource-workbench/src python -m unittest discover \
   -s projects/resource-workbench/tests -v
 ```
 
-## API
+## Storage architecture
 
-- `GET /api/v1/health`
-- `GET /api/v1/projects`
-- `GET /api/v1/resources?project_id={id}`
-- `POST /api/v1/projects/import`
+See [Content Vault architecture](CONTENT_VAULT_ARCHITECTURE.md), [Rust accelerator contract](RUST_ACCELERATOR_SPEC.md) and [benchmark protocol](benchmarks/README.md).
 
-See [API contracts](API_CONTRACTS.md).
+GitHub stores source references, project manifests, root IDs, provenance, schemas and restore recipes. Local or external object storage stores the actual chunk bytes. SHA-256 identifies uncompressed chunks; deterministic manifests produce stable root IDs. Compression is selected per chunk and raw data is retained when compression does not save enough space.
 
-## Content Vault
+## Planned integration
 
-See [Content Vault architecture](CONTENT_VAULT_ARCHITECTURE.md) and [Rust accelerator contract](RUST_ACCELERATOR_SPEC.md).
-
-The vault stores Git-tracked metadata separately from bulk objects. GitHub stores source references, project manifests, root IDs, provenance and restore recipes. Local or external object storage stores the actual chunk bytes. SHA-256 identifies uncompressed chunks; deterministic manifests produce stable root IDs. Compression is selected per chunk and raw data is retained when compression does not save enough space.
-
-## Deployment and storage model
-
-1. **GitHub control repository:** versioned catalog references, batch manifests, project definitions, schemas, policy decisions and compact run reports.
-2. **Persistent local worker:** future transfer executor on Windows/Linux or Android Termux, with bounded concurrency and explicit storage quotas.
-3. **Content Vault:** content-addressed objects, deterministic manifests and derived indexes outside the Git working tree.
-4. **Web interface:** responsive Persian-first UI, RTL/LTR-safe, light/dark, served locally.
-5. **Optional GitHub Actions:** metadata validation and CI only; not the durable archive or always-on worker.
+1. Web UI and REST API for resource intake and project status.
+2. Queue engine and persistent worker supervisor.
+3. SOURCE GitHub snapshot and EKTA RAKE HTTP acquisition adapters.
+4. Vault ingestion immediately after verified acquisition.
+5. GitHub metadata sync using feature branches and draft PRs.
+6. Tree-sitter source-structure index, QR root references and signed manifests.
+7. Rust accelerator implementing the exact same object and manifest format.
+8. Remote object-store adapters, retention and mark-and-sweep garbage collection.
 
 ## Security and limitations
 
-Discovery and import are data-only. No arbitrary command execution, package installation, build, test, extraction or source execution is exposed. License approval for local acquisition and redistribution remain separate.
+Discovery and import remain data-only. Downloaded code is never executed by the vault. SHA-256 detects corruption relative to a trusted manifest; it does not authenticate the publisher. Manifest signatures, encryption, remote object storage, garbage collection, Tree-sitter indexing, QR resolution and the Rust accelerator are not implemented yet.
 
-SHA-256 detects corruption relative to a trusted manifest; it does not authenticate the publisher. Manifest signatures, encryption, remote object storage, garbage collection, Tree-sitter indexing, QR resolution and the Rust accelerator are not implemented yet.
+GitHub is the control plane, not the bulk data plane. GitHub documents a 100 MiB hard block for regular Git files and recommends keeping repositories small; Git LFS has plan-specific limits. Large immutable objects belong in a dedicated local or object-storage backend.
