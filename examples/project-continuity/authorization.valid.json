@@ -10,22 +10,12 @@
   "scope": {
     "repository": "https://github.com/metsam-mastem/Jaryan-OS",
     "branch": "feat/project-continuity-engine-v0.1-2027-01-02",
-    "task_ids": [
-      "JPCE-001"
-    ]
+    "task_ids": ["JPCE-001"]
   },
   "issued_at": "2027-01-02T00:00:00Z",
   "expires_at": "2027-01-02T01:00:00Z",
-  "decision": "ALLOW_SCOPED",
-  "capabilities": [
-    "DISCOVER",
-    "INSPECT",
-    "READ",
-    "TEST",
-    "WRITE_FEATURE_BRANCH",
-    "CREATE_COMMIT",
-    "CREATE_PULL_REQUEST"
-  ],
+  "decision": "REQUIRES_APPROVAL",
+  "capabilities": ["DISCOVER", "INSPECT", "READ", "TEST"],
   "constraints": {
     "default_deny": true,
     "require_fresh_evidence": true,
