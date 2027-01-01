@@ -10,12 +10,11 @@
 |---|---|---|---|
 | #171 | Self-hosted host and backup templates | main → #171 branch | #170 is merged; #171 remains open and GitHub currently reports mergeable=false; CI/Security success on inspected head |
 | #165 | Artwork Vault metadata and quarantine contract | main → #165 branch | Mergeability false; shared persistence/migration files; CI/PostgreSQL/Security success |
-| #164 | Print-job intake and prepress readiness | main → #164 branch | Separate print-domain slice; CI/Security success |
 | #163 | Fast-track audit and OSS reuse documentation | main → #163 branch | Documentation-only; no workflow run returned |
 | #161 | Catalogue import queue persistence and admin UI | #160 branch → #161 branch | Child of #160; shared DB/migration files; CI/PostgreSQL/Security success |
 | #160 | Catalogue import queue domain contract | #158 branch → #160 branch | Child of #158; CI/PostgreSQL/Security success |
 | #158 | Durable catalogue decision ledger | main → #158 branch | Mergeability false; shared persistence/admin/migration files; CI/PostgreSQL/Security success |
-| #156 | Storefront completion checklist and OSS register | main → #156 branch | Documentation-only; CI/Security success |
+| #156 | Storefront completion checklist and OSS register | main → #156 branch | Documentation-only; GitHub currently reports mergeable=false; CI/Security success |
 | #147 | Android and Windows native client targets | #146 branch → #147 branch | Child of #146; README/release workflow overlap; CI/native CI/Security success |
 | #146 | Self-contained server installation bundle | main → #146 branch | Parent of #147; release workflow overlap; CI/Security success |
 | #142 | Evidence-based migration progress dashboard | #141 branch → #142 branch | Child of #141; CI/Security success |
@@ -24,6 +23,7 @@
 ## 2. Recently integrated work
 
 - #170 — self-hosted deployment decision and docs: **merged**; merge commit/current main `e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0`.
+- #164 — print-job intake and prepress readiness: **merged**; merge commit `c17f2c721e8fcdfe2a5c37e248b55e427ea8c3d7`.
 - #153 — commercial operations, authorization and quotation lifecycle: **merged**; merge commit `f429527aa725cbe6c7b30a04e1593142b9883533`.
 - #151 — Nematisport AI receptionist: **merged**.
 - #150 — integrated studio experience: **merged**.
@@ -42,9 +42,9 @@ The queue contract and queue persistence are deliberately stacked on the decisio
 
 ### Artwork and print
 
-`main → #164` and `main → #165`, followed by issues #166 → #167 → #168 as the artwork lifecycle is implemented.
+`main (PR #164 merged) + #165 open`, followed by issues #166 → #167 → #168 as the artwork lifecycle is implemented.
 
-PR #164 defines the print intake/readiness contract. PR #165 defines artwork metadata and quarantine. They are complementary, but #165 is not a functioning upload/storage/scanning system. Connect them only after the private asset lifecycle and human prepress gates are proven.
+PR #164's print intake/readiness contract is integrated. PR #165 defines artwork metadata and quarantine but is not a functioning upload/storage/scanning system. Connect the approved asset lifecycle only after private storage, scanning, normalization and human prepress gates are proven.
 
 ### Self-hosted delivery
 
@@ -74,11 +74,11 @@ The importer is guarded for a disposable PostgreSQL target and is not a producti
 | `scripts/test-postgres-schema.mjs` | #158, #161, #165 | Assertions/index counts/migration coverage must match final schema |
 | `lib/local-db.test.mjs` | #158, #165 | Shared test imports and DB fixtures need combined review |
 | `app/admin/catalog/page.tsx` | #158, #161 | Decision history/controls and import-queue navigation must compose |
-| `README.md` | #170, #147 | Deployment identity and client/release language can conflict |
+| `README.md` | #170 (merged), #147 (open) | Reconcile #147's stale base and client/release language against current self-hosted main |
 | `.github/workflows/release-delivery.yml` | #146, #147 | Server bundle and native artifacts must remain coherent |
 | `docs/RELEASE-ENGINEERING.md` | #146, #147 | Delivery matrix and platform status need one canonical update |
 
-GitHub reports `mergeable=false` for #158, #165, #146 and #171 in the refreshed snapshot. The precise conflict cause has not been established here; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
+GitHub reports `mergeable=false` for #158, #156, #146 and #171; the API also reports false for #165. The precise conflict cause is not yet established. The precise conflict cause has not been established here; use GitHub's merge-base/merge-tree view and exact patches to diagnose before action.
 
 ## 5. Recommended integration order
 
