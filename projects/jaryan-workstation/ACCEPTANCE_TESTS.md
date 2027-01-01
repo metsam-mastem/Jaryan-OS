@@ -21,12 +21,12 @@
 | AT-015 | Container support | OCI capability probe | Accurate capability report | BLOCKED — OCI adapter absent |
 | AT-016 | Device non-modification | Before/after audit | No wipe/flash/partition/boot changes | NOT RUN — no device operation |
 
-| AT-017 | Outcome catalog API | GET /api/v1/outcomes | Registered user-facing outcomes returned | NOT RUN — feature branch CI pending |
-| AT-018 | Intent capture | POST /api/v1/requests | 201, CAPTURED and NOT_STARTED persisted record | NOT RUN — feature branch CI pending |
-| AT-019 | Request history | GET /api/v1/requests | Captured requests listed without execution claim | NOT RUN — feature branch CI pending |
-| AT-020 | Intent validation | Empty, oversized and unknown outcome | 400 with typed error; no record created | NOT RUN — feature branch CI pending |
-| AT-021 | Request origin protection | Cross-origin POST /api/v1/requests | 403 ORIGIN_REJECTED | NOT RUN — feature branch CI pending |
-| AT-022 | Workspace context validation | Unknown workspace_slug | 404; no request record created | NOT RUN — feature branch CI pending |
+| AT-017 | Outcome catalog API | GET /api/v1/outcomes | Registered user-facing outcomes returned | PASS — GitHub Actions run 53187763246 |
+| AT-018 | Intent capture | POST /api/v1/requests | 201, CAPTURED and NOT_STARTED persisted record | PASS — GitHub Actions run 53187763246 |
+| AT-019 | Request history | GET /api/v1/requests | Captured requests listed without execution claim | PASS — GitHub Actions run 53187763246 |
+| AT-020 | Intent validation | Empty, oversized and unknown outcome | 400 with typed error; no record created | PASS — GitHub Actions run 53187763246 |
+| AT-021 | Request origin protection | Cross-origin POST /api/v1/requests | 403 ORIGIN_REJECTED | PASS — GitHub Actions run 53187763246 |
+| AT-022 | Workspace context validation | Unknown workspace_slug | 404; no request record created | PASS — GitHub Actions run 53187763246 |
 
 ## Commands
 PYTHONPATH=src python -m unittest discover -s tests -v
