@@ -29,9 +29,13 @@
 - Baseline referenced by current active PR descriptions: `9c226d73dd1b1b4b93039fbbcab14061fa00dc56`.
 - Source tree: 415 entries, non-truncated at inspection.
 - Open PRs: 13.
-- Important correction to earlier preliminary report: the current PR search returned 13 open PRs, not 14.
-- PR #153 is now merged; it must not be listed as active work. Its merge commit is `f429527aa725cbe6c7b30a04e1593142b9883533`.
-- PR #151 and #150 are also merged. PR #140 is merged and is the parent work for the migration rehearsal chain.
+- Important correction to earlier preliminary report: the refreshed PR search returned 11 open PRs, not 13 or 14.
+- PR #153 is merged (merge commit `f429527aa725cbe6c7b30a04e1593142b9883533`). PR #170 is also now merged into main (merge commit/current main `e9536ac79b0d5b5973fdaf38fbd7c5a2800901a0`). PR #151 and #150 are merged. PR #140 is merged and is the parent work for the migration rehearsal chain.
+- 
+
+## Control-record drift
+
+Nematisport issue #115 was last updated before PR #170 merged and still describes #170 as open. Its control text is stale against the live PR state. Refresh issue #115 before using it as the sole operational board. PR #171 is now based on main but GitHub currently reports `mergeable=false`; re-check its mergeability and exact-head checks before integration.
 
 ## Release blockers retained
 
