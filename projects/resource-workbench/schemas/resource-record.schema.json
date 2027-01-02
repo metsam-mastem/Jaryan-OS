@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaryan.dev/schemas/resource-workbench/resource-record.schema.json",
+  "title": "JARYAN Resource Workbench Resource Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "resource_type", "title", "canonical_url", "source_authority", "evidence_state", "license_state", "acquisition_state"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"},
+    "resource_type": {"enum": ["github_repository", "release_asset", "package", "ui_template", "design_file", "motion_asset", "graphics_asset", "documentation", "dataset", "model_artifact", "toolchain", "hosted_service_reference", "other"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 240},
+    "canonical_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+    "source_authority": {"type": "string", "minLength": 1},
+    "upstream_revision": {"type": "string"},
+    "default_branch": {"type": "string"},
+    "license_spdx": {"type": "string"},
+    "license_evidence_url": {"type": "string", "format": "uri"},
+    "evidence_state": {"enum": ["UNVERIFIED", "SOURCE_LINKED", "METADATA_CHECKED", "CAPABILITY_REVIEWED", "TESTED"]},
+    "license_state": {"enum": ["UNKNOWN", "NOASSERTION", "LICENSE_FOUND_UNREVIEWED", "REVIEW_REQUIRED", "LOCAL_ACQUISITION_APPROVED", "REDISTRIBUTION_APPROVED", "REJECTED"]},
+    "acquisition_state": {"enum": ["NOT_REQUESTED", "PLANNED", "QUEUED", "ACQUIRING", "VERIFIED", "FAILED", "BLOCKED", "SKIPPED_DUPLICATE"]},
+    "estimated_bytes": {"type": "integer", "minimum": 0},
+    "expected_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "platforms": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "source_record_ref": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

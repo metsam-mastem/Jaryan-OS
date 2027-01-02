@@ -1,0 +1,48 @@
+name: Resource Workbench Validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "projects/resource-workbench/**"
+      - ".github/workflows/resource-workbench-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "projects/resource-workbench/**"
+      - ".github/workflows/resource-workbench-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON schemas
+        run: |
+          python -m json.tool projects/resource-workbench/schemas/resource-record.schema.json > /dev/null
+          python -m json.tool projects/resource-workbench/schemas/acquisition-project.schema.json > /dev/null
+          python -m json.tool projects/resource-workbench/schemas/worker-state.schema.json > /dev/null
+          python -m json.tool projects/resource-workbench/schemas/jopl-packet.schema.json > /dev/null
+          python -m json.tool projects/resource-workbench/schemas/jopl-manifest.schema.json > /dev/null
+      - name: Run unit tests
+        env:
+          PYTHONPATH: projects/resource-workbench/src
+        run: python -m unittest discover -s projects/resource-workbench/tests -v
+
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Check formatting
+        run: cargo fmt --manifest-path projects/resource-workbench/rust/Cargo.toml -- --check
+      - name: Run Rust tests
+        run: cargo test --manifest-path projects/resource-workbench/rust/Cargo.toml
