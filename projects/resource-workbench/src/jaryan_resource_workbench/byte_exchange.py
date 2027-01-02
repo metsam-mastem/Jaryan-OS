@@ -34,7 +34,7 @@ def _open_regular_source(path: Path, text: bool = False):
     if not stat.S_ISREG(info.st_mode):
         os.close(fd)
         raise ExchangeError("source must be a regular file")
-    return os.fdopen(fd, "r" if text else "rb", encoding="ascii" if text else None)
+    return os.fdopen(fd, "r", encoding="ascii") if text else os.fdopen(fd, "rb")
 
 
 def _create_exclusive_destination(path: Path, text: bool = False):
