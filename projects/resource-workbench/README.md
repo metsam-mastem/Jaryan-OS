@@ -99,3 +99,18 @@ PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.b
 For HEX, replace `base64` with `hex`. The encoder writes a sidecar metadata file ending in `.jfc.json`. The decoder verifies the supplied SHA-256 before accepting the reconstructed output. Both modes stream data and do not load a multi-gigabyte file into memory.
 
 See [Fractal-Code architecture](FRACTAL_CODE_ARCHITECTURE.md). Excel/CSV are reserved for chunk catalogs and inspection reports, not bulk storage of 100 GB of byte values. A single root QR is a compact recovery locator, not a container for the archive bytes. Optical transport and cross-shard error recovery remain planned work.
+
+## JOPL packet framing and CSV inspection
+
+The JOPL v1 binary packet reference implementation validates packet magic, version, flags, shard indexes, bounded payload length, exact packet framing and a domain-separated SHA-256 payload digest. It does not yet implement optical encoding, encryption, signatures or cross-shard FEC.
+
+Export a CSV inspection catalog for an existing vault root:
+
+```bash
+PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.vault_cli \
+  --vault "$HOME/.jaryan-vault" catalog ROOT_ID ./root-catalog.csv
+```
+
+The catalog lists file and chunk references; it does not contain the underlying object bytes. CSV output is created atomically and an existing destination is never replaced.
+
+See [JOPL packet specification](JOPL_PACKET_SPEC.md).

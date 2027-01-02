@@ -63,3 +63,13 @@ Treat decoded symbols and manifests as untrusted input. Enforce packet, manifest
 - Streaming memory use is bounded independently of source file size.
 - QR root references are never described as containing the archive itself.
 - Optical recovery claims require measured scan and shard-loss tests.
+
+
+## Implemented since v0.1 foundation
+
+- Bounded decoder line lengths for Base64 and HEX.
+- Exclusive output creation, no-follow source opening, parent-symlink rejection and atomic sidecar publication.
+- JOPL v1 fixed-header packet framing with payload integrity validation.
+- CSV file/chunk catalog export from the existing Content Vault manifest.
+
+These additions have not been independently certified by a CI run at the current branch head. Cross-shard FEC, optical capture, signatures, encryption and mobile performance measurements remain unimplemented.
