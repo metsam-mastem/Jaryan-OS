@@ -82,3 +82,20 @@ GitHub stores source references, project manifests, root IDs, provenance, schema
 Discovery and import remain data-only. Downloaded code is never executed by the vault. SHA-256 detects corruption relative to a trusted manifest; it does not authenticate the publisher. Manifest signatures, encryption, remote object storage, garbage collection, Tree-sitter indexing and QR resolution are not implemented yet. The Rust reference crate exists and passes CI, but it is not yet integrated into the Python CLI or worker.
 
 GitHub is the control plane, not the bulk data plane. GitHub documents a 100 MiB hard block for regular Git files and recommends keeping repositories small; Git LFS has plan-specific limits. Large immutable objects belong in a dedicated local or object-storage backend.
+
+
+## Fractal-Code byte exchange
+
+The Fractal-Code extension is integrated into this Resource Workbench; it reuses the Content Vault rather than creating a second object store.
+
+Streaming Base64 and HEX export/import are available:
+
+```bash
+PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.byte_exchange encode ./archive.zip ./archive.zip.b64.txt --format base64
+
+PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.byte_exchange decode ./archive.zip.b64.txt ./restored.zip --format base64 --sha256 EXPECTED_SHA256
+```
+
+For HEX, replace `base64` with `hex`. The encoder writes a sidecar metadata file ending in `.jfc.json`. The decoder verifies the supplied SHA-256 before accepting the reconstructed output. Both modes stream data and do not load a multi-gigabyte file into memory.
+
+See [Fractal-Code architecture](FRACTAL_CODE_ARCHITECTURE.md). Excel/CSV are reserved for chunk catalogs and inspection reports, not bulk storage of 100 GB of byte values. A single root QR is a compact recovery locator, not a container for the archive bytes. Optical transport and cross-shard error recovery remain planned work.
