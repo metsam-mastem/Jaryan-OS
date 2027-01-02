@@ -2,6 +2,7 @@ import hashlib
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from jaryan_resource_workbench.vault import ContentVault, VaultError, compress_chunk, iter_chunks
@@ -105,6 +106,26 @@ class ContentVaultTests(unittest.TestCase):
         self.assertEqual(b"".join(chunks), data)
         self.assertTrue(all(0 < len(chunk) <= 4 * 1024 * 1024 for chunk in chunks))
         self.assertEqual(hashlib.sha256(b"".join(chunks)).hexdigest(), hashlib.sha256(data).hexdigest())
+
+
+    def test_source_mutation_during_pack_is_rejected(self):
+        payload = b"A" * (2 * 1024 * 1024)
+        source_file = self.source / "changing.bin"
+        source_file.write_bytes(payload)
+        real_iter_chunks = iter_chunks
+        changed = False
+
+        def mutating_chunks(path):
+            nonlocal changed
+            for chunk in real_iter_chunks(path):
+                yield chunk
+                if not changed:
+                    changed = True
+                    source_file.write_bytes(b"B" * len(payload))
+
+        with patch("jaryan_resource_workbench.vault.iter_chunks", side_effect=mutating_chunks):
+            with self.assertRaises(VaultError):
+                self.vault.pack(self.source)
 
 
 if __name__ == "__main__":
