@@ -29,6 +29,7 @@ jobs:
           python -m json.tool projects/resource-workbench/schemas/acquisition-project.schema.json > /dev/null
           python -m json.tool projects/resource-workbench/schemas/worker-state.schema.json > /dev/null
           python -m json.tool projects/resource-workbench/schemas/jopl-packet.schema.json > /dev/null
+          python -m json.tool projects/resource-workbench/schemas/jopl-manifest.schema.json > /dev/null
       - name: Run unit tests
         env:
           PYTHONPATH: projects/resource-workbench/src

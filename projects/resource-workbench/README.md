@@ -114,3 +114,5 @@ PYTHONPATH=projects/resource-workbench/src python -m jaryan_resource_workbench.v
 The catalog lists file and chunk references; it does not contain the underlying object bytes. CSV output is created atomically and an existing destination is never replaced.
 
 See [JOPL packet specification](JOPL_PACKET_SPEC.md).
+
+JOPL manifest identity is a domain-separated SHA-256 over canonical UTF-8 JSON. Its v1 validator enforces complete unique shard indexes and explicitly records FEC as `none`; it does not imply that missing shards can currently be reconstructed.

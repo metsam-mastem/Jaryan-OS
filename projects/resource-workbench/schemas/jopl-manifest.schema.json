@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaryan.dev/schemas/jopl-manifest-v1.schema.json",
+  "title": "JOPL Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "content_root_id", "volume_id", "packet_count", "shards", "fec"],
+  "properties": {
+    "format": {"const": "jopl-manifest"},
+    "version": {"const": 1},
+    "content_root_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "volume_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "packet_count": {"type": "integer", "minimum": 1, "maximum": 1000000},
+    "shards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shard_index", "packet_sha256", "payload_length", "is_repair"],
+        "properties": {
+          "shard_index": {"type": "integer", "minimum": 0},
+          "packet_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "payload_length": {"type": "integer", "minimum": 0, "maximum": 67108864},
+          "is_repair": {"type": "boolean"}
+        }
+      }
+    },
+    "fec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "data_shards", "repair_shards"],
+      "properties": {
+        "algorithm": {"const": "none"},
+        "data_shards": {"type": "integer", "minimum": 1},
+        "repair_shards": {"const": 0}
+      }
+    }
+  },
+  "description": "JOPL v1 manifest metadata. The executable validator additionally enforces unique contiguous shard indexes and packet_count consistency."
+}
