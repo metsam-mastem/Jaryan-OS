@@ -41,8 +41,7 @@ def _create_exclusive_destination(path: Path, text: bool = False):
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
     fd = os.open(path, flags, 0o600)
     info = os.fstat(fd)
-    stream = os.fdopen(fd, "w" if text else "wb", encoding="ascii" if text else None,
-                       newline="\n" if text else None)
+    stream = os.fdopen(fd, "w", encoding="ascii", newline="\\n") if text else os.fdopen(fd, "wb")
     return stream, (info.st_dev, info.st_ino)
 
 
