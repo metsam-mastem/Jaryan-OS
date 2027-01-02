@@ -350,7 +350,7 @@ class ContentVault:
         manifest_bytes = canonical_json(manifest)
         root_id = sha256(manifest_bytes)
         manifest_path = self._manifest_path(root_id)
-        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        _ensure_safe_directory(manifest_path.parent)
         if manifest_path.exists():
             if manifest_path.read_bytes() != manifest_bytes:
                 raise VaultError("manifest hash collision or corruption")
