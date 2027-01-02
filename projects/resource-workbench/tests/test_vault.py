@@ -128,5 +128,18 @@ class ContentVaultTests(unittest.TestCase):
                 self.vault.pack(self.source)
 
 
+    def test_symlinked_manifest_directory_rejected_during_pack(self):
+        outside = self.root / "outside-manifests"
+        outside.mkdir()
+        self.vault.root.mkdir(parents=True, exist_ok=True)
+        try:
+            self.vault.manifests.symlink_to(outside, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("directory symlinks are unavailable on this platform")
+        (self.source / "payload.txt").write_text("manifest path safety", encoding="utf-8")
+        with self.assertRaises(VaultError):
+            self.vault.pack(self.source)
+
+
 if __name__ == "__main__":
     unittest.main()
