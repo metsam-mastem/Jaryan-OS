@@ -1,0 +1,34 @@
+from __future__ import annotations
+import hashlib, tempfile, unittest
+from pathlib import Path
+from jaryan_resource_workbench.byte_exchange import ExchangeError, decode_file, encode_file
+
+class ByteExchangeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory(); self.root=Path(self.temp.name)
+        self.source=self.root/"sample.bin"; self.payload=bytes(range(256))*37+b"JARYAN-FRACTAL-CODE\x00\xff"
+        self.source.write_bytes(self.payload)
+    def tearDown(self): self.temp.cleanup()
+    def test_base64_round_trip(self):
+        encoded=self.root/"sample.b64.txt"; restored=self.root/"restored.bin"
+        meta=encode_file(self.source,encoded,"base64"); result=decode_file(encoded,restored,"base64",meta["sha256"])
+        self.assertEqual(restored.read_bytes(),self.payload); self.assertEqual(result["sha256"],hashlib.sha256(self.payload).hexdigest())
+        self.assertEqual(result["status"],"VERIFIED")
+    def test_hex_round_trip(self):
+        encoded=self.root/"sample.hex.txt"; restored=self.root/"restored-hex.bin"
+        meta=encode_file(self.source,encoded,"hex"); result=decode_file(encoded,restored,"hex",meta["sha256"])
+        self.assertEqual(restored.read_bytes(),self.payload); self.assertEqual(result["status"],"VERIFIED")
+    def test_wrong_digest_removes_partial_output(self):
+        encoded=self.root/"sample.b64.txt"; restored=self.root/"bad.bin"; encode_file(self.source,encoded,"base64")
+        with self.assertRaises(ExchangeError): decode_file(encoded,restored,"base64","0"*64)
+        self.assertFalse(restored.exists())
+    def test_malformed_input_fails_closed(self):
+        encoded=self.root/"bad.txt"; encoded.write_text("%%%not-base64%%%\n",encoding="ascii"); restored=self.root/"bad.bin"
+        with self.assertRaises(ExchangeError): decode_file(encoded,restored,"base64")
+        self.assertFalse(restored.exists())
+    def test_existing_destination_is_not_overwritten(self):
+        encoded=self.root/"exists.txt"; encoded.write_text("preserve",encoding="ascii")
+        with self.assertRaises(ExchangeError): encode_file(self.source,encoded,"base64")
+        self.assertEqual(encoded.read_text(encoding="ascii"),"preserve")
+
+if __name__=="__main__": unittest.main()
