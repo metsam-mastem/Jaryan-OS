@@ -38,6 +38,32 @@ class ByteExchangeTests(unittest.TestCase):
             decode_file(encoded,restored,"base64")
         self.assertFalse(restored.exists())
 
+    def test_sidecar_is_not_overwritten(self):
+        encoded=self.root/"occupied.txt"
+        sidecar=Path(str(encoded)+".jfc.json")
+        sidecar.write_text("keep",encoding="utf-8")
+        with self.assertRaises(ExchangeError):
+            encode_file(self.source,encoded,"base64")
+        self.assertFalse(encoded.exists())
+        self.assertEqual(sidecar.read_text(encoding="utf-8"),"keep")
+
+    def test_invalid_expected_digest_rejected_before_output(self):
+        encoded=self.root/"valid.txt"
+        encode_file(self.source,encoded,"base64")
+        restored=self.root/"bad-digest.bin"
+        with self.assertRaises(ExchangeError):
+            decode_file(encoded,restored,"base64","not-a-digest")
+        self.assertFalse(restored.exists())
+
+    def test_rejects_symlink_source(self):
+        link=self.root/"source-link.bin"
+        try:
+            link.symlink_to(self.source)
+        except (OSError,NotImplementedError):
+            self.skipTest("symlinks are unavailable")
+        with self.assertRaises((ExchangeError,OSError)):
+            encode_file(link,self.root/"link-output.txt","base64")
+
     def test_rejects_oversized_hex_line_without_partial_output(self):
         encoded=self.root/"oversized.hex.txt"; encoded.write_text("A"*1000000,encoding="ascii")
         restored=self.root/"oversized-hex-restored.bin"

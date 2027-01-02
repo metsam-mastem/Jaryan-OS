@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaryan.dev/schemas/jopl-packet-v1.schema.json",
+  "title": "JOPL Packet v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "magic",
+    "version",
+    "flags",
+    "root_id",
+    "volume_id",
+    "shard_index",
+    "shard_count",
+    "payload_length",
+    "payload_sha256"
+  ],
+  "properties": {
+    "magic": {
+      "const": "JOPL"
+    },
+    "version": {
+      "const": 1
+    },
+    "flags": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "root_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "volume_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "shard_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "shard_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "payload_length": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 67108864
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "description": "Canonical JSON inspection projection of the JOPL v1 binary packet header. Payload bytes are transported separately."
+}\n
