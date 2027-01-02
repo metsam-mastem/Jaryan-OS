@@ -17,7 +17,7 @@ class JoplManifestTests(unittest.TestCase):
                 {"shard_index": 1, "packet_sha256": "d" * 64, "payload_length": 11, "is_repair": False},
                 {"shard_index": 0, "packet_sha256": "c" * 64, "payload_length": 7, "is_repair": False},
             ],
-            "fec": {"algorithm": "none", "data_shards": 2, "repair_shards": 0},
+            "fec": {"algorithm": "none", "data_shards": 2, "repair_shards": 0},\n            "total_payload_bytes": 18,
         }
 
     def test_canonical_manifest_is_order_independent(self):
@@ -42,7 +42,7 @@ class JoplManifestTests(unittest.TestCase):
         with self.assertRaises(ManifestError):
             validate_manifest(broken)
 
-    def test_rejects_unknown_top_level_fields(self):
+    def test_rejects_incorrect_total_payload_length(self):\n        broken = dict(self.manifest, total_payload_bytes=999)\n        with self.assertRaises(ManifestError):\n            validate_manifest(broken)\n\n    def test_rejects_unknown_top_level_fields(self):
         broken = dict(self.manifest, untrusted_locator="https://invalid.example")
         with self.assertRaises(ManifestError):
             validate_manifest(broken)

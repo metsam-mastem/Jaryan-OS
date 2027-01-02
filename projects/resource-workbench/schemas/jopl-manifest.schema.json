@@ -4,7 +4,7 @@
   "title": "JOPL Manifest v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "version", "content_root_id", "volume_id", "packet_count", "shards", "fec"],
+  "required": ["format", "version", "content_root_id", "volume_id", "packet_count", "shards", "fec", "total_payload_bytes"],
   "properties": {
     "format": {"const": "jopl-manifest"},
     "version": {"const": 1},
@@ -27,7 +27,7 @@
         }
       }
     },
-    "fec": {
+    "total_payload_bytes": {"type": "integer", "minimum": 0, "maximum": 67108864000000},\n    "fec": {
       "type": "object",
       "additionalProperties": false,
       "required": ["algorithm", "data_shards", "repair_shards"],
