@@ -18,7 +18,10 @@ class ManifestError(ValueError):
 def validate_manifest(value: Any) -> dict:
     if not isinstance(value, dict):
         raise ManifestError("manifest must be a JSON object")
-    required = {"format", "version", "content_root_id", "volume_id", "packet_count", "shards", "fec", "total_payload_bytes"}
+    required = {
+        "format", "version", "content_root_id", "volume_id",
+        "packet_count", "shards", "fec", "total_payload_bytes",
+    }
     if set(value) != required:
         raise ManifestError("manifest fields do not match the JOPL v1 contract")
     if value["format"] != "jopl-manifest" or value["version"] != 1:
@@ -36,7 +39,9 @@ def validate_manifest(value: Any) -> dict:
     normalized = []
     total = 0
     for shard in shards:
-        if not isinstance(shard, dict) or set(shard) != {"shard_index", "packet_sha256", "payload_length", "is_repair"}:
+        if not isinstance(shard, dict) or set(shard) != {
+            "shard_index", "packet_sha256", "payload_length", "is_repair"
+        }:
             raise ManifestError("invalid shard descriptor fields")
         index = shard["shard_index"]
         length = shard["payload_length"]
@@ -60,10 +65,18 @@ def validate_manifest(value: Any) -> dict:
         })
     if indexes != set(range(len(shards))):
         raise ManifestError("shard indexes must form a complete zero-based range")
-    if type(value["total_payload_bytes"]) is not int or value["total_payload_bytes"] != total:\n        raise ManifestError("total_payload_bytes does not match the shard descriptors")\n    fec = value["fec"]
+    if type(value["total_payload_bytes"]) is not int or value["total_payload_bytes"] != total:
+        raise ManifestError("total_payload_bytes does not match the shard descriptors")
+    fec = value["fec"]
     if not isinstance(fec, dict) or set(fec) != {"algorithm", "data_shards", "repair_shards"}:
         raise ManifestError("invalid FEC descriptor")
-    if (fec["algorithm"] != "none" or type(fec["data_shards"]) is not int or\n            fec["data_shards"] != len(shards) or type(fec["repair_shards"]) is not int or\n            fec["repair_shards"] != 0):
+    if (
+        fec["algorithm"] != "none"
+        or type(fec["data_shards"]) is not int
+        or fec["data_shards"] != len(shards)
+        or type(fec["repair_shards"]) is not int
+        or fec["repair_shards"] != 0
+    ):
         raise ManifestError("JOPL v1 currently permits only explicit no-FEC manifests")
     return {
         "format": "jopl-manifest",

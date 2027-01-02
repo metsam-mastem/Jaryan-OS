@@ -27,7 +27,8 @@
         }
       }
     },
-    "total_payload_bytes": {"type": "integer", "minimum": 0, "maximum": 67108864000000},\n    "fec": {
+    "total_payload_bytes": {"type": "integer", "minimum": 0, "maximum": 67108864000000},
+    "fec": {
       "type": "object",
       "additionalProperties": false,
       "required": ["algorithm", "data_shards", "repair_shards"],
