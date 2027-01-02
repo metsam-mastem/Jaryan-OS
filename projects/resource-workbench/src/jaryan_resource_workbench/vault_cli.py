@@ -5,7 +5,8 @@ import json
 import sys
 from pathlib import Path
 
-from .catalog import export_catalog\nfrom .vault import ContentVault, VaultError
+from .catalog import export_catalog
+from .vault import ContentVault, VaultError
 
 
 def main() -> None:
@@ -20,7 +21,10 @@ def main() -> None:
     restore.add_argument("destination", type=Path)
     verify = sub.add_parser("verify", help="verify all referenced objects and file hashes")
     verify.add_argument("root_id")
-    sub.add_parser("stats", help="show vault storage statistics")\n    catalog = sub.add_parser("catalog", help="export a root manifest as a CSV inspection catalog")\n    catalog.add_argument("root_id")\n    catalog.add_argument("destination", type=Path)
+    sub.add_parser("stats", help="show vault storage statistics")
+    catalog = sub.add_parser("catalog", help="export a root manifest as a CSV inspection catalog")
+    catalog.add_argument("root_id")
+    catalog.add_argument("destination", type=Path)
     args = parser.parse_args()
     vault = ContentVault(args.vault)
     try:
@@ -30,6 +34,8 @@ def main() -> None:
             result = vault.restore(args.root_id, args.destination)
         elif args.command == "verify":
             result = vault.verify(args.root_id)
+        elif args.command == "catalog":
+            result = export_catalog(vault, args.root_id, args.destination)
         else:
             result = vault.stats()
         print(json.dumps(result, ensure_ascii=False, indent=2))
