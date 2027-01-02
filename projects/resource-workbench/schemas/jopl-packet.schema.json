@@ -54,4 +54,4 @@
     }
   },
   "description": "Canonical JSON inspection projection of the JOPL v1 binary packet header. Payload bytes are transported separately."
-}\n
+}
