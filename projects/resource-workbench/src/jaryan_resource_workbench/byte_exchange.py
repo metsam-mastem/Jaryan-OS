@@ -54,7 +54,7 @@ def decode_file(source: Path, destination: Path, representation: str, expected_s
                 line = src.readline(max_line_chars + 2)
                 if not line:
                     break
-                if len(line) > max_line_chars + 1 or (len(line) == max_line_chars + 1 and not line.endswith("\\n")):
+                if len(line) > max_line_chars + 1 or (len(line) == max_line_chars + 1 and not line.endswith("\n")):
                     raise ExchangeError(f"encoded line exceeds {max_line_chars} characters at line {number}")
                 token = line.strip()
                 if len(token) > max_line_chars:
