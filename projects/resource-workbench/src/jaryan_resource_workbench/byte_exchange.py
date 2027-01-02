@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, base64, hashlib, json, sys
+import argparse, base64, binascii, hashlib, json, sys
 from pathlib import Path
 from typing import BinaryIO
 
@@ -47,18 +47,32 @@ def decode_file(source: Path, destination: Path, representation: str, expected_s
     digest, size = hashlib.sha256(), 0
     try:
         with source.open("r",encoding="ascii") as src, destination.open("xb") as dst:
-            for number,line in enumerate(src,1):
-                token=line.strip()
-                if not token: continue
+            if representation not in {"base64", "hex"}:
+                raise ExchangeError("unsupported representation")
+            max_line_chars = 76 if representation == "base64" else 64
+            for number in range(1, 2**63):
+                line = src.readline(max_line_chars + 2)
+                if not line:
+                    break
+                if len(line) > max_line_chars + 1 or (len(line) == max_line_chars + 1 and not line.endswith("\\n")):
+                    raise ExchangeError(f"encoded line exceeds {max_line_chars} characters at line {number}")
+                token = line.strip()
+                if len(token) > max_line_chars:
+                    raise ExchangeError(f"encoded line exceeds {max_line_chars} characters at line {number}")
+                if not token:
+                    continue
                 try:
-                    if representation == "base64": raw=base64.b64decode(token,validate=True)
-                    elif representation == "hex":
-                        if len(token)%2: raise ValueError("odd-length hex")
-                        raw=bytes.fromhex(token)
-                    else: raise ExchangeError("unsupported representation")
-                except (ValueError,base64.binascii.Error) as exc:
+                    if representation == "base64":
+                        raw = base64.b64decode(token, validate=True)
+                    else:
+                        if len(token) % 2:
+                            raise ValueError("odd-length hex")
+                        raw = bytes.fromhex(token)
+                except (ValueError, binascii.Error) as exc:
                     raise ExchangeError(f"invalid {representation} data at line {number}") from exc
-                digest.update(raw); size+=len(raw); dst.write(raw)
+                digest.update(raw)
+                size += len(raw)
+                dst.write(raw)
         actual=digest.hexdigest()
         if expected_sha256 and actual != expected_sha256.lower():
             raise ExchangeError("reconstructed SHA-256 does not match expected digest")
