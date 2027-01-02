@@ -1,6 +1,7 @@
 name: Resource Workbench Validation
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "projects/resource-workbench/**"
