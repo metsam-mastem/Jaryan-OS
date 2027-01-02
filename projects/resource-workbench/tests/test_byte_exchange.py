@@ -31,4 +31,18 @@ class ByteExchangeTests(unittest.TestCase):
         with self.assertRaises(ExchangeError): encode_file(self.source,encoded,"base64")
         self.assertEqual(encoded.read_text(encoding="ascii"),"preserve")
 
+    def test_rejects_oversized_base64_line_without_partial_output(self):
+        encoded=self.root/"oversized.b64.txt"; encoded.write_text("A"*1000000,encoding="ascii")
+        restored=self.root/"oversized-restored.bin"
+        with self.assertRaises(ExchangeError):
+            decode_file(encoded,restored,"base64")
+        self.assertFalse(restored.exists())
+
+    def test_rejects_oversized_hex_line_without_partial_output(self):
+        encoded=self.root/"oversized.hex.txt"; encoded.write_text("A"*1000000,encoding="ascii")
+        restored=self.root/"oversized-hex-restored.bin"
+        with self.assertRaises(ExchangeError):
+            decode_file(encoded,restored,"hex")
+        self.assertFalse(restored.exists())
+
 if __name__=="__main__": unittest.main()
