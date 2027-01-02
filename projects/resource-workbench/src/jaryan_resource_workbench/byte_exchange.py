@@ -39,7 +39,10 @@ def _open_regular_source(path: Path, text: bool = False):
 
 def _create_exclusive_destination(path: Path, text: bool = False):
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
-    fd = os.open(path, flags, 0o600)
+    try:
+        fd = os.open(path, flags, 0o600)
+    except FileExistsError as exc:
+        raise ExchangeError("destination already exists") from exc
     info = os.fstat(fd)
     stream = os.fdopen(fd, "w", encoding="ascii", newline="\n") if text else os.fdopen(fd, "wb")
     return stream, (info.st_dev, info.st_ino)
