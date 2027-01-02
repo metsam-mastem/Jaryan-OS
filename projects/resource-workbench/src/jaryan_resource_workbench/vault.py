@@ -321,6 +321,12 @@ class ContentVault:
                     else:
                         chunks_added += 1
                         stored_added += self._object_path(ref["sha256"]).stat().st_size
+                after_info = path.stat(follow_symlinks=False)
+                stable_fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+                if any(getattr(info, field) != getattr(after_info, field) for field in stable_fields):
+                    raise VaultError("source file changed during pack: " + str(path))
+                if file_size != info.st_size:
+                    raise VaultError("source file size changed during pack: " + str(path))
                 logical_bytes += file_size
                 entries.append({
                     "path": rel,
